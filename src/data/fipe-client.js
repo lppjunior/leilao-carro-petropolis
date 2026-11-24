@@ -47,8 +47,9 @@ function createFipeClient({
         if (response.headers.get("x-ratelimit-remaining") === "0" || attempt >= MAX_THROTTLE_RETRIES) {
           throw new FipeLimitError("Limite diário de consultas da API FIPE atingido; tente novamente mais tarde.");
         }
-        const wait = Number(response.headers.get("retry-after") ?? response.headers.get("x-throttle-delay")) || 10;
-        await sleep(Math.min(wait, 120) * 1000);
+        const header = response.headers.get("retry-after") ?? response.headers.get("x-throttle-delay");
+        const wait = header !== null && header !== undefined && Number.isFinite(Number(header)) ? Number(header) : 10;
+        await sleep(Math.min(Math.max(wait, 0), 120) * 1000);
         continue;
       }
       if (!response.ok) throw new Error(`API FIPE: HTTP ${response.status} em ${apiPath}`);

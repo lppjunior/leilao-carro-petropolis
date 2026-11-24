@@ -15,6 +15,8 @@ export const SORTS = {
   lote: (a, b) => a.lote - b.lote,
   menorValor: (a, b) => a.valor - b.valor || a.lote - b.lote,
   maiorValor: (a, b) => b.valor - a.valor || a.lote - b.lote,
+  // Sem FIPE vão para o fim.
+  maiorDescontoFipe: (a, b) => (a.fipeDiferenca ?? Infinity) - (b.fipeDiferenca ?? Infinity) || a.lote - b.lote,
   maisNovo: (a, b) => (b.anoModelo ?? 0) - (a.anoModelo ?? 0) || a.valor - b.valor,
   maisAntigo: (a, b) => (a.anoModelo ?? 9999) - (b.anoModelo ?? 9999) || a.valor - b.valor,
   maisLances: (a, b) => b.totalLances - a.totalLances || a.lote - b.lote,

@@ -39,12 +39,47 @@ O arquivo só é substituído quando a coleta termina (gravação atômica). Se
 coleta em segundo plano e mostra o andamento; se ela falhar, os dados
 anteriores continuam valendo.
 
+A coleta também consulta a tabela FIPE (veja abaixo). Para consultar só a FIPE,
+sem coletar o site de novo, use:
+
+```powershell
+npm run fipe
+```
+
+## Valor FIPE
+
+Os valores vêm da API pública da FIPE mantida pela Parallelum
+(`fipe.parallelum.com.br`). Para cada veículo, a aplicação lista os modelos da
+marca que existem no ano-modelo e combustível do lote, escolhe o nome mais
+parecido com o do leilão e consulta o preço. Ficam gravados em `fipe` o valor,
+o modelo e o código FIPE, o mês de referência e o grau de semelhança dos nomes
+(`confianca`, de 0 a 1). Em `fipeDiferenca` fica a diferença percentual entre o
+valor atual do lote e a FIPE.
+
+- O casamento é automático e pode apontar para outra versão do mesmo modelo,
+  principalmente quando o leilão traz pouca informação (ex.: "Fiesta Flex").
+  Confira o modelo FIPE no popup de detalhes.
+- Quando nenhum modelo é parecido o bastante, o veículo fica sem FIPE em vez de
+  receber um valor duvidoso.
+- A FIPE se refere a veículos em condições normais de uso; os lotes podem estar
+  sem placa, depenados ou com outras ressalvas.
+- A API gratuita limita as consultas (cerca de 500 por dia). As respostas ficam
+  guardadas em `data/fipe-cache.json` por 20 dias, então novas coletas quase
+  não consultam a API. Se o limite for atingido, os veículos restantes ficam
+  sem FIPE e basta rodar `npm run fipe` mais tarde. Com um token da Parallelum,
+  defina `FIPE_TOKEN` para ter um limite maior.
+
 ### O que é gravado
 
 Para cada lote: número, link, tipo (moto/carro), marca, modelo, versão, ano de
 fabricação/modelo, placa, chassi, renavam, motor, cor, combustível, observação,
 ressalvas, avaliação, lance inicial, lance atual, incremento, próximo lance
-mínimo, taxas, custo estimado, número de lances, histórico de lances e fotos.
+mínimo, taxas, custo estimado, número de lances, histórico de lances, fotos e
+valor FIPE.
+
+Na interface, cada cartão mostra a FIPE riscada acima do valor atual e, ao lado
+dele, a diferença percentual em vermelho. A tabela tem as colunas FIPE e % FIPE,
+e os resultados podem ser ordenados pelo maior desconto sobre a FIPE.
 
 Do histórico de lances são guardados apenas o apelido, cidade/UF, valor e data,
 como o site exibe publicamente; o nome completo dos licitantes não é gravado.

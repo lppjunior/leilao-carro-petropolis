@@ -12,6 +12,7 @@
   --good: #1d7a4f;
   --warn: #9a4b12;
   --warn-soft: #fff3e8;
+  --danger: #c62828;
   --focus: #f0c35c;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
@@ -95,7 +96,12 @@ input[type="checkbox"] { accent-color: var(--accent-strong); width: 1rem; height
 .type-badge { color: var(--ink-soft); background: #eceef1; }
 .year-badge { color: var(--warn); background: var(--accent-soft); }
 .card-title { font-size: .9rem; line-height: 1.3; }
+.card-fipe { color: var(--muted); font-size: .72rem; margin-bottom: -.3rem; }
+.card-fipe.is-missing { font-style: italic; }
+.card-price-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem; }
 .card-price { color: var(--ink); font-size: 1.2rem; }
+.fipe-diff { color: var(--danger); font-weight: 700; }
+.card-price-row .fipe-diff { font-size: .9rem; }
 .card-hint { color: var(--muted); font-size: .7rem; }
 .card-hint.has-bids { color: var(--good); font-weight: 600; }
 .card-specs { color: var(--ink-soft); font-size: .74rem; }

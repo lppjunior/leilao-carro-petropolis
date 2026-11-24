@@ -1,4 +1,5 @@
-import { formatMoney, formatYears } from "../domain/format.js";
+import { formatFipeDifference, formatMoney, formatYears } from "../domain/format.js";
+import { fipeDescription } from "../domain/vehicle.js";
 import { $, addText, makeClickable } from "./dom.js";
 import { createVehicleActions } from "./vehicle-actions.js";
 import { createVehicleCard } from "./vehicle-card.js";
@@ -23,7 +24,9 @@ function createRow(vehicle, handlers) {
     vehicle.placa || "—"];
   for (const value of values) addText(tr, "td", value);
   addText(tr, "td", formatMoney(vehicle.avaliacao), "num");
+  addText(tr, "td", formatMoney(vehicle.fipe?.valor), "num").title = fipeDescription(vehicle);
   addText(tr, "td", formatMoney(vehicle.valor), `num price${vehicle.lanceAtual === null ? "" : " has-bids"}`);
+  addText(tr, "td", formatFipeDifference(vehicle.fipeDiferenca), vehicle.fipeDiferenca === null ? "num" : "num fipe-diff");
   addText(tr, "td", String(vehicle.totalLances), "num");
   addText(tr, "td", formatMoney(vehicle.custoEstimado), "num");
   addText(tr, "td", vehicle.ressalvas.join(" · ") || "—", vehicle.ressalvas.length ? "notes-text" : "");

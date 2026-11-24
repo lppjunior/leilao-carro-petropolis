@@ -1,5 +1,5 @@
-import { formatDateTime, formatMoney, formatYears } from "../domain/format.js";
-import { photoUrls, vehicleName } from "../domain/vehicle.js";
+import { formatDateTime, formatFipeDifference, formatMoney, formatYears } from "../domain/format.js";
+import { fipeDescription, photoUrls, vehicleName } from "../domain/vehicle.js";
 import { $, addText, closeOnOutsideClick } from "./dom.js";
 import { createVehicleActions } from "./vehicle-actions.js";
 
@@ -18,6 +18,8 @@ const FIELDS = [
   ["Avaliação", v => formatMoney(v.avaliacao)],
   ["Lance inicial", v => formatMoney(v.lanceInicial)],
   ["Lance atual", v => (v.lanceAtual === null ? "Sem lances" : formatMoney(v.lanceAtual))],
+  ["Valor FIPE", v => (v.fipe ? `${formatMoney(v.fipe.valor)} (${formatFipeDifference(v.fipeDiferenca)} em relação ao valor atual)` : "Não encontrado")],
+  ["Modelo na FIPE", v => (v.fipe ? `${fipeDescription(v)} · correspondência automática, semelhança ${Math.round(v.fipe.confianca * 100)}%` : "")],
   ["Incremento", v => formatMoney(v.incremento)],
   ["Próximo lance mínimo", v => formatMoney(v.proximoLance)],
   ["Custo estimado", v => `${formatMoney(v.custoEstimado)} (valor + comissão de ${v.comissaoPercentual}% + taxas de ${formatMoney(v.taxasFixas)})`],

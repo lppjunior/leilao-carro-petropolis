@@ -10,6 +10,9 @@ export const NO_NOTES = "Sem ressalvas";
 export function createVehicle(data) {
   return {
     ...data,
+    // Arquivos coletados antes da consulta FIPE não têm estes campos.
+    fipe: data.fipe ?? null,
+    fipeDiferenca: data.fipeDiferenca ?? null,
     key: { modelo: modelKey(data) },
     notes: data.ressalvas.length ? data.ressalvas : [NO_NOTES],
     search: normalize([

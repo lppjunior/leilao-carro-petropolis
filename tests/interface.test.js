@@ -35,7 +35,10 @@ const DATA = {
   coletadoEm: "2026-11-24T12:00:00.000Z",
   falhas: [],
   veiculos: [
-    vehicle(1),
+    vehicle(1, {
+      fipe: { valor: 13201, marca: "HONDA", modelo: "CG 160 FAN Flex", anoModelo: 2015, codigo: "811125-0", referencia: "novembro de 2026", confianca: 1 },
+      fipeDiferenca: -92.4,
+    }),
     vehicle(2, { marca: "Yamaha", modelo: "Factor", versao: "Factor Ybr125", valor: 600, cor: "Azul", anoModelo: 2010, anoFabricacao: 2010 }),
     vehicle(3, { tipo: "Carro", marca: "Volkswagen", modelo: "Gol", versao: "Gol 1.0", valor: 5000, lanceAtual: 5000, totalLances: 3,
       combustivel: "Flex", anoModelo: 2011, anoFabricacao: 2010, ressalvas: ["Sem placa no físico"],
@@ -91,6 +94,30 @@ test("carrega o JSON, mostra status do leilão, tabela e Top 20 por menor valor"
   assert.deepEqual(ranking, ["R$ 300,00", "R$ 600,00", "R$ 1.000,00", "R$ 5.000,00"]);
   assert.equal(document.querySelector("#ranking-toggle").hidden, false);
   assert.doesNotMatch(document.body.textContent, /Caixa|CAIXA/);
+});
+
+test("cartão mostra a FIPE riscada acima do valor e a diferença ao lado; tabela e popup também", async () => {
+  const { document } = await openPage();
+  document.querySelector("#grid-view").click();
+  const [withFipe, withoutFipe] = document.querySelectorAll("#result-cards .vehicle-card");
+  const fipe = withFipe.querySelector(".card-fipe");
+  assert.equal(fipe.tagName, "S");
+  assert.equal(fipe.textContent.replace(/\s/g, " "), "FIPE R$ 13.201,00");
+  assert.equal(fipe.nextElementSibling.className, "card-price-row");
+  assert.equal(withFipe.querySelector(".card-price-row .fipe-diff").textContent, "-92%");
+  assert.equal(withoutFipe.querySelector(".card-fipe").textContent, "FIPE não encontrada");
+  assert.equal(withoutFipe.querySelector(".fipe-diff"), null);
+
+  document.querySelector("#list-view").click();
+  const row = document.querySelector("#vehicles tbody tr");
+  assert.equal(row.querySelector(".fipe-diff").textContent, "-92%");
+  row.querySelector("td:nth-child(5)").click();
+  assert.match(document.querySelector("#vehicle-fields").textContent, /HONDA CG 160 FAN Flex · 2015 · cód\. 811125-0/);
+
+  const sort = document.querySelector("[name=sort]");
+  sort.value = "maiorDescontoFipe";
+  sort.dispatchEvent(new document.defaultView.Event("change", { bubbles: true }));
+  assert.equal(lots(document)[0], 1);
 });
 
 test("tipo → marca → modelo em cascata, com contagens", async () => {
