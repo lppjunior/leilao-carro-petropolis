@@ -1,0 +1,111 @@
+import { formatDateTime, formatMoney, formatYears } from "../domain/format.js";
+import { photoUrls, vehicleName } from "../domain/vehicle.js";
+import { $, addText, closeOnOutsideClick } from "./dom.js";
+import { createVehicleActions } from "./vehicle-actions.js";
+
+const FIELDS = [
+  ["Lote", v => String(v.lote)],
+  ["Tipo", v => v.tipo],
+  ["Marca", v => (v.importado ? `${v.marca} (importado)` : v.marca)],
+  ["Modelo / versão", v => v.versao],
+  ["Ano fab./modelo", formatYears],
+  ["Cor", v => v.cor],
+  ["Combustível", v => v.combustivel],
+  ["Placa", v => [v.placa, v.ufPlaca].filter(Boolean).join("/")],
+  ["Chassi", v => v.chassi],
+  ["Renavam", v => v.renavam],
+  ["Motor", v => v.motor],
+  ["Avaliação", v => formatMoney(v.avaliacao)],
+  ["Lance inicial", v => formatMoney(v.lanceInicial)],
+  ["Lance atual", v => (v.lanceAtual === null ? "Sem lances" : formatMoney(v.lanceAtual))],
+  ["Incremento", v => formatMoney(v.incremento)],
+  ["Próximo lance mínimo", v => formatMoney(v.proximoLance)],
+  ["Custo estimado", v => `${formatMoney(v.custoEstimado)} (valor + comissão de ${v.comissaoPercentual}% + taxas de ${formatMoney(v.taxasFixas)})`],
+  ["Observação", v => v.observacao],
+];
+
+export function createVehicleDialog() {
+  const dialog = $("#vehicle-dialog");
+  const title = $("#vehicle-title");
+  const actions = $("#vehicle-dialog-actions");
+  const mainPhoto = $("#gallery-main");
+  const thumbs = $("#gallery-thumbs");
+  const fields = $("#vehicle-fields");
+  const bidsBody = $("#bids-table tbody");
+  const bidsEmpty = $("#bids-empty");
+  const bidsTable = $("#bids-table");
+
+  closeOnOutsideClick(dialog);
+
+  function showPhoto(url, name, index, total) {
+    mainPhoto.replaceChildren();
+    if (!url) {
+      addText(mainPhoto, "p", "Sem fotos disponíveis.", "empty");
+      return;
+    }
+    const image = document.createElement("img");
+    image.src = url;
+    image.alt = `Foto ${index + 1} de ${total} — ${name}`;
+    image.referrerPolicy = "no-referrer";
+    mainPhoto.append(image);
+    for (const [i, thumb] of [...thumbs.children].entries()) thumb.setAttribute("aria-pressed", String(i === index));
+  }
+
+  function renderGallery(vehicle) {
+    const photos = photoUrls(vehicle);
+    const name = vehicleName(vehicle);
+    thumbs.replaceChildren(...photos.map((url, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gallery-thumb";
+      button.setAttribute("aria-label", `Mostrar foto ${index + 1}`);
+      const image = document.createElement("img");
+      image.src = url;
+      image.alt = "";
+      image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
+      button.append(image);
+      button.addEventListener("click", () => showPhoto(url, name, index, photos.length));
+      return button;
+    }));
+    thumbs.hidden = photos.length < 2;
+    showPhoto(photos[0], name, 0, photos.length);
+  }
+
+  function renderFields(vehicle) {
+    fields.replaceChildren();
+    for (const [label, read] of FIELDS) {
+      addText(fields, "dt", label);
+      addText(fields, "dd", read(vehicle) || "Não informado");
+    }
+    if (vehicle.ressalvas.length) {
+      addText(fields, "dt", "Ressalvas");
+      addText(fields, "dd", vehicle.ressalvas.join(" · "), "notes-text");
+    }
+  }
+
+  function renderBids(vehicle) {
+    bidsBody.replaceChildren(...vehicle.lances.map(bid => {
+      const row = document.createElement("tr");
+      addText(row, "td", bid.apelido || "—");
+      addText(row, "td", [bid.cidade, bid.uf].filter(Boolean).join("/") || "—");
+      addText(row, "td", formatDateTime(bid.data));
+      addText(row, "td", formatMoney(bid.valor));
+      return row;
+    }));
+    bidsTable.hidden = !vehicle.lances.length;
+    bidsEmpty.hidden = vehicle.lances.length > 0;
+  }
+
+  return {
+    open(vehicle) {
+      title.textContent = `Lote ${vehicle.lote} · ${vehicleName(vehicle)}`;
+      actions.replaceChildren(createVehicleActions(vehicle));
+      renderGallery(vehicle);
+      renderFields(vehicle);
+      renderBids(vehicle);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    },
+  };
+}

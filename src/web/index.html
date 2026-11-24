@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leilão de Veículos</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles/style.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h14M3 16v-3l2-5h14l2 5v3M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+      </div>
+      <div class="brand-copy">
+        <h1>Leilão de Veículos</h1>
+        <p id="auction-info"></p>
+        <p id="status" role="status" aria-live="polite">Carregando a lista de veículos...</p>
+      </div>
+      <button id="refresh" class="button button-accent" type="button" title="Coletar novamente todos os lotes no site da leiloeira">↻ Atualizar do site</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="panel filters" aria-labelledby="filters-title">
+      <div class="panel-heading">
+        <h2 id="filters-title">Filtros</h2>
+        <div class="saved-filters">
+          <label class="sr-only" for="filter-name">Nome do filtro</label>
+          <input id="filter-name" placeholder="Nome do filtro" maxlength="80">
+          <button id="save-filter" class="button button-primary" type="button">Salvar</button>
+          <button id="clear-filters" class="button button-muted" type="button">Limpar</button>
+          <label class="sr-only" for="saved-filters">Filtros salvos</label>
+          <select id="saved-filters" aria-label="Filtros salvos"><option value="">Filtros salvos</option></select>
+        </div>
+      </div>
+      <form id="filters" novalidate>
+        <div class="filter-grid">
+          <label class="search-field">Busca livre<input name="search" type="search" placeholder="Modelo, placa, chassi, nº do lote..."></label>
+          <div class="multi-field"><span id="tipo-label">Tipo</span>
+            <details class="multi-select" id="tipo-filter">
+              <summary aria-labelledby="tipo-label tipo-summary"><span id="tipo-summary">Todos</span></summary>
+              <div class="multi-menu">
+                <input type="search" aria-label="Buscar tipo" placeholder="Buscar tipo...">
+                <button type="button" class="multi-clear">Limpar seleção</button>
+                <div class="multi-options"></div><p class="multi-count" role="status"></p>
+              </div>
+            </details>
+          </div>
+          <div class="multi-field"><span id="marca-label">Marca</span>
+            <details class="multi-select" id="marca-filter">
+              <summary aria-labelledby="marca-label marca-summary"><span id="marca-summary">Todas</span></summary>
+              <div class="multi-menu">
+                <input type="search" aria-label="Buscar marca" placeholder="Buscar marca...">
+                <button type="button" class="multi-clear">Limpar seleção</button>
+                <div class="multi-options"></div><p class="multi-count" role="status"></p>
+              </div>
+            </details>
+          </div>
+          <div class="multi-field"><span id="modelo-label">Modelo</span>
+            <details class="multi-select" id="modelo-filter">
+              <summary aria-labelledby="modelo-label modelo-summary"><span id="modelo-summary">Todos</span></summary>
+              <div class="multi-menu">
+                <input type="search" aria-label="Buscar modelo" placeholder="Buscar modelo...">
+                <button type="button" class="multi-clear">Limpar seleção</button>
+                <div class="multi-options"></div><p class="multi-count" role="status"></p>
+              </div>
+            </details>
+          </div>
+          <div class="multi-field"><span id="cor-label">Cor</span>
+            <details class="multi-select" id="cor-filter">
+              <summary aria-labelledby="cor-label cor-summary"><span id="cor-summary">Todas</span></summary>
+              <div class="multi-menu">
+                <input type="search" aria-label="Buscar cor" placeholder="Buscar cor...">
+                <button type="button" class="multi-clear">Limpar seleção</button>
+                <div class="multi-options"></div><p class="multi-count" role="status"></p>
+              </div>
+            </details>
+          </div>
+          <label>Ano mín.<input name="minYear" type="number" min="1900" max="2100" step="1" inputmode="numeric"></label>
+          <label>Ano máx.<input name="maxYear" type="number" min="1900" max="2100" step="1" inputmode="numeric"></label>
+          <label>Valor mín. (R$)<input name="minPrice" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label>Valor máx. (R$)<input name="maxPrice" type="number" min="0" step="1" inputmode="numeric"></label>
+          <div class="multi-field"><span id="combustivel-label">Combustível</span>
+            <details class="multi-select" id="combustivel-filter">
+              <summary aria-labelledby="combustivel-label combustivel-summary"><span id="combustivel-summary">Todos</span></summary>
+              <div class="multi-menu">
+                <input type="search" aria-label="Buscar combustível" placeholder="Buscar combustível...">
+                <button type="button" class="multi-clear">Limpar seleção</button>
+                <div class="multi-options"></div><p class="multi-count" role="status"></p>
+              </div>
+            </details>
+          </div>
+          <div class="multi-field notes-field"><span id="notes-label">Ressalvas</span>
+            <details class="multi-select" id="notes-filter">
+              <summary aria-labelledby="notes-label notes-summary"><span id="notes-summary">Todas</span></summary>
+              <div class="multi-menu">
+                <input type="search" aria-label="Buscar ressalva" placeholder="Buscar ressalva...">
+                <button type="button" class="multi-clear">Limpar seleção</button>
+                <div class="multi-options"></div><p class="multi-count" role="status"></p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="quick-row">
+          <div class="price-chips" role="group" aria-label="Faixas rápidas de valor">
+            <span>Faixa de valor:</span>
+            <button type="button" class="chip" data-price-range="-1000" aria-pressed="false">até R$ 1 mil</button>
+            <button type="button" class="chip" data-price-range="1000-3000" aria-pressed="false">R$ 1–3 mil</button>
+            <button type="button" class="chip" data-price-range="3000-10000" aria-pressed="false">R$ 3–10 mil</button>
+            <button type="button" class="chip" data-price-range="10000-30000" aria-pressed="false">R$ 10–30 mil</button>
+            <button type="button" class="chip" data-price-range="30000-" aria-pressed="false">acima de R$ 30 mil</button>
+          </div>
+          <label class="check-label"><input name="noBidsOnly" type="checkbox"> Somente sem lances</label>
+          <label class="check-label"><input name="cleanOnly" type="checkbox"> Somente sem ressalvas</label>
+        </div>
+        <p id="filter-message" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <button id="retry" class="button button-muted retry" type="button" hidden>Tentar novamente</button>
+
+    <section class="ranking" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Top 20 · menores valores</h2>
+      <div id="ranking-cards" class="card-grid"></div>
+      <button id="ranking-toggle" class="button button-muted ranking-toggle" type="button" aria-controls="ranking-cards" aria-expanded="false" hidden>Mostrar todos ↓</button>
+      <p id="ranking-empty" class="empty" hidden>Nenhum veículo encontrado para os filtros selecionados.</p>
+    </section>
+
+    <section class="panel results" aria-labelledby="results-title">
+      <div class="panel-heading">
+        <h2 id="results-title">Resultado <span id="result-count"></span></h2>
+        <div class="results-tools">
+          <label class="sort-field">Ordenar por
+            <select name="sort" form="filters">
+              <option value="lote">Nº do lote</option>
+              <option value="menorValor">Menor valor</option>
+              <option value="maiorValor">Maior valor</option>
+              <option value="maisNovo">Ano mais novo</option>
+              <option value="maisAntigo">Ano mais antigo</option>
+              <option value="menosLances">Menos disputados</option>
+              <option value="maisLances">Mais disputados</option>
+              <option value="maiorAgio">Maior alta sobre a avaliação</option>
+            </select>
+          </label>
+          <div class="view-toggle" aria-label="Visualização dos resultados">
+            <button id="list-view" class="view-button" type="button" aria-label="Visualização em lista" aria-pressed="true">☰</button>
+            <button id="grid-view" class="view-button" type="button" aria-label="Visualização em cartões" aria-pressed="false">▦</button>
+          </div>
+        </div>
+      </div>
+      <div id="table-wrap" class="table-wrap">
+        <table id="vehicles" hidden>
+          <thead><tr>
+            <th scope="col">Lote</th><th scope="col"><span class="sr-only">Foto</span></th><th scope="col">Ações</th>
+            <th scope="col">Tipo</th><th scope="col">Marca</th><th scope="col">Modelo / versão</th><th scope="col">Ano</th>
+            <th scope="col">Cor</th><th scope="col">Combustível</th><th scope="col">Placa</th>
+            <th scope="col">Avaliação</th><th scope="col">Valor atual</th><th scope="col">Lances</th>
+            <th scope="col">Custo est.</th><th scope="col">Ressalvas</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="result-cards" class="card-grid" hidden></div>
+      <p id="results-empty" class="empty" hidden>Nenhum veículo encontrado para os filtros selecionados.</p>
+      <nav id="pagination" aria-label="Paginação dos veículos" hidden>
+        <button id="previous" class="button button-muted" type="button">Anterior</button>
+        <span id="page-info"></span>
+        <button id="next" class="button button-muted" type="button">Próxima</button>
+      </nav>
+    </section>
+    <p class="disclaimer">Dados coletados do site da leiloeira e podem estar desatualizados: lances mudam a todo momento.
+      Confira o lote, o edital e as condições no site oficial antes de dar um lance. O custo estimado soma o valor atual,
+      a comissão e as taxas fixas informadas no lote; não inclui débitos, transferência ou regularização.</p>
+  </main>
+  <footer>powered by <strong>lppjunior</strong> · leilão de veículos</footer>
+
+  <dialog id="vehicle-dialog" aria-labelledby="vehicle-title">
+    <div class="dialog-heading">
+      <h2 id="vehicle-title">Detalhes do veículo</h2>
+      <div class="dialog-controls">
+        <div id="vehicle-dialog-actions"></div>
+        <form method="dialog"><button class="button button-muted" type="submit" aria-label="Fechar detalhes">Fechar</button></form>
+      </div>
+    </div>
+    <div class="dialog-body">
+      <div class="gallery">
+        <div id="gallery-main" class="gallery-main"></div>
+        <div id="gallery-thumbs" class="gallery-thumbs"></div>
+      </div>
+      <dl id="vehicle-fields"></dl>
+    </div>
+    <section class="bids" aria-labelledby="bids-title">
+      <h3 id="bids-title">Histórico de lances</h3>
+      <table id="bids-table">
+        <thead><tr><th scope="col">Apelido</th><th scope="col">Cidade</th><th scope="col">Data</th><th scope="col">Valor</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="bids-empty" class="empty" hidden>Nenhum lance até o momento.</p>
+    </section>
+  </dialog>
+</body>
+</html>

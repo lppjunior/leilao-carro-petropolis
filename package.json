@@ -1,0 +1,20 @@
+{
+  "name": "leilao-veiculos-petropolis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Consulta local dos lotes do leilão de veículos da Sevidanes Leiloeira (CPTRANS Petrópolis)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node src/server/dev.js",
+    "serve": "node src/server/index.js",
+    "coletar": "node src/cli/collect.js",
+    "fipe": "node src/cli/fipe.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0"
+  }
+}

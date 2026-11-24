@@ -1,1 +1,97 @@
-# leilao-carro-petropolis
+# Leilão de Veículos — Petrópolis
+
+Aplicação local para consultar os lotes do leilão de veículos da Sevidanes
+Leiloeira (veículos apreendidos pela CPTRANS, Petrópolis/RJ). Um coletor
+percorre todas as páginas do leilão no site, visita cada lote e grava tudo em
+`data/veiculos.json`. A página lê esse arquivo e oferece filtros, ordenação,
+tabela, cartões com foto e um popup de detalhes com galeria e histórico de lances.
+
+## Executar
+
+É necessário Node.js 20 ou superior. No diretório do projeto:
+
+```powershell
+npm install
+npm run dev
+```
+
+O `npm run dev` abre <http://localhost:8001> no navegador, observa `src/` e
+recarrega a página a cada alteração. Para iniciar sem observar mudanças, use
+`npm run serve`. A porta pode ser trocada com a variável `PORT`.
+
+## Coletar os dados
+
+```powershell
+npm run coletar
+```
+
+Percorre `https://www.sevidanesleiloeira.com.br/leiloes/172?page=N` até a última
+página informada pelo site ("Página X de N"), abre cada lote e lê o JSON que a
+própria página do lote embute (valores, lances e fotos). Para outro leilão,
+defina `LEILAO_ID` antes do comando. A coleta usa poucas requisições
+simultâneas, com pausa entre elas, e tenta de novo em caso de falha.
+Um lote que não puder ser lido é listado ao final, sem interromper os demais;
+nesse caso o comando termina com código 1.
+
+O arquivo só é substituído quando a coleta termina (gravação atômica). Se
+`data/veiculos.json` não existir quando a página for aberta, a primeira coleta
+é feita automaticamente. Na página, o botão **Atualizar do site** faz uma nova
+coleta em segundo plano e mostra o andamento; se ela falhar, os dados
+anteriores continuam valendo.
+
+### O que é gravado
+
+Para cada lote: número, link, tipo (moto/carro), marca, modelo, versão, ano de
+fabricação/modelo, placa, chassi, renavam, motor, cor, combustível, observação,
+ressalvas, avaliação, lance inicial, lance atual, incremento, próximo lance
+mínimo, taxas, custo estimado, número de lances, histórico de lances e fotos.
+
+Do histórico de lances são guardados apenas o apelido, cidade/UF, valor e data,
+como o site exibe publicamente; o nome completo dos licitantes não é gravado.
+
+### Normalização
+
+- **Tipo**: vem da URL do lote (`/veiculos/motos/`, `/veiculos/carros/`...).
+- **Marca**: remove prefixos de importação (`I/`, `Imp/`) e da montadora
+  (`Jta/Suzuki` → Suzuki) e unifica apelidos (`Vw` → Volkswagen,
+  `Chev`/`Gm` → Chevrolet, `M.Benz` → Mercedes-Benz).
+- **Modelo**: família do modelo, que agrupa as versões (`Cg 160 Fan` e
+  `Cg150 Titan` → CG). A versão completa aparece na tabela e na busca.
+- **Combustível**: `Alco/Gasol` → Flex; `Gasolina/Alcool/Gas Natural` → Flex/GNV.
+- **Ressalvas**: extraídas da observação do lote (sem placa no físico, outro
+  estado, primeiro emplacamento, placa adulterada/divergente, sem motor,
+  parcialmente depenado etc.).
+- **Valor**: lance atual quando há lances; senão, o lance inicial.
+- **Custo estimado**: valor + comissão (%) + taxas fixas informadas no lote.
+  Não inclui débitos, transferência, regularização ou remoção.
+
+## Filtros
+
+- **Busca livre**: modelo, placa, chassi, renavam, nº do lote, cor; várias
+  palavras são combinadas com "e".
+- **Tipo → Marca → Modelo**: seleção múltipla em cascata. Cada opção mostra
+  quantos veículos restariam. Ao mudar o tipo, marcas e modelos que deixaram de
+  existir são desmarcados.
+- **Cor, Combustível e Ressalvas**: seleção múltipla com contagens.
+- **Ano mín./máx.** (ano do modelo) e **Valor mín./máx.**, com faixas rápidas
+  de valor.
+- **Somente sem lances** e **Somente sem ressalvas**.
+- **Ordenar por**: nº do lote, valor, ano, disputa (nº de lances) ou maior
+  alta sobre a avaliação.
+
+Seleções do mesmo filtro são combinadas com "ou"; filtros diferentes, com "e".
+Filtros nomeados são salvos no navegador. O Top 20 mostra os menores valores
+entre os resultados filtrados.
+
+## Avisos
+
+Os dados são uma cópia do site no momento da coleta, e os lances mudam a todo
+momento. Confira o lote, o edital e as condições no site oficial antes de dar
+um lance. As fotos são carregadas diretamente do servidor de arquivos da
+leiloeira.
+
+## Testes
+
+```powershell
+npm test
+```
