@@ -48,11 +48,11 @@ const DATA = {
   ],
 };
 
-async function openPage(data = DATA, { storage = {}, staticSite = false } = {}) {
+async function openPage(data = DATA, { storage = {}, staticSite = false, url = "http://localhost:8001/" } = {}) {
   let html = await readFile(path.join(WEB_ROOT, "index.html"), "utf8");
   if (staticSite) html = html.replace("</head>", '<meta name="app-mode" content="static"></head>');
   const script = await bundleApp();
-  const dom = new JSDOM(html, { url: "http://localhost:8001", runScripts: "outside-only" });
+  const dom = new JSDOM(html, { url, runScripts: "outside-only" });
   const calls = [];
   dom.window.fetch = async (url, options = {}) => {
     calls.push([options.method ?? "GET", url]);
@@ -60,7 +60,11 @@ async function openPage(data = DATA, { storage = {}, staticSite = false } = {}) 
   };
   for (const [key, value] of Object.entries(storage)) dom.window.localStorage.setItem(key, value);
   dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
-  dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; };
+  dom.window.HTMLDialogElement.prototype.close = function () {
+    if (!this.open) return;
+    this.open = false;
+    this.dispatchEvent(new dom.window.Event("close"));
+  };
   dom.window.eval(script);
   await new Promise(resolve => setTimeout(resolve, 0));
   return { dom, document: dom.window.document, calls };
@@ -212,6 +216,43 @@ test("popup mostra fotos, dados, lances e só aceita links oficiais", async () =
   const unsafe = document.querySelectorAll("#vehicles tbody tr")[4].querySelector('.action-links [aria-label*="site da leiloeira"]');
   assert.equal(unsafe.tagName, "SPAN");
   assert.equal(unsafe.getAttribute("aria-disabled"), "true");
+});
+
+// Navegar no histórico do jsdom é assíncrono: espera a condição valer (até 2 s).
+async function until(condition) {
+  for (let i = 0; i < 200 && !condition(); i++) await new Promise(resolve => setTimeout(resolve, 10));
+  assert.ok(condition());
+}
+
+test("cada veículo aberto tem um link próprio; fechar ou voltar tira o link", async () => {
+  const { dom, document } = await openPage();
+  const dialog = document.querySelector("#vehicle-dialog");
+  rowOf(document, 3).querySelector("td:nth-child(5)").click();
+  assert.equal(dialog.open, true);
+  assert.equal(dom.window.location.hash, "#veiculo-3");
+
+  dialog.close();
+  await until(() => dom.window.location.hash === "");
+
+  rowOf(document, 4).querySelector("td:nth-child(5)").click();
+  assert.equal(dom.window.location.hash, "#veiculo-4");
+  dom.window.history.back();
+  await until(() => !dialog.open);
+  assert.equal(dom.window.location.hash, "");
+});
+
+test("abrir o link de um veículo mostra os detalhes direto; link de veículo inexistente avisa", async () => {
+  const { dom, document } = await openPage(DATA, { url: "http://localhost:8001/#veiculo-4" });
+  const dialog = document.querySelector("#vehicle-dialog");
+  assert.equal(dialog.open, true);
+  assert.equal(document.querySelector("#vehicle-title").textContent, "Lote 4 · Fiat Palio Elx");
+  dialog.close();
+  assert.equal(dom.window.location.hash, "");
+
+  const missing = await openPage(DATA, { url: "http://localhost:8001/#veiculo-999" });
+  assert.equal(missing.document.querySelector("#vehicle-dialog").open, false);
+  assert.equal(missing.dom.window.location.hash, "");
+  assert.match(missing.document.body.textContent, /O veículo do link não está na coleta atual/);
 });
 
 test("visualização em cartões e ausência de filtros salvos", async () => {

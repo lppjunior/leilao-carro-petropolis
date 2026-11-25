@@ -118,6 +118,14 @@ Seleções do mesmo filtro são combinadas com "ou"; filtros diferentes, com "e"
 O Top 20 mostra os menores valores
 entre os resultados filtrados.
 
+## Link de cada veículo
+
+Ao abrir os detalhes de um veículo, o endereço da página ganha `#veiculo-<id>`
+(por exemplo, `http://localhost:8001/#veiculo-2423`). Esse link abre a página já
+com os detalhes daquele veículo, e serve para mandar a alguém ou salvar nos
+favoritos. Fechar o popup ou usar o botão Voltar do navegador tira o link. Se o
+veículo não estiver mais na coleta, a página avisa e mostra a lista normalmente.
+
 ## Lista de desejos e descartados
 
 O coração nos cartões, na tabela e no popup de detalhes adiciona ou remove o

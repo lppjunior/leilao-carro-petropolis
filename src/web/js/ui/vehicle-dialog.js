@@ -39,6 +39,8 @@ export function createVehicleDialog({ wishlist, discarded, inspections } = {}) {
   const bidsTable = $("#bids-table");
 
   const inspection = createInspectionPanel({ inspections });
+  let current = null;
+  dialog.addEventListener("close", () => { current = null; });
 
   closeOnOutsideClick(dialog);
 
@@ -110,8 +112,13 @@ export function createVehicleDialog({ wishlist, discarded, inspections } = {}) {
       renderFields(vehicle);
       inspection.open(vehicle);
       renderBids(vehicle);
-      dialog.showModal();
+      current = vehicle;
+      if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
     },
+    // Veículo exibido no momento, ou null com o popup fechado.
+    current: () => current,
+    close: () => dialog.close(),
+    onClose: listener => dialog.addEventListener("close", listener),
   };
 }

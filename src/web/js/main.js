@@ -66,7 +66,7 @@ const inspections = {
 };
 
 const dialog = createVehicleDialog({ wishlist, discarded, inspections });
-const handlers = { openDetails: vehicle => dialog.open(vehicle), wishlist, discarded, inspections };
+const handlers = { openDetails, wishlist, discarded, inspections };
 const ranking = createRanking(handlers);
 const results = createResults(handlers);
 const statusBar = createStatusBar();
@@ -128,12 +128,57 @@ function importBackup(text) {
     : "Importado, mas o navegador bloqueou o armazenamento: os dados valem só até recarregar a página.", !saved);
 }
 
+// Cada veículo aberto tem um link próprio (#veiculo-<id>), que abre o popup direto.
+const VEHICLE_HASH = /^#veiculo-(\d+)$/;
+const vehicleHash = vehicle => `#veiculo-${vehicle.id}`;
+const hashVehicleId = () => Number(VEHICLE_HASH.exec(location.hash)?.[1] ?? NaN);
+// true quando o link foi criado ao abrir o popup: fechar volta no histórico em vez de deixar uma entrada a mais.
+let pushedHash = false;
+
+function openDetails(vehicle) {
+  dialog.open(vehicle);
+  if (location.hash !== vehicleHash(vehicle)) {
+    history.pushState(null, "", vehicleHash(vehicle));
+    pushedHash = true;
+  }
+}
+
+dialog.onClose(() => {
+  if (!VEHICLE_HASH.test(location.hash)) return;
+  if (pushedHash) history.back();
+  else history.replaceState(null, "", location.pathname + location.search);
+  pushedHash = false;
+});
+
+// Abre ou fecha o popup conforme o endereço (link aberto, voltar e avançar do navegador).
+function syncDetailsWithUrl() {
+  const id = hashVehicleId();
+  if (Number.isNaN(id)) {
+    pushedHash = false;
+    if (dialog.current()) dialog.close();
+    return;
+  }
+  if (dialog.current()?.id === id) return;
+  const { vehicles } = store.get();
+  if (!vehicles.length) return;
+  const vehicle = vehicles.find(item => item.id === id);
+  if (vehicle) dialog.open(vehicle);
+  else {
+    history.replaceState(null, "", location.pathname + location.search);
+    form.showMessage("O veículo do link não está na coleta atual.");
+  }
+}
+
+window.addEventListener("popstate", syncDetailsWithUrl);
+window.addEventListener("hashchange", syncDetailsWithUrl);
+
 function showData(data) {
   const vehicles = data.veiculos.map(createVehicle);
   statusBar.showLoaded(data, vehicles.length);
   form.setVehicles(vehicles);
   applyFilters(vehicles);
   updateListCounts();
+  syncDetailsWithUrl();
 }
 
 async function loadVehicles() {
