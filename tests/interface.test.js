@@ -116,6 +116,9 @@ test("cartão mostra a FIPE riscada acima do valor e a diferença ao lado; tabel
   assert.equal(row.querySelector(".fipe-diff").textContent, "-92%");
   row.querySelector("td:nth-child(5)").click();
   assert.match(document.querySelector("#vehicle-fields").textContent, /HONDA CG 160 FAN Flex · 2015 · cód\. 811125-0/);
+  // Os dados da FIPE no popup ficam destacados em vermelho.
+  assert.deepEqual([...document.querySelectorAll("#vehicle-fields .fipe-text")].map(dd => dd.previousElementSibling.textContent),
+    ["Valor FIPE", "Modelo na FIPE"]);
 
   const sort = document.querySelector("[name=sort]");
   sort.value = "maiorDescontoFipe";

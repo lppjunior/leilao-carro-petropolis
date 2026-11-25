@@ -19,8 +19,8 @@ const FIELDS = [
   ["Avaliação", v => formatMoney(v.avaliacao)],
   ["Lance inicial", v => formatMoney(v.lanceInicial)],
   ["Lance atual", v => (v.lanceAtual === null ? "Sem lances" : formatMoney(v.lanceAtual))],
-  ["Valor FIPE", v => (v.fipe ? `${formatMoney(v.fipe.valor)} (${formatFipeDifference(v.fipeDiferenca)} em relação ao valor atual)` : "Não encontrado")],
-  ["Modelo na FIPE", v => (v.fipe ? `${fipeDescription(v)} · correspondência automática, semelhança ${Math.round(v.fipe.confianca * 100)}%` : "")],
+  ["Valor FIPE", v => (v.fipe ? `${formatMoney(v.fipe.valor)} (${formatFipeDifference(v.fipeDiferenca)} em relação ao valor atual)` : "Não encontrado"), "fipe-text"],
+  ["Modelo na FIPE", v => (v.fipe ? `${fipeDescription(v)} · correspondência automática, semelhança ${Math.round(v.fipe.confianca * 100)}%` : ""), "fipe-text"],
   ["Incremento", v => formatMoney(v.incremento)],
   ["Próximo lance mínimo", v => formatMoney(v.proximoLance)],
   ["Custo estimado", v => `${formatMoney(v.custoEstimado)} (valor + comissão de ${v.comissaoPercentual}% + taxas de ${formatMoney(v.taxasFixas)})`],
@@ -79,9 +79,9 @@ export function createVehicleDialog({ wishlist, discarded, inspections } = {}) {
 
   function renderFields(vehicle) {
     fields.replaceChildren();
-    for (const [label, read] of FIELDS) {
+    for (const [label, read, className] of FIELDS) {
       addText(fields, "dt", label);
-      addText(fields, "dd", read(vehicle) || "Não informado");
+      addText(fields, "dd", read(vehicle) || "Não informado", className);
     }
     if (vehicle.ressalvas.length) {
       addText(fields, "dt", "Ressalvas");
