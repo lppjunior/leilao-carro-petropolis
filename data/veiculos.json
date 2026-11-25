@@ -8,7 +8,7 @@
     "leiloeira": "Sandra Regina Sevidanes Rodrigues",
     "url": "https://www.sevidanesleiloeira.com.br/leiloes/172"
   },
-  "coletadoEm": "2026-11-24T12:47:06.371Z",
+  "coletadoEm": "2026-11-25T13:18:20.143Z",
   "paginas": 26,
   "falhas": [],
   "veiculos": [
@@ -206,15 +206,36 @@
       "descricao": "Honda/Biz 125 Ks | KXZ3D45/RJ | 2009/2009 | Chassi: 9C2JC42109R101812 | Renavam: 147892260 | Motor: JC42E19101812 | Cinza | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 1600,
+      "lanceAtual": 2500,
       "incremento": 100,
-      "valor": 1600,
-      "proximoLance": 1700,
+      "valor": 2500,
+      "proximoLance": 2600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 2375,
-      "totalLances": 6,
+      "custoEstimado": 3320,
+      "totalLances": 9,
       "lances": [
+        {
+          "apelido": "ROGER.RGC",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2500,
+          "data": "2026-11-25 09:59:36"
+        },
+        {
+          "apelido": "WILL3",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1800,
+          "data": "2026-11-25 09:17:36"
+        },
+        {
+          "apelido": "ROGER.RGC",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1700,
+          "data": "2026-11-24 11:41:24"
+        },
         {
           "apelido": "MARCIO2",
           "cidade": "Petrópolis",
@@ -273,7 +294,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -81
+      "fipeDiferenca": -70.4
     },
     {
       "id": 2419,
@@ -489,15 +510,29 @@
       "descricao": "Honda/Cg 160 Titan S | RJZ0D81/RJ | 2020/2020 | Chassi: 9C2KC2250LR002577 | Renavam: 1222624092 | Motor: KC22E5L002414 | Branca | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1200,
       "lanceInicial": 1200,
-      "lanceAtual": 1400,
+      "lanceAtual": 1600,
       "incremento": 100,
-      "valor": 1400,
-      "proximoLance": 1500,
+      "valor": 1600,
+      "proximoLance": 1700,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 2165,
-      "totalLances": 1,
+      "custoEstimado": 2375,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "LIN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1600,
+          "data": "2026-11-24 16:24:52"
+        },
+        {
+          "apelido": "ROGER.RGC",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1500,
+          "data": "2026-11-24 11:44:37"
+        },
         {
           "apelido": "FRANKLIN",
           "cidade": "Petrópolis",
@@ -521,7 +556,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -90.4
+      "fipeDiferenca": -89
     },
     {
       "id": 2425,
@@ -748,15 +783,29 @@
       "descricao": "Yamaha/Fazer Ys250 | KXQ3I68/RJ | 2011/2012 | Chassi: 9C6KG0460C0048288 | Renavam: 416580190 | Motor: G390E-048243 | Vermelha | Gasolina | Veículo Conservado. Veículo sem placa no físico, regularização por conta do arrematante.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 600,
+      "lanceAtual": 800,
       "incremento": 100,
-      "valor": 600,
-      "proximoLance": 700,
+      "valor": 800,
+      "proximoLance": 900,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1325,
-      "totalLances": 2,
+      "custoEstimado": 1535,
+      "totalLances": 4,
       "lances": [
+        {
+          "apelido": "NICKOLASFERREIRA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 800,
+          "data": "2026-11-24 18:15:46"
+        },
+        {
+          "apelido": "VITOR1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 700,
+          "data": "2026-11-24 17:19:08"
+        },
         {
           "apelido": "NICKOLASFERREIRA",
           "cidade": "Petrópolis",
@@ -787,7 +836,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.97
       },
-      "fipeDiferenca": -95.1
+      "fipeDiferenca": -93.4
     },
     {
       "id": 2429,
@@ -894,15 +943,22 @@
       "descricao": "Honda/Cg150 Start | KRI4D34/RJ | 2015/2015 | Chassi: 9C2KC1670FR213070 | Renavam: 1065934847 | Motor: KC16E7F213070 | Vermelha | Alco/Gasol | Veículo Conservado. Sem Placa No Físico, Regularização Por Conta Do Arrematante.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 500,
+      "lanceAtual": 600,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 600,
+      "valor": 600,
+      "proximoLance": 700,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1220,
-      "totalLances": 1,
+      "custoEstimado": 1325,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 19:29:28"
+        },
         {
           "apelido": "VAGNER",
           "cidade": "Petrópolis",
@@ -926,7 +982,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -95.5
+      "fipeDiferenca": -94.6
     },
     {
       "id": 2431,
@@ -1119,15 +1175,29 @@
       "descricao": "Honda/Cg 150 Titan Es | KPO0E93/RJ | 2006/2006 | Chassi: 9C2KC08506R858522 | Renavam: 895027712 | Motor: KC08E56858522 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 500,
+      "lanceAtual": 700,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 600,
+      "valor": 700,
+      "proximoLance": 800,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1220,
-      "totalLances": 1,
+      "custoEstimado": 1430,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "JOÃO VITOR",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 700,
+          "data": "2026-11-24 19:37:56"
+        },
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 19:31:27"
+        },
         {
           "apelido": "JCMOTOS",
           "cidade": "Petrópolis",
@@ -1153,7 +1223,7 @@
         "referencia": "novembro de 2026",
         "confianca": 1
       },
-      "fipeDiferenca": -94
+      "fipeDiferenca": -91.7
     },
     {
       "id": 2436,
@@ -1241,15 +1311,22 @@
       "descricao": "Honda/Cg 160 Start | SRZ5A16/RJ | 2023/2023 | Chassi: 9C2KC2500PR119436 | Renavam: 1413183830 | Motor: KC25E0P119645 | Azul | Gasolina | Veículo Conservado. Sem Placa No Físico, Regularização Por Conta Do Arrematante.",
       "avaliacao": 1200,
       "lanceInicial": 1200,
-      "lanceAtual": 1600,
+      "lanceAtual": 1700,
       "incremento": 100,
-      "valor": 1600,
-      "proximoLance": 1700,
+      "valor": 1700,
+      "proximoLance": 1800,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 2375,
-      "totalLances": 4,
+      "custoEstimado": 2480,
+      "totalLances": 5,
       "lances": [
+        {
+          "apelido": "SALINEIRA",
+          "cidade": "",
+          "uf": "",
+          "valor": 1700,
+          "data": "2026-11-24 18:02:42"
+        },
         {
           "apelido": "FRANKLIN",
           "cidade": "Petrópolis",
@@ -1296,7 +1373,7 @@
         "referencia": "novembro de 2026",
         "confianca": 1
       },
-      "fipeDiferenca": -89.6
+      "fipeDiferenca": -89
     },
     {
       "id": 2438,
@@ -1322,15 +1399,29 @@
       "descricao": "Honda/Cg 160 Fan | RKC1E06/RJ | 2020/2020 | Chassi: 9C2KC2200LR149535 | Renavam: 1237063598 | Motor: KC22E0L149544 | Prata | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1100,
       "lanceInicial": 1100,
-      "lanceAtual": 1500,
+      "lanceAtual": 1700,
       "incremento": 100,
-      "valor": 1500,
-      "proximoLance": 1600,
+      "valor": 1700,
+      "proximoLance": 1800,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 2270,
-      "totalLances": 4,
+      "custoEstimado": 2480,
+      "totalLances": 6,
       "lances": [
+        {
+          "apelido": "JOTA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1700,
+          "data": "2026-11-24 20:46:38"
+        },
+        {
+          "apelido": "SALINEIRA",
+          "cidade": "",
+          "uf": "",
+          "valor": 1600,
+          "data": "2026-11-24 18:04:26"
+        },
         {
           "apelido": "JOTA",
           "cidade": "Petrópolis",
@@ -1377,7 +1468,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -89.6
+      "fipeDiferenca": -88.2
     },
     {
       "id": 2439,
@@ -1405,15 +1496,22 @@
       "descricao": "Honda/Cg 150 Titan Ks | LPR0685/RJ | 2004/2005 | Chassi: 9C2KC08105R003124 | Renavam: 836730089 | Motor: KC08E15003124 | Preta | Gasolina | Veículo Conservado. Placa No Físico Adulterada, Regularização Por Conta Do Arrematante.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": 300,
+      "lanceAtual": 400,
       "incremento": 100,
-      "valor": 300,
-      "proximoLance": 400,
+      "valor": 400,
+      "proximoLance": 500,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1010,
-      "totalLances": 1,
+      "custoEstimado": 1115,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 400,
+          "data": "2026-11-24 19:45:46"
+        },
         {
           "apelido": "DIONATAN321",
           "cidade": "Petrópolis",
@@ -1439,7 +1537,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -96.3
+      "fipeDiferenca": -95
     },
     {
       "id": 2440,
@@ -1465,15 +1563,29 @@
       "descricao": "Honda/Cg 160 Fan | RKN5A89/RJ | 2021/2021 | Chassi: 9C2KC2200MR091328 | Renavam: 1283035097 | Motor: KC22E0M091380 | Prata | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1200,
       "lanceInicial": 1200,
-      "lanceAtual": 1200,
+      "lanceAtual": 1400,
       "incremento": 100,
-      "valor": 1200,
-      "proximoLance": 1300,
+      "valor": 1400,
+      "proximoLance": 1500,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1955,
-      "totalLances": 1,
+      "custoEstimado": 2165,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "MATEUS 03",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1400,
+          "data": "2026-11-24 12:43:10"
+        },
+        {
+          "apelido": "ROGER.RGC",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1300,
+          "data": "2026-11-24 11:47:11"
+        },
         {
           "apelido": "VOLLU70",
           "cidade": "Niterói",
@@ -1499,7 +1611,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -91.9
+      "fipeDiferenca": -90.6
     },
     {
       "id": 2442,
@@ -1525,15 +1637,29 @@
       "descricao": "Honda/Cg 150 Titan Esd | KZU3329/RJ | 2006/2006 | Chassi: 9C2KC08206R819552 | Renavam: 880612860 | Motor: KC08E26819552 | Azul | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 600,
+      "lanceAtual": 800,
       "incremento": 100,
-      "valor": 600,
-      "proximoLance": 700,
+      "valor": 800,
+      "proximoLance": 900,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1325,
-      "totalLances": 2,
+      "custoEstimado": 1535,
+      "totalLances": 4,
       "lances": [
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 800,
+          "data": "2026-11-24 19:47:53"
+        },
+        {
+          "apelido": "SALINEIRA",
+          "cidade": "",
+          "uf": "",
+          "valor": 700,
+          "data": "2026-11-24 13:40:26"
+        },
         {
           "apelido": "SERENO",
           "cidade": "Petrópolis",
@@ -1566,7 +1692,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.98
       },
-      "fipeDiferenca": -93.5
+      "fipeDiferenca": -91.3
     },
     {
       "id": 2444,
@@ -1904,15 +2030,23 @@
       "descricao": "Honda/Cg 125 Titan Es | CZR8999/MG | 2000/2000 | Chassi: 9C2JC3020YR027479 | Renavam: 736086056 | Motor: JC30E2Y027479 | Vermelha | Gasolina | Veículo Conservado. Veículo sem placa no físico, regularização por conta do arrematante. Veículo de outro estado. De acordo com Edital de Leilão, item 18.16: Os veículos de outra unidade Federativa e com multa RENAINF, poderão demorar mais que o usual para sua legalização, uma vez que tal processo de legalização depende da comunicação interna dos Órgão Executivos de Trânsito e da Polícia Rodoviária Federal.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": null,
+      "lanceAtual": 300,
       "incremento": 100,
       "valor": 300,
-      "proximoLance": 300,
+      "proximoLance": 400,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1010,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "VITOR1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 300,
+          "data": "2026-11-24 17:24:25"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4020/arquivos/6aff1d8cec675-6aff1d8d06ca4.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4020/arquivos/6aff1d8e76349-6aff1d8e847ef.jpg",
@@ -1958,15 +2092,23 @@
       "descricao": "Honda/Cb 300R | ESR3C86/RJ | 2011/2012 | Chassi: 9C2NC4310CR021386 | Renavam: 407966102 | Motor: NC43E1C021386 | Azul | Gasolina | Veículo Conservado. Sem Placa No Físico, Regularização Por Conta Do Arrematante.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": null,
+      "lanceAtual": 1100,
       "incremento": 100,
-      "valor": 1000,
-      "proximoLance": 1000,
+      "valor": 1100,
+      "proximoLance": 1200,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1745,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1850,
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "LRABELLOREIS",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1100,
+          "data": "2026-11-24 20:41:39"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4021/arquivos/6aff1d944ca07-6aff1d945abf2.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4021/arquivos/6aff1d95a55ca-6aff1d95b366f.jpg",
@@ -1984,7 +2126,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -91.8
+      "fipeDiferenca": -91
     },
     {
       "id": 2460,
@@ -2012,15 +2154,23 @@
       "descricao": "Honda/Cg 125 Titan | KNU2178/RJ | 1997/1998 | Chassi: 9C2JC250WVR040553 | Renavam: 689522339 | Motor: JC25E-W040553 | Vermelha | Gasolina | Veículo Conservado. Veículo sem placa no físico, regularização por conta do arrematante.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": null,
+      "lanceAtual": 300,
       "incremento": 100,
       "valor": 300,
-      "proximoLance": 300,
+      "proximoLance": 400,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1010,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "ANDRE CRIS",
+          "cidade": "Miguel Pereira",
+          "uf": "RJ",
+          "valor": 300,
+          "data": "2026-11-24 23:01:50"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4022/arquivos/6aff1d9b69553-6aff1d9b77bce.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4022/arquivos/6aff1d9cd9cbc-6aff1d9ce8336.jpg",
@@ -2064,15 +2214,29 @@
       "descricao": "Honda/Cg 125 Fan | KYD0703/RJ | 2006/2006 | Chassi: 9C2JC30706R895406 | Renavam: 920488900 | Motor: JC30E76895406 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 700,
+      "lanceAtual": 900,
       "incremento": 100,
-      "valor": 700,
-      "proximoLance": 800,
+      "valor": 900,
+      "proximoLance": 1000,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1430,
-      "totalLances": 3,
+      "custoEstimado": 1640,
+      "totalLances": 5,
       "lances": [
+        {
+          "apelido": "JCMOTOS",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 900,
+          "data": "2026-11-24 22:46:23"
+        },
+        {
+          "apelido": "VOLLU70",
+          "cidade": "Niterói",
+          "uf": "RJ",
+          "valor": 800,
+          "data": "2026-11-24 14:13:10"
+        },
         {
           "apelido": "JCMOTOS",
           "cidade": "Petrópolis",
@@ -2112,7 +2276,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.98
       },
-      "fipeDiferenca": -90.7
+      "fipeDiferenca": -88.1
     },
     {
       "id": 2466,
@@ -2138,15 +2302,22 @@
       "descricao": "Honda/Cg 150 Fan Esi | LLB2979/RJ | 2009/2010 | Chassi: 9C2KC1550AR025284 | Renavam: 181562790 | Motor: KC15E5A025284 | Cinza | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 600,
+      "lanceAtual": 700,
       "incremento": 100,
-      "valor": 600,
-      "proximoLance": 700,
+      "valor": 700,
+      "proximoLance": 800,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1325,
-      "totalLances": 2,
+      "custoEstimado": 1430,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "VOLLU70",
+          "cidade": "Niterói",
+          "uf": "RJ",
+          "valor": 700,
+          "data": "2026-11-24 14:13:35"
+        },
         {
           "apelido": "ALEXANDRE1",
           "cidade": "Petrópolis",
@@ -2179,7 +2350,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -93.9
+      "fipeDiferenca": -92.8
     },
     {
       "id": 2469,
@@ -2267,15 +2438,23 @@
       "descricao": "Honda/Cg 160 Fan | KYW7398/RJ | 2018/2018 | Chassi: 9C2KC2200JR301714 | Renavam: 1146905073 | Motor: KC22E0J301757 | Branca | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": null,
+      "lanceAtual": 1000,
       "incremento": 100,
       "valor": 1000,
-      "proximoLance": 1000,
+      "proximoLance": 1100,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1745,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "JUNIOR1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-25 07:28:32"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4026/arquivos/6aff1db72b35b-6aff1db739584.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4026/arquivos/6aff1db8be3e2-6aff1db8cc5bc.jpg",
@@ -2429,15 +2608,23 @@
       "descricao": "Honda/Cb 300R | KRZ1G26/RJ | 2009/2010 | Chassi: 9C2NC4310AR029218 | Renavam: 171494377 | Motor: NC43E1A029218 | Preta | Gasolina | Veículo Conservado. Sem Placa No Físico, Regularização Por Conta Do Arrematante.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": null,
+      "lanceAtual": 500,
       "incremento": 100,
       "valor": 500,
-      "proximoLance": 500,
+      "proximoLance": 600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1220,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-24 21:34:42"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4029/arquivos/6aff1da6d0282-6aff1da6de0a6.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4029/arquivos/6aff1da7ee6ed-6aff1da808471.jpg",
@@ -2599,15 +2786,43 @@
       "descricao": "Yamaha/Crosser Z Abs | SRU9D60/RJ | 2024/2024 | Chassi: 9C6DG25B0R0037684 | Renavam: 1394197206 | Motor: G3C5E-248885 | Vermelha | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 4000,
       "lanceInicial": 4000,
-      "lanceAtual": 4000,
+      "lanceAtual": 4400,
       "incremento": 100,
-      "valor": 4000,
-      "proximoLance": 4100,
+      "valor": 4400,
+      "proximoLance": 4500,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 4895,
-      "totalLances": 1,
+      "custoEstimado": 5315,
+      "totalLances": 5,
       "lances": [
+        {
+          "apelido": "WILL3",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 4400,
+          "data": "2026-11-25 09:27:10"
+        },
+        {
+          "apelido": "FELIPE ABREU",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 4300,
+          "data": "2026-11-25 08:48:47"
+        },
+        {
+          "apelido": "WASLAM",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 4200,
+          "data": "2026-11-25 02:27:29"
+        },
+        {
+          "apelido": "FELIPE ABREU",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 4100,
+          "data": "2026-11-24 14:37:31"
+        },
         {
           "apelido": "GARIMPEIRO",
           "cidade": "Belford Roxo",
@@ -2631,7 +2846,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.97
       },
-      "fipeDiferenca": -78.6
+      "fipeDiferenca": -76.5
     },
     {
       "id": 2475,
@@ -2769,15 +2984,23 @@
       "descricao": "Honda/Cg 150 Titan Esd | LPI2E41/RJ | 2008/2009 | Chassi: 9C2KC15309R006812 | Renavam: 123126312 | Motor: KC15E39006812 | Preta | Gasolina | Veículo Conservado. Sem Placa No Físico, Regularização Por Conta Do Arrematante.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": null,
+      "lanceAtual": 300,
       "incremento": 100,
       "valor": 300,
-      "proximoLance": 300,
+      "proximoLance": 400,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1010,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "LIMAREIS",
+          "cidade": "Rio de Janeiro",
+          "uf": "RJ",
+          "valor": 300,
+          "data": "2026-11-24 22:18:12"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4035/arquivos/6aff1dc6f1567-6aff1dc70b8f9.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4035/arquivos/6aff1dc81833f-6aff1dc8263f7.jpg",
@@ -2923,15 +3146,23 @@
       "descricao": "Jta/Suzuki En125 Yes | KRG1160/RJ | 2008/2008 | Chassi: 9CDNF41LJ8M214767 | Renavam: 971364931 | Motor: F466BR271980 | Vermelha | Gasolina | Veículo Conservado. Veículo sem placa no físico, regularização por conta do arrematante.",
       "avaliacao": 200,
       "lanceInicial": 200,
-      "lanceAtual": null,
+      "lanceAtual": 200,
       "incremento": 100,
       "valor": 200,
-      "proximoLance": 200,
+      "proximoLance": 300,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 905,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "VITOR1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 200,
+          "data": "2026-11-24 17:25:56"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4038/arquivos/6aff1d6ac5bdd-6aff1d6ad4364.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4038/arquivos/6aff1d6bd4c57-6aff1d6be2c9b.jpg",
@@ -3137,15 +3368,29 @@
       "descricao": "Jta/Suzuki En125 Yes | KVB5241/RJ | 2008/2008 | Chassi: 9CDNF41LJ8M222231 | Renavam: 132443619 | Motor: F466BR279477 | Preta | Gasolina | Veículo Conservado.",
       "avaliacao": 200,
       "lanceInicial": 200,
-      "lanceAtual": 200,
+      "lanceAtual": 400,
       "incremento": 100,
-      "valor": 200,
-      "proximoLance": 300,
+      "valor": 400,
+      "proximoLance": 500,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 905,
-      "totalLances": 1,
+      "custoEstimado": 1115,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "LORENZO DEGANI",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 400,
+          "data": "2026-11-24 14:12:29"
+        },
+        {
+          "apelido": "SALINEIRA",
+          "cidade": "",
+          "uf": "",
+          "valor": 300,
+          "data": "2026-11-24 14:12:29"
+        },
         {
           "apelido": "LORENZO DEGANI",
           "cidade": "Petrópolis",
@@ -3169,7 +3414,7 @@
         "referencia": "novembro de 2026",
         "confianca": 1
       },
-      "fipeDiferenca": -96.5
+      "fipeDiferenca": -92.9
     },
     {
       "id": 2454,
@@ -3253,15 +3498,23 @@
       "descricao": "Yamaha/Factor Ybr125 K | KRW1846/RJ | 2011/2011 | Chassi: 9C6KE1520B0060452 | Renavam: 372323308 | Motor: E3G9E-060490 | Preta | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": null,
+      "lanceAtual": 500,
       "incremento": 100,
       "valor": 500,
-      "proximoLance": 500,
+      "proximoLance": 600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1220,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "KAUA01",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-24 14:24:53"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4044/arquivos/6aff1d8b05299-6aff1d8b135f2.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4044/arquivos/6aff1d8c35c6f-6aff1d8c4418c.jpg",
@@ -3355,15 +3608,22 @@
       "descricao": "Honda/Cg 160 Titan | RIV3F73/RJ | 2021/2021 | Chassi: 9C2KC2210MR033261 | Renavam: 1264074376 | Motor: KC22E1M033327 | Azul | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1500,
       "lanceInicial": 1500,
-      "lanceAtual": 1700,
+      "lanceAtual": 1800,
       "incremento": 100,
-      "valor": 1700,
-      "proximoLance": 1800,
+      "valor": 1800,
+      "proximoLance": 1900,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 2480,
-      "totalLances": 2,
+      "custoEstimado": 2585,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "MATEUS 03",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1800,
+          "data": "2026-11-24 12:47:51"
+        },
         {
           "apelido": "LHA",
           "cidade": "Petrópolis",
@@ -3394,7 +3654,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.98
       },
-      "fipeDiferenca": -89
+      "fipeDiferenca": -88.3
     },
     {
       "id": 2464,
@@ -3481,15 +3741,23 @@
       "descricao": "Honda/Cg 125 Fan | / | 2008/2008 | Chassi: 9C2JC30708R770840 | Renavam: | Motor: JC30E78770840 | Preta | Gasolina | Veículo Conservado. Placa no físico (KOJ0020) não pertence ao veículo. Veículo de primeiro emplacamento, regularização por conta do arrematante",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": null,
+      "lanceAtual": 300,
       "incremento": 100,
       "valor": 300,
-      "proximoLance": 300,
+      "proximoLance": 400,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1010,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "VITOR1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 300,
+          "data": "2026-11-24 17:27:12"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4048/arquivos/6aff1daba8817-6aff1dabb7ba3.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4048/arquivos/6aff1dad23091-6aff1dad31ac5.jpg",
@@ -3583,15 +3851,23 @@
       "descricao": "Honda/Cg 150 Titan Es | LUX3631/RJ | 2005/2006 | Chassi: 9C2KC08506R815728 | Renavam: 874385300 | Motor: KC08E56815728 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": null,
+      "lanceAtual": 300,
       "incremento": 100,
       "valor": 300,
-      "proximoLance": 300,
+      "proximoLance": 400,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1010,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "LIMAREIS",
+          "cidade": "Rio de Janeiro",
+          "uf": "RJ",
+          "valor": 300,
+          "data": "2026-11-24 22:17:07"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4050/arquivos/6aff1db99a54d-6aff1db9a8b7c.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4050/arquivos/6aff1dbaea267-6aff1dbb06668.jpg",
@@ -4023,15 +4299,29 @@
       "descricao": "Yamaha/Fazer Ys250 | LVA7D17/RJ | 2006/2006 | Chassi: 9C6KG017060021045 | Renavam: 889637644 | Motor: G347E-021217 | Preta | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 500,
+      "lanceAtual": 700,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 600,
+      "valor": 700,
+      "proximoLance": 800,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1220,
-      "totalLances": 1,
+      "custoEstimado": 1430,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "VITOR1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 700,
+          "data": "2026-11-24 17:27:48"
+        },
+        {
+          "apelido": "VOLLU70",
+          "cidade": "Niterói",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 15:10:07"
+        },
         {
           "apelido": "FLC",
           "cidade": "Petrópolis",
@@ -4055,7 +4345,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.97
       },
-      "fipeDiferenca": -93.7
+      "fipeDiferenca": -91.2
     },
     {
       "id": 2488,
@@ -4849,15 +5139,36 @@
       "descricao": "Honda/Cg 160 Start | LTW1E93/RJ | 2018/2019 | Chassi: 9C2KC2500KR006368 | Renavam: 1201845472 | Motor: KC25E0K006387 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": 1200,
+      "lanceAtual": 1500,
       "incremento": 100,
-      "valor": 1200,
-      "proximoLance": 1300,
+      "valor": 1500,
+      "proximoLance": 1600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1955,
-      "totalLances": 3,
+      "custoEstimado": 2270,
+      "totalLances": 6,
       "lances": [
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1500,
+          "data": "2026-11-24 22:44:57"
+        },
+        {
+          "apelido": "DANNI",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1400,
+          "data": "2026-11-24 19:56:16"
+        },
+        {
+          "apelido": "VOLLU70",
+          "cidade": "Niterói",
+          "uf": "RJ",
+          "valor": 1300,
+          "data": "2026-11-24 15:15:45"
+        },
         {
           "apelido": "LHA",
           "cidade": "Petrópolis",
@@ -4895,7 +5206,7 @@
         "referencia": "novembro de 2026",
         "confianca": 1
       },
-      "fipeDiferenca": -90.7
+      "fipeDiferenca": -88.3
     },
     {
       "id": 2498,
@@ -5075,84 +5386,84 @@
       "descricao": "Honda/Cb300F Twister Cbs | LUQ5G53/RJ | 2023/2023 | Chassi: 9C2NC6100PR004846 | Renavam: 1346330538 | Motor: NC61E0P004766 | Vermelha | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 2500,
       "lanceInicial": 2500,
-      "lanceAtual": 3900,
+      "lanceAtual": 7200,
       "incremento": 100,
-      "valor": 3900,
-      "proximoLance": 4000,
+      "valor": 7200,
+      "proximoLance": 7300,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 4790,
-      "totalLances": 15,
+      "custoEstimado": 8255,
+      "totalLances": 29,
       "lances": [
+        {
+          "apelido": "JON13",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 7200,
+          "data": "2026-11-25 09:13:56"
+        },
+        {
+          "apelido": "FELIPE ABREU",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 7100,
+          "data": "2026-11-25 08:49:25"
+        },
+        {
+          "apelido": "JON13",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 7000,
+          "data": "2026-11-24 20:59:02"
+        },
+        {
+          "apelido": "DANNI",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 5100,
+          "data": "2026-11-24 19:52:20"
+        },
+        {
+          "apelido": "FELIPE ABREU",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 5000,
+          "data": "2026-11-24 18:19:52"
+        },
         {
           "apelido": "SALINEIRA",
           "cidade": "",
           "uf": "",
-          "valor": 3900,
-          "data": "2026-11-24 00:43:24"
+          "valor": 4800,
+          "data": "2026-11-24 16:42:13"
         },
         {
-          "apelido": "LHA",
+          "apelido": "FELIPE ABREU",
           "cidade": "Petrópolis",
           "uf": "RJ",
-          "valor": 3800,
-          "data": "2026-11-23 23:45:02"
+          "valor": 4700,
+          "data": "2026-11-24 15:53:23"
         },
         {
-          "apelido": "RENAN",
-          "cidade": "Duque de Caxias",
-          "uf": "RJ",
-          "valor": 3700,
-          "data": "2026-11-23 20:43:42"
-        },
-        {
-          "apelido": "TEILORCG",
-          "cidade": "Tanguá",
-          "uf": "RJ",
-          "valor": 3600,
-          "data": "2026-11-23 19:10:11"
-        },
-        {
-          "apelido": "ARREMATEITUDO",
+          "apelido": "DANNI",
           "cidade": "Petrópolis",
           "uf": "RJ",
-          "valor": 3500,
-          "data": "2026-11-23 18:37:28"
-        },
-        {
-          "apelido": "LB",
-          "cidade": "Petrópolis",
-          "uf": "RJ",
-          "valor": 3400,
-          "data": "2026-11-23 18:30:43"
+          "valor": 4600,
+          "data": "2026-11-24 15:20:05"
         },
         {
           "apelido": "JOTA",
           "cidade": "Petrópolis",
           "uf": "RJ",
-          "valor": 3300,
-          "data": "2026-11-23 18:12:47"
+          "valor": 4500,
+          "data": "2026-11-24 15:18:56"
         },
         {
-          "apelido": "CLÁUDIO1",
+          "apelido": "FELIPE ABREU",
           "cidade": "Petrópolis",
           "uf": "RJ",
-          "valor": 3200,
-          "data": "2026-11-23 16:59:59"
-        },
-        {
-          "apelido": "JOTA",
-          "cidade": "Petrópolis",
-          "uf": "RJ",
-          "valor": 3100,
-          "data": "2026-11-23 16:20:57"
-        },
-        {
-          "apelido": "CLÁUDIO1",
-          "cidade": "Petrópolis",
-          "uf": "RJ",
-          "valor": 3000,
-          "data": "2026-11-23 11:20:46"
+          "valor": 4400,
+          "data": "2026-11-24 14:35:24"
         }
       ],
       "fotos": [
@@ -5170,7 +5481,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -83.2
+      "fipeDiferenca": -69
     },
     {
       "id": 2507,
@@ -5496,15 +5807,36 @@
       "descricao": "Honda/Cb 300R | KOL6953/RJ | 2011/2011 | Chassi: 9C2NC4310BR252558 | Renavam: 351108904 | Motor: NC43E1B252558 | Preta | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 500,
+      "lanceAtual": 800,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 600,
+      "valor": 800,
+      "proximoLance": 900,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1220,
-      "totalLances": 1,
+      "custoEstimado": 1535,
+      "totalLances": 4,
       "lances": [
+        {
+          "apelido": "RAAY",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 800,
+          "data": "2026-11-25 07:56:36"
+        },
+        {
+          "apelido": "CACAU",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 700,
+          "data": "2026-11-25 07:38:53"
+        },
+        {
+          "apelido": "RODRIGO BARBULA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 18:33:36"
+        },
         {
           "apelido": "BETOLDC",
           "cidade": "Rio de Janeiro",
@@ -5528,7 +5860,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -95.8
+      "fipeDiferenca": -93.3
     },
     {
       "id": 2519,
@@ -5554,15 +5886,23 @@
       "descricao": "Yamaha/Factor Ybr125 Ed | LPQ9008/RJ | 2010/2010 | Chassi: 9C6KE1200A0061388 | Renavam: 230779832 | Motor: E3C8E-061392 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": null,
+      "lanceAtual": 500,
       "incremento": 100,
       "valor": 500,
-      "proximoLance": 500,
+      "proximoLance": 600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1220,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-24 22:23:15"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4084/arquivos/6aff1e56b91db-6aff1e56c9d85.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4084/arquivos/6aff1e580c8dc-6aff1e581c5f0.jpg",
@@ -5766,15 +6106,23 @@
       "descricao": "Yamaha/Factor Ybr125 Ed | LPO7J48/RJ | 2009/2010 | Chassi: 9C6KE1200A0043314 | Renavam: 204394970 | Motor: E3C8E-043314 | Roxa | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": null,
+      "lanceAtual": 500,
       "incremento": 100,
       "valor": 500,
-      "proximoLance": 500,
+      "proximoLance": 600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1220,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "MARCELIM",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-24 14:01:46"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4088/arquivos/6aff1e38a97a6-6aff1e38bac68.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4088/arquivos/6aff1e3a0b1cc-6aff1e3a1b188.jpg",
@@ -5818,15 +6166,29 @@
       "descricao": "Honda/Nxr150 Bros Esd | KOU2914/RJ | 2010/2011 | Chassi: 9C2KD0540BR514689 | Renavam: 281087784 | Motor: KD05E4B514689 | Vermelha | Alco/Gasol | Veículo Conservado. Sem Placa No Físico, Regularização Por Conta Do Arrematante.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 500,
+      "lanceAtual": 700,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 600,
+      "valor": 700,
+      "proximoLance": 800,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1220,
-      "totalLances": 1,
+      "custoEstimado": 1430,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "MOLTER",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 700,
+          "data": "2026-11-24 22:12:38"
+        },
+        {
+          "apelido": "LCMOULIN",
+          "cidade": "Itaboraí",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 16:10:49"
+        },
         {
           "apelido": "CLEBERLUIZ",
           "cidade": "Niterói",
@@ -5850,7 +6212,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.98
       },
-      "fipeDiferenca": -95.4
+      "fipeDiferenca": -93.6
     },
     {
       "id": 2512,
@@ -5978,15 +6340,22 @@
       "descricao": "Honda/Cg 150 Titan Ks | LKR9309/RJ | 2008/2008 | Chassi: 9C2KC08108R244652 | Renavam: 976548836 | Motor: KC08E18244652 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 600,
+      "lanceAtual": 700,
       "incremento": 100,
-      "valor": 600,
-      "proximoLance": 700,
+      "valor": 700,
+      "proximoLance": 800,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1325,
-      "totalLances": 2,
+      "custoEstimado": 1430,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "KALE VIEIRA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 700,
+          "data": "2026-11-24 14:58:36"
+        },
         {
           "apelido": "ALEXANDRE1",
           "cidade": "Petrópolis",
@@ -6017,7 +6386,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -93.1
+      "fipeDiferenca": -91.9
     },
     {
       "id": 2518,
@@ -6307,15 +6676,22 @@
       "descricao": "Honda/Cg 150 Sport | LPE2773/RJ | 2008/2008 | Chassi: 9C2KC08608R015702 | Renavam: 962784770 | Motor: KC08E68015702 | Cinza | Gasolina | Veículo Conservado.",
       "avaliacao": 200,
       "lanceInicial": 200,
-      "lanceAtual": 200,
+      "lanceAtual": 300,
       "incremento": 100,
-      "valor": 200,
-      "proximoLance": 300,
+      "valor": 300,
+      "proximoLance": 400,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 905,
-      "totalLances": 1,
+      "custoEstimado": 1010,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "SERENO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 300,
+          "data": "2026-11-24 15:02:46"
+        },
         {
           "apelido": "ROSCAO",
           "cidade": "Teresópolis",
@@ -6339,7 +6715,7 @@
         "referencia": "novembro de 2026",
         "confianca": 1
       },
-      "fipeDiferenca": -97.9
+      "fipeDiferenca": -96.8
     },
     {
       "id": 2526,
@@ -6367,15 +6743,30 @@
       "descricao": "Honda/Cg 125 Fan Ks | LQF5B66/RJ | 2011/2012 | Chassi: 9C2JC4110CR469319 | Renavam: 457238330 | Motor: JC41E1C469319 | Vermelha | Gasolina | Veículo Conservado. Placa No Físico Adulterada, Regularização Por Conta Do Arrematante.",
       "avaliacao": 200,
       "lanceInicial": 200,
-      "lanceAtual": null,
+      "lanceAtual": 400,
       "incremento": 100,
-      "valor": 200,
-      "proximoLance": 200,
+      "valor": 400,
+      "proximoLance": 500,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 905,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1115,
+      "totalLances": 2,
+      "lances": [
+        {
+          "apelido": "MATHEUS3",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 400,
+          "data": "2026-11-24 20:48:38"
+        },
+        {
+          "apelido": "RODRIGO BARBULA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 300,
+          "data": "2026-11-24 18:34:39"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4099/arquivos/6aff1e77db33d-6aff1e77ead01.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4099/arquivos/6aff1e790c85b-6aff1e791d0ea.jpg",
@@ -6391,7 +6782,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -97.7
+      "fipeDiferenca": -95.4
     },
     {
       "id": 2527,
@@ -6741,15 +7132,22 @@
       "descricao": "Honda/Cg 160 Start | TUV1J30/RJ | 2024/2024 | Chassi: 9C2KC2500RR065602 | Renavam: 1451126287 | Motor: KC25E0R065899 | Prata | Gasolina | Veículo Conservado.",
       "avaliacao": 2000,
       "lanceInicial": 2000,
-      "lanceAtual": 2100,
+      "lanceAtual": 2500,
       "incremento": 100,
-      "valor": 2100,
-      "proximoLance": 2200,
+      "valor": 2500,
+      "proximoLance": 2600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 2900,
-      "totalLances": 2,
+      "custoEstimado": 3320,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "PEDROHENRIQUE3",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2500,
+          "data": "2026-11-24 13:11:39"
+        },
         {
           "apelido": "JOYCE",
           "cidade": "Petrópolis",
@@ -6780,7 +7178,7 @@
         "referencia": "novembro de 2026",
         "confianca": 1
       },
-      "fipeDiferenca": -87.1
+      "fipeDiferenca": -84.6
     },
     {
       "id": 2534,
@@ -6806,15 +7204,23 @@
       "descricao": "Honda/Nxr150 Bros Ks | KYW2753/RJ | 2011/2011 | Chassi: 9C2KD0560BR104268 | Renavam: 352305428 | Motor: KD05E6B104268 | Preta | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": null,
+      "lanceAtual": 1000,
       "incremento": 100,
       "valor": 1000,
-      "proximoLance": 1000,
+      "proximoLance": 1100,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1745,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "KAUA01",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-24 14:28:22"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4107/arquivos/6aff260ede213-6aff260eec552.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4107/arquivos/6aff261013ce7-6aff2610220db.jpg",
@@ -7230,15 +7636,29 @@
       "descricao": "Honda/Cg 160 Fan | SRV3D10/RJ | 2024/2024 | Chassi: 9C2KC2200RR021543 | Renavam: 1398935295 | Motor: KC22E0R022014 | Preta | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 2000,
       "lanceInicial": 2000,
-      "lanceAtual": 2400,
+      "lanceAtual": 2800,
       "incremento": 100,
-      "valor": 2400,
-      "proximoLance": 2500,
+      "valor": 2800,
+      "proximoLance": 2900,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 3215,
-      "totalLances": 5,
+      "custoEstimado": 3635,
+      "totalLances": 7,
       "lances": [
+        {
+          "apelido": "MARCYO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2800,
+          "data": "2026-11-24 22:21:25"
+        },
+        {
+          "apelido": "PCOUTO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2700,
+          "data": "2026-11-24 15:19:34"
+        },
         {
           "apelido": "JOTA",
           "cidade": "Petrópolis",
@@ -7290,7 +7710,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -86.4
+      "fipeDiferenca": -84.1
     },
     {
       "id": 2543,
@@ -7564,15 +7984,23 @@
       "descricao": "Honda/Cg 160 Start | SRM6C71/RJ | 2022/2023 | Chassi: 9C2KC2500PR024240 | Renavam: 1378067530 | Motor: KC25E0P024456 | Azul | Gasolina | Veículo Conservado.",
       "avaliacao": 1500,
       "lanceInicial": 1500,
-      "lanceAtual": null,
+      "lanceAtual": 1500,
       "incremento": 100,
       "valor": 1500,
-      "proximoLance": 1500,
+      "proximoLance": 1600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 2270,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "MARIO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1500,
+          "data": "2026-11-24 20:20:27"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4120/arquivos/6aff2653134c8-6aff2653221b4.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4120/arquivos/6aff26542c76d-6aff26543b8b6.jpg",
@@ -7926,15 +8354,50 @@
       "descricao": "Yamaha/Crosser Z Abs | LUM7H44/RJ | 2023/2023 | Chassi: 9C6DG25B0P0015782 | Renavam: 1345800158 | Motor: G3C5E-206085 | Azul | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 2000,
       "lanceInicial": 2000,
-      "lanceAtual": 2300,
+      "lanceAtual": 3000,
       "incremento": 100,
-      "valor": 2300,
-      "proximoLance": 2400,
+      "valor": 3000,
+      "proximoLance": 3100,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 3110,
-      "totalLances": 3,
+      "custoEstimado": 3845,
+      "totalLances": 8,
       "lances": [
+        {
+          "apelido": "JON13",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 3000,
+          "data": "2026-11-24 22:59:55"
+        },
+        {
+          "apelido": "LB",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2700,
+          "data": "2026-11-24 22:22:39"
+        },
+        {
+          "apelido": "LRABELLOREIS",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2600,
+          "data": "2026-11-24 21:22:17"
+        },
+        {
+          "apelido": "JON13",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2500,
+          "data": "2026-11-24 21:07:19"
+        },
+        {
+          "apelido": "LB",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2400,
+          "data": "2026-11-24 10:28:37"
+        },
         {
           "apelido": "LHA",
           "cidade": "Petrópolis",
@@ -7972,7 +8435,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.97
       },
-      "fipeDiferenca": -87
+      "fipeDiferenca": -83.1
     },
     {
       "id": 2555,
@@ -8265,15 +8728,23 @@
       "descricao": "Honda/Cbx 250 Twister | LKU5197/RJ | 2008/2008 | Chassi: 9C2MC35008R096279 | Renavam: 119043785 | Motor: MC35E-8096279 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": null,
+      "lanceAtual": 500,
       "incremento": 100,
       "valor": 500,
-      "proximoLance": 500,
+      "proximoLance": 600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1220,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-24 22:25:09"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4133/arquivos/6aff26984af40-6aff26985952a.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4133/arquivos/6aff2699e5a98-6aff2699f3b00.jpg",
@@ -8549,15 +9020,22 @@
       "descricao": "Honda/Nxr150 Bros Es | LPZ7191/RJ | 2011/2012 | Chassi: 9C2KD0550CR500071 | Renavam: 349637008 | Motor: KD05E5C500071 | Vermelha | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": 1000,
+      "lanceAtual": 1100,
       "incremento": 100,
-      "valor": 1000,
-      "proximoLance": 1100,
+      "valor": 1100,
+      "proximoLance": 1200,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1745,
-      "totalLances": 1,
+      "custoEstimado": 1850,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "LHA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1100,
+          "data": "2026-11-25 06:50:02"
+        },
         {
           "apelido": "SANTANAFF7",
           "cidade": "Petrópolis",
@@ -8581,7 +9059,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.98
       },
-      "fipeDiferenca": -90.9
+      "fipeDiferenca": -90
     },
     {
       "id": 2573,
@@ -9089,15 +9567,30 @@
       "descricao": "Yamaha/Ybr150 Factor E | KXA7A42/RJ | 2016/2016 | Chassi: 9C6RG3110G0002966 | Renavam: 1079407569 | Motor: G3G2E-010268 | Preta | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": null,
+      "lanceAtual": 1100,
       "incremento": 100,
-      "valor": 1000,
-      "proximoLance": 1000,
+      "valor": 1100,
+      "proximoLance": 1200,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1745,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1850,
+      "totalLances": 2,
+      "lances": [
+        {
+          "apelido": "LHA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1100,
+          "data": "2026-11-25 06:55:13"
+        },
+        {
+          "apelido": "JUNIOR1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-24 11:50:32"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4148/arquivos/6aff26bf889aa-6aff26bf977d4.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4148/arquivos/6aff26c0da913-6aff26c0e970a.jpg",
@@ -9113,7 +9606,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -90.5
+      "fipeDiferenca": -89.6
     },
     {
       "id": 2574,
@@ -9345,15 +9838,29 @@
       "descricao": "Yamaha/Ybr150 Factor Ed | KZO8C60/RJ | 2018/2018 | Chassi: 9C6RG3140J0017111 | Renavam: 1167080642 | Motor: G3G2E-064414 | Vermelha | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": 1300,
+      "lanceAtual": 1500,
       "incremento": 100,
-      "valor": 1300,
-      "proximoLance": 1400,
+      "valor": 1500,
+      "proximoLance": 1600,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 2060,
-      "totalLances": 4,
+      "custoEstimado": 2270,
+      "totalLances": 6,
       "lances": [
+        {
+          "apelido": "BERNARFO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1500,
+          "data": "2026-11-25 09:56:35"
+        },
+        {
+          "apelido": "LHA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1400,
+          "data": "2026-11-25 06:59:42"
+        },
         {
           "apelido": "LB",
           "cidade": "Petrópolis",
@@ -9398,7 +9905,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -89.4
+      "fipeDiferenca": -87.7
     },
     {
       "id": 2581,
@@ -9424,15 +9931,22 @@
       "descricao": "Honda/Cg 150 Titan Esd | LCL9906/RJ | 2004/2005 | Chassi: 9C2KC08205R001813 | Renavam: 839314531 | Motor: KC08E25001813 | Preta | Gasolina | Veículo Conservado.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": 300,
+      "lanceAtual": 400,
       "incremento": 100,
-      "valor": 300,
-      "proximoLance": 400,
+      "valor": 400,
+      "proximoLance": 500,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1010,
-      "totalLances": 1,
+      "custoEstimado": 1115,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 400,
+          "data": "2026-11-24 22:17:58"
+        },
         {
           "apelido": "DIONATAN321",
           "cidade": "Petrópolis",
@@ -9456,7 +9970,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.98
       },
-      "fipeDiferenca": -96.7
+      "fipeDiferenca": -95.6
     },
     {
       "id": 2582,
@@ -9484,15 +9998,23 @@
       "descricao": "Honda/Cg 160 Start | KZN9A02/RJ | 2018/2018 | Chassi: 9C2KC2500JR141013 | Renavam: 1165646800 | Motor: KC25E0J141061 | Vermelha | Gasolina | Veículo Conservado. Sem Placa No Físico, Regularização Por Conta Do Arrematante.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": null,
+      "lanceAtual": 1000,
       "incremento": 100,
       "valor": 1000,
-      "proximoLance": 1000,
+      "proximoLance": 1100,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1745,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "LHA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-25 07:03:59"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4155/arquivos/6aff26f4d3e70-6aff26f4e3941.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4155/arquivos/6aff26f63c5a9-6aff26f64b67c.jpg",
@@ -9636,15 +10158,36 @@
       "descricao": "Honda/Cb 300R | JIS0752/RJ | 2011/2011 | Chassi: 9C2NC4310BR250486 | Renavam: 322295726 | Motor: NC43E1B250486 | Amarela | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 800,
+      "lanceAtual": 1100,
       "incremento": 100,
-      "valor": 800,
-      "proximoLance": 900,
+      "valor": 1100,
+      "proximoLance": 1200,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1535,
-      "totalLances": 3,
+      "custoEstimado": 1850,
+      "totalLances": 6,
       "lances": [
+        {
+          "apelido": "WASLAM",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1100,
+          "data": "2026-11-25 02:24:14"
+        },
+        {
+          "apelido": "MILA1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-24 17:03:52"
+        },
+        {
+          "apelido": "WASLAM",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 900,
+          "data": "2026-11-24 13:01:02"
+        },
         {
           "apelido": "YAGOSOARES",
           "cidade": "Rio de Janeiro",
@@ -9682,7 +10225,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -93.3
+      "fipeDiferenca": -90.8
     },
     {
       "id": 2586,
@@ -9922,15 +10465,30 @@
       "descricao": "Yamaha/Xtz 125E | KXJ0G72/RJ | 2007/2007 | Chassi: 9C6KE093070018303 | Renavam: 922322945 | Motor: E385E-018378 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": null,
+      "lanceAtual": 1100,
       "incremento": 100,
-      "valor": 1000,
-      "proximoLance": 1000,
+      "valor": 1100,
+      "proximoLance": 1200,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1745,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1850,
+      "totalLances": 2,
+      "lances": [
+        {
+          "apelido": "LHA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1100,
+          "data": "2026-11-25 07:08:43"
+        },
+        {
+          "apelido": "MOLTER",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-24 17:01:26"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4163/arquivos/6aff27e71fdf8-6aff27e72f480.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4163/arquivos/6aff27e82ab3c-6aff27e839707.jpg",
@@ -9946,7 +10504,7 @@
         "referencia": "novembro de 2026",
         "confianca": 1
       },
-      "fipeDiferenca": -86.5
+      "fipeDiferenca": -85.1
     },
     {
       "id": 2591,
@@ -9972,15 +10530,30 @@
       "descricao": "Honda/Cg 150 Titan Ks | KYL0514/RJ | 2007/2007 | Chassi: 9C2KC08107R146460 | Renavam: 918682916 | Motor: KC08E17146460 | Prata | Gasolina | Veículo Conservado.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": null,
+      "lanceAtual": 400,
       "incremento": 100,
-      "valor": 300,
-      "proximoLance": 300,
+      "valor": 400,
+      "proximoLance": 500,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1010,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1115,
+      "totalLances": 2,
+      "lances": [
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 400,
+          "data": "2026-11-24 22:22:15"
+        },
+        {
+          "apelido": "SERENO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 300,
+          "data": "2026-11-24 15:09:52"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4164/arquivos/6aff27ec7dd93-6aff27ec8d585.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4164/arquivos/6aff27ed9686e-6aff27eda5942.jpg",
@@ -9996,7 +10569,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -96.4
+      "fipeDiferenca": -95.3
     },
     {
       "id": 2592,
@@ -10498,15 +11071,43 @@
       "descricao": "Ford/Ecosport Xlt1.6Flex | JRF0097/RJ | 2008/2008 | Chassi: 9BFZE16P888936163 | Renavam: 956744656 | Motor: QFJA88936163 | Preta | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 700,
       "lanceInicial": 700,
-      "lanceAtual": 1200,
+      "lanceAtual": 1600,
       "incremento": 100,
-      "valor": 1200,
-      "proximoLance": 1300,
+      "valor": 1600,
+      "proximoLance": 1700,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 2055,
-      "totalLances": 6,
+      "custoEstimado": 2475,
+      "totalLances": 10,
       "lances": [
+        {
+          "apelido": "WILL3",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1600,
+          "data": "2026-11-25 09:31:22"
+        },
+        {
+          "apelido": "ODIMARCARRIELO",
+          "cidade": "Itaocara",
+          "uf": "RJ",
+          "valor": 1500,
+          "data": "2026-11-25 00:34:41"
+        },
+        {
+          "apelido": "LRABELLOREIS",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1400,
+          "data": "2026-11-24 22:04:32"
+        },
+        {
+          "apelido": "PEDRINHO22",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1300,
+          "data": "2026-11-24 14:26:28"
+        },
         {
           "apelido": "VICTORSARAIVA",
           "cidade": "Petrópolis",
@@ -10568,7 +11169,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.95
       },
-      "fipeDiferenca": -96.5
+      "fipeDiferenca": -95.3
     },
     {
       "id": 2604,
@@ -10594,15 +11195,30 @@
       "descricao": "I/Chery Tiggo 2.0 | LPS7704/RJ | 2010/2011 | Chassi: LVVDB14B8BD020799 | Renavam: 268023689 | Motor: SQR484FAFAH06398 | Prata | Gasolina | Veículo Conservado.",
       "avaliacao": 5000,
       "lanceInicial": 5000,
-      "lanceAtual": null,
+      "lanceAtual": 5100,
       "incremento": 100,
-      "valor": 5000,
-      "proximoLance": 5000,
+      "valor": 5100,
+      "proximoLance": 5200,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 6045,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 6150,
+      "totalLances": 2,
+      "lances": [
+        {
+          "apelido": "LEONELLO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 5100,
+          "data": "2026-11-25 03:07:20"
+        },
+        {
+          "apelido": "VICTORSARAIVA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 5000,
+          "data": "2026-11-24 17:26:52"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4175/arquivos/6aff282b49d46-6aff282b55fe5.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4175/arquivos/6aff282c47536-6aff282c5659a.jpg",
@@ -10620,7 +11236,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.95
       },
-      "fipeDiferenca": -80.6
+      "fipeDiferenca": -80.2
     },
     {
       "id": 2606,
@@ -10697,84 +11313,84 @@
       "descricao": "I/Peugeot Partner Furgao | LNV2330/RJ | 2001/2001 | Chassi: 8AE5BLFX91G012080 | Renavam: 776466585 | Motor: 10KJV10003429 | Branca | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 1900,
+      "lanceAtual": 4100,
       "incremento": 100,
-      "valor": 1900,
-      "proximoLance": 2000,
+      "valor": 4100,
+      "proximoLance": 4200,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 2790,
-      "totalLances": 15,
+      "custoEstimado": 5100,
+      "totalLances": 28,
       "lances": [
         {
-          "apelido": "MARINHO",
-          "cidade": "Petrópolis",
+          "apelido": "RODRIGO.FCRJ",
+          "cidade": "Cachoeiras de Macacu",
           "uf": "RJ",
-          "valor": 1900,
-          "data": "2026-11-23 20:45:16"
+          "valor": 4100,
+          "data": "2026-11-25 07:00:16"
         },
         {
-          "apelido": "BRUNAO MOTOS",
-          "cidade": "Petrópolis",
+          "apelido": "BLASI",
+          "cidade": "Rio de Janeiro",
           "uf": "RJ",
-          "valor": 1800,
-          "data": "2026-11-23 20:22:14"
+          "valor": 4000,
+          "data": "2026-11-24 22:32:32"
         },
         {
           "apelido": "RODRIGO.FCRJ",
           "cidade": "Cachoeiras de Macacu",
           "uf": "RJ",
-          "valor": 1700,
-          "data": "2026-11-23 20:04:48"
-        },
-        {
-          "apelido": "BRUNAO MOTOS",
-          "cidade": "Petrópolis",
-          "uf": "RJ",
-          "valor": 1600,
-          "data": "2026-11-23 19:49:33"
-        },
-        {
-          "apelido": "VOLLU70",
-          "cidade": "Niterói",
-          "uf": "RJ",
-          "valor": 1500,
-          "data": "2026-11-23 19:24:18"
+          "valor": 3000,
+          "data": "2026-11-24 22:32:19"
         },
         {
           "apelido": "RODRIGO.FCRJ",
           "cidade": "Cachoeiras de Macacu",
           "uf": "RJ",
-          "valor": 1400,
-          "data": "2026-11-23 17:42:15"
+          "valor": 2900,
+          "data": "2026-11-24 22:32:12"
         },
         {
-          "apelido": "BRUNAO MOTOS",
-          "cidade": "Petrópolis",
+          "apelido": "BLASI",
+          "cidade": "Rio de Janeiro",
           "uf": "RJ",
-          "valor": 1300,
-          "data": "2026-11-23 15:18:11"
+          "valor": 2800,
+          "data": "2026-11-24 22:32:12"
         },
         {
           "apelido": "RODRIGO.FCRJ",
           "cidade": "Cachoeiras de Macacu",
           "uf": "RJ",
-          "valor": 1200,
-          "data": "2026-11-23 13:59:29"
+          "valor": 2700,
+          "data": "2026-11-24 20:50:20"
         },
         {
           "apelido": "BRUNAO MOTOS",
           "cidade": "Petrópolis",
           "uf": "RJ",
-          "valor": 1100,
-          "data": "2026-11-23 13:15:56"
+          "valor": 2600,
+          "data": "2026-11-24 20:50:20"
         },
         {
-          "apelido": "GARIMPEIRO",
-          "cidade": "Belford Roxo",
+          "apelido": "RODRIGO.FCRJ",
+          "cidade": "Cachoeiras de Macacu",
           "uf": "RJ",
-          "valor": 1000,
-          "data": "2026-11-23 11:04:06"
+          "valor": 2500,
+          "data": "2026-11-24 18:30:26"
+        },
+        {
+          "apelido": "RODRIGO BARBULA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2400,
+          "data": "2026-11-24 18:30:26"
+        },
+        {
+          "apelido": "RODRIGO.FCRJ",
+          "cidade": "Cachoeiras de Macacu",
+          "uf": "RJ",
+          "valor": 2300,
+          "data": "2026-11-24 16:01:01"
         }
       ],
       "fotos": [
@@ -10794,7 +11410,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.97
       },
-      "fipeDiferenca": -84.6
+      "fipeDiferenca": -66.8
     },
     {
       "id": 2609,
@@ -10820,15 +11436,57 @@
       "descricao": "Vw/Saveiro Cs St Mb | LRZ8611/RJ | 2015/2015 | Chassi: 9BWKB45UXFP168353 | Renavam: 1050759580 | Motor: CCRC41580 | Branca | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 2000,
       "lanceInicial": 2000,
-      "lanceAtual": 3000,
+      "lanceAtual": 3600,
       "incremento": 100,
-      "valor": 3000,
-      "proximoLance": 3100,
+      "valor": 3600,
+      "proximoLance": 3700,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 3945,
-      "totalLances": 5,
+      "custoEstimado": 4575,
+      "totalLances": 11,
       "lances": [
+        {
+          "apelido": "MOHAMEED",
+          "cidade": "Rio das Ostras",
+          "uf": "RJ",
+          "valor": 3600,
+          "data": "2026-11-25 10:01:07"
+        },
+        {
+          "apelido": "ODIMARCARRIELO",
+          "cidade": "Itaocara",
+          "uf": "RJ",
+          "valor": 3500,
+          "data": "2026-11-25 00:40:47"
+        },
+        {
+          "apelido": "THAYANE",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 3400,
+          "data": "2026-11-24 20:06:07"
+        },
+        {
+          "apelido": "PESTANA",
+          "cidade": "Teresópolis",
+          "uf": "RJ",
+          "valor": 3300,
+          "data": "2026-11-24 17:37:26"
+        },
+        {
+          "apelido": "DJ JAPA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 3200,
+          "data": "2026-11-24 16:11:56"
+        },
+        {
+          "apelido": "PESTANA",
+          "cidade": "Teresópolis",
+          "uf": "RJ",
+          "valor": 3100,
+          "data": "2026-11-24 15:41:08"
+        },
         {
           "apelido": "THAYANE",
           "cidade": "Petrópolis",
@@ -10856,13 +11514,6 @@
           "uf": "RJ",
           "valor": 2100,
           "data": "2026-11-19 23:50:05"
-        },
-        {
-          "apelido": "ODIMARCARRIELO",
-          "cidade": "Itaocara",
-          "uf": "RJ",
-          "valor": 2000,
-          "data": "2026-11-19 19:29:19"
         }
       ],
       "fotos": [
@@ -11107,15 +11758,22 @@
       "descricao": "Vw/Gol 16V Plus | GXT1A09/RJ | 2000/2001 | Chassi: 9BWCA05X01T046563 | Renavam: 745334180 | Motor: AFR389818 | Bege | Gasolina | Veículo Conservado.",
       "avaliacao": 100,
       "lanceInicial": 100,
-      "lanceAtual": 500,
+      "lanceAtual": 600,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 600,
+      "valor": 600,
+      "proximoLance": 700,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1320,
-      "totalLances": 5,
+      "custoEstimado": 1425,
+      "totalLances": 6,
       "lances": [
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 22:27:47"
+        },
         {
           "apelido": "CARLOS LIMA",
           "cidade": "Petrópolis",
@@ -11169,7 +11827,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.97
       },
-      "fipeDiferenca": -95.1
+      "fipeDiferenca": -94.1
     },
     {
       "id": 2673,
@@ -11195,15 +11853,36 @@
       "descricao": "Fiat/Palio Fire Economy | HLR0037/RJ | 2011/2012 | Chassi: 9BD17106LC5745096 | Renavam: 312064756 | Motor: 310A10110217420 | Preta | Gasolina/Alcool/Gas Natural | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": 1100,
+      "lanceAtual": 1400,
       "incremento": 100,
-      "valor": 1100,
-      "proximoLance": 1200,
+      "valor": 1400,
+      "proximoLance": 1500,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1950,
-      "totalLances": 1,
+      "custoEstimado": 2265,
+      "totalLances": 4,
       "lances": [
+        {
+          "apelido": "ODIMARCARRIELO",
+          "cidade": "Itaocara",
+          "uf": "RJ",
+          "valor": 1400,
+          "data": "2026-11-25 00:36:49"
+        },
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1300,
+          "data": "2026-11-24 21:08:28"
+        },
+        {
+          "apelido": "PEDRINHO22",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1200,
+          "data": "2026-11-24 14:28:32"
+        },
         {
           "apelido": "CLÁUDIO1",
           "cidade": "Petrópolis",
@@ -11226,7 +11905,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.94
       },
-      "fipeDiferenca": -95.9
+      "fipeDiferenca": -94.8
     },
     {
       "id": 2603,
@@ -11252,15 +11931,22 @@
       "descricao": "I/Ford Focus Ghia 2.0Lha | ALM7772/RJ | 2003/2003 | Chassi: 8AFCZZFHA3J303060 | Renavam: 808998404 | Motor: 3J303060 | Prata | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 500,
+      "lanceAtual": 3000,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 600,
+      "valor": 3000,
+      "proximoLance": 3100,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1320,
-      "totalLances": 1,
+      "custoEstimado": 3945,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 3000,
+          "data": "2026-11-24 20:35:54"
+        },
         {
           "apelido": "ACBECK",
           "cidade": "Petrópolis",
@@ -11286,7 +11972,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.72
       },
-      "fipeDiferenca": -96.8
+      "fipeDiferenca": -81
     },
     {
       "id": 2605,
@@ -11379,15 +12065,22 @@
       "descricao": "Peugeot/206 14 Feline | LCL2634/RJ | 2004/2005 | Chassi: 9362AKFW95B015134 | Renavam: 843796200 | Motor: 10DBS10002060 | Vermelha | Gasolina/Gnv | Veículo Conservado.",
       "avaliacao": 100,
       "lanceInicial": 100,
-      "lanceAtual": 400,
+      "lanceAtual": 1000,
       "incremento": 100,
-      "valor": 400,
-      "proximoLance": 500,
+      "valor": 1000,
+      "proximoLance": 1100,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1215,
-      "totalLances": 3,
+      "custoEstimado": 1845,
+      "totalLances": 4,
       "lances": [
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-24 20:37:06"
+        },
         {
           "apelido": "LIMA92",
           "cidade": "São Gonçalo",
@@ -11427,7 +12120,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.95
       },
-      "fipeDiferenca": -96.1
+      "fipeDiferenca": -90.4
     },
     {
       "id": 2610,
@@ -11453,15 +12146,43 @@
       "descricao": "Fiat/Palio Elx Flex | KZW1358/RJ | 2005/2006 | Chassi: 9BD17140A62677936 | Renavam: 867833300 | Motor: 178F3011*6614002* | Azul | Gasolina/Alcool/Gas Natural | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 3000,
+      "lanceAtual": 3700,
       "incremento": 100,
-      "valor": 3000,
-      "proximoLance": 3100,
+      "valor": 3700,
+      "proximoLance": 3800,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 3945,
-      "totalLances": 19,
+      "custoEstimado": 4680,
+      "totalLances": 23,
       "lances": [
+        {
+          "apelido": "WILL3",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 3700,
+          "data": "2026-11-25 09:34:07"
+        },
+        {
+          "apelido": "MAIA22",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 3600,
+          "data": "2026-11-24 23:49:55"
+        },
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 3200,
+          "data": "2026-11-24 22:31:20"
+        },
+        {
+          "apelido": "RICARDOR",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 3100,
+          "data": "2026-11-24 15:42:37"
+        },
         {
           "apelido": "JUSTO",
           "cidade": "Petrópolis",
@@ -11503,34 +12224,6 @@
           "uf": "RJ",
           "valor": 2500,
           "data": "2026-11-20 19:54:44"
-        },
-        {
-          "apelido": "ARREMATEITUDO",
-          "cidade": "Petrópolis",
-          "uf": "RJ",
-          "valor": 2300,
-          "data": "2026-11-20 19:52:36"
-        },
-        {
-          "apelido": "SAMUA",
-          "cidade": "Petrópolis",
-          "uf": "RJ",
-          "valor": 2000,
-          "data": "2026-11-20 19:50:58"
-        },
-        {
-          "apelido": "ARREMATEITUDO",
-          "cidade": "Petrópolis",
-          "uf": "RJ",
-          "valor": 1500,
-          "data": "2026-11-20 19:40:33"
-        },
-        {
-          "apelido": "VIVIDEBEL",
-          "cidade": "Rio de Janeiro",
-          "uf": "RJ",
-          "valor": 1400,
-          "data": "2026-11-20 19:35:01"
         }
       ],
       "fotos": [
@@ -11550,7 +12243,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.94
       },
-      "fipeDiferenca": -87.4
+      "fipeDiferenca": -84.4
     },
     {
       "id": 2612,
@@ -11576,15 +12269,22 @@
       "descricao": "I/Peugeot 307 16 Fx Pr | KYG0650/RJ | 2007/2007 | Chassi: 8AD3CN6B47G072017 | Renavam: 918689430 | Motor: 10DBU20005329 | Cinza | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 500,
+      "lanceAtual": 600,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 600,
+      "valor": 600,
+      "proximoLance": 700,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1320,
-      "totalLances": 1,
+      "custoEstimado": 1425,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 21:19:51"
+        },
         {
           "apelido": "SOMBRARJ",
           "cidade": "Rio de Janeiro",
@@ -11611,7 +12311,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.75
       },
-      "fipeDiferenca": -96.7
+      "fipeDiferenca": -96
     },
     {
       "id": 2615,
@@ -11637,15 +12337,30 @@
       "descricao": "Citroen/C3 Glx 14 | KZU1053/RJ | 2005/2006 | Chassi: 935FCKFV86B732900 | Renavam: 868312207 | Motor: DBS20006052 | Preta | Gasolina | Veículo Conservado.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": null,
+      "lanceAtual": 500,
       "incremento": 100,
-      "valor": 300,
-      "proximoLance": 300,
+      "valor": 500,
+      "proximoLance": 600,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1110,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1320,
+      "totalLances": 2,
+      "lances": [
+        {
+          "apelido": "LIMA92",
+          "cidade": "São Gonçalo",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-25 01:17:16"
+        },
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 400,
+          "data": "2026-11-24 21:22:39"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4189/arquivos/6aff285649536-6aff285655464.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4189/arquivos/6aff2857c51e3-6aff2857d2e04.jpg",
@@ -11663,7 +12378,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.94
       },
-      "fipeDiferenca": -98
+      "fipeDiferenca": -96.7
     },
     {
       "id": 2618,
@@ -11689,15 +12404,36 @@
       "descricao": "I/Jac J5 | FFX6D79/RJ | 2012/2013 | Chassi: LJ12FKS2XD4501621 | Renavam: 494750928 | Motor: HFC4EB23DC3419102 | Branca | Gasolina | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": 2200,
+      "lanceAtual": 2700,
       "incremento": 100,
-      "valor": 2200,
-      "proximoLance": 2300,
+      "valor": 2700,
+      "proximoLance": 2800,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 3105,
-      "totalLances": 5,
+      "custoEstimado": 3630,
+      "totalLances": 8,
       "lances": [
+        {
+          "apelido": "FABIO FILHO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2700,
+          "data": "2026-11-25 00:47:11"
+        },
+        {
+          "apelido": "FRED1989",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2500,
+          "data": "2026-11-24 21:39:36"
+        },
+        {
+          "apelido": "FABIO FILHO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2400,
+          "data": "2026-11-24 15:07:16"
+        },
         {
           "apelido": "FRED1989",
           "cidade": "Petrópolis",
@@ -11752,7 +12488,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.93
       },
-      "fipeDiferenca": -88.9
+      "fipeDiferenca": -86.4
     },
     {
       "id": 2619,
@@ -11778,15 +12514,23 @@
       "descricao": "Ford/Fiesta Sedan Flex | KYI0752/RJ | 2007/2008 | Chassi: 9BFZF20A088133614 | Renavam: 927535262 | Motor: SMJA88133614 | Preta | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": null,
+      "lanceAtual": 600,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 500,
+      "valor": 600,
+      "proximoLance": 700,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1320,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1425,
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 20:38:11"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4191/arquivos/6aff286a4f8ed-6aff286a5ad9f.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4191/arquivos/6aff286b74de7-6aff286b809f8.jpg",
@@ -11804,7 +12548,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.95
       },
-      "fipeDiferenca": -97.5
+      "fipeDiferenca": -97
     },
     {
       "id": 2621,
@@ -11832,15 +12576,30 @@
       "descricao": "Vw/Gol 1.0 | LPP7E21/RJ | 2010/2011 | Chassi: 9BWAA05U1BP028192 | Renavam: 214106489 | Motor: CCN534773 | Prata | Alco/Gasol | Veículo Conservado sem Motor. O Motor Pertence a outro Veículo De Placa Kwb4800 e, portanto, o mesmo deverá ser retirado e não pode ser regularizado. A regularização do motor será por conta do arrematante.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": null,
+      "lanceAtual": 1100,
       "incremento": 100,
-      "valor": 1000,
-      "proximoLance": 1000,
+      "valor": 1100,
+      "proximoLance": 1200,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1845,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1950,
+      "totalLances": 2,
+      "lances": [
+        {
+          "apelido": "ODIMARCARRIELO",
+          "cidade": "Itaocara",
+          "uf": "RJ",
+          "valor": 1100,
+          "data": "2026-11-25 00:39:00"
+        },
+        {
+          "apelido": "DANNI",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-24 18:58:55"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4192/arquivos/6aff28736b2d6-6aff287376747.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4192/arquivos/6aff2874b15a6-6aff2874bcfc6.jpg",
@@ -11858,7 +12617,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.92
       },
-      "fipeDiferenca": -96.2
+      "fipeDiferenca": -95.8
     },
     {
       "id": 2623,
@@ -11886,15 +12645,23 @@
       "descricao": "Peugeot/206 Soleil 16 | AAX0206/RJ | 2002/2002 | Chassi: 9362AN6A92W032286 | Renavam: 787895865 | Motor: 10DBT10000930 | Preta | Gasolina | Veículo Conservado. Interior Parcialmente Depenado.",
       "avaliacao": 100,
       "lanceInicial": 100,
-      "lanceAtual": null,
+      "lanceAtual": 100,
       "incremento": 100,
       "valor": 100,
-      "proximoLance": 100,
+      "proximoLance": 200,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
       "custoEstimado": 900,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "GUSTAVO FREITAS",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 100,
+          "data": "2026-11-24 13:47:07"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4193/arquivos/6aff287c767ef-6aff287c82eff.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4193/arquivos/6aff287dc4eca-6aff287dd04d5.jpg",
@@ -11938,15 +12705,22 @@
       "descricao": "Vw/Fox 1.0 | LPK8440/RJ | 2009/2010 | Chassi: 9BWAA05Z0A4027854 | Renavam: 157384578 | Motor: CCN247566 | Preta | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": 1700,
+      "lanceAtual": 1800,
       "incremento": 100,
-      "valor": 1700,
-      "proximoLance": 1800,
+      "valor": 1800,
+      "proximoLance": 1900,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 2580,
-      "totalLances": 7,
+      "custoEstimado": 2685,
+      "totalLances": 8,
       "lances": [
+        {
+          "apelido": "PEDRINHO22",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1800,
+          "data": "2026-11-24 14:32:01"
+        },
         {
           "apelido": "VOLLU70",
           "cidade": "Niterói",
@@ -12014,7 +12788,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.93
       },
-      "fipeDiferenca": -93.8
+      "fipeDiferenca": -93.5
     },
     {
       "id": 2627,
@@ -12040,15 +12814,50 @@
       "descricao": "Fiat/Palio Attractiv 1.4 | KVQ8229/RJ | 2012/2012 | Chassi: 9BD196272C2035022 | Renavam: 461260760 | Motor: 327A0113931414 | Prata | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 2000,
       "lanceInicial": 2000,
-      "lanceAtual": 2500,
+      "lanceAtual": 3300,
       "incremento": 100,
-      "valor": 2500,
-      "proximoLance": 2600,
+      "valor": 3300,
+      "proximoLance": 3400,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 3420,
-      "totalLances": 6,
+      "custoEstimado": 4260,
+      "totalLances": 11,
       "lances": [
+        {
+          "apelido": "FELCAR09",
+          "cidade": "Paraíba do Sul",
+          "uf": "RJ",
+          "valor": 3300,
+          "data": "2026-11-25 09:46:39"
+        },
+        {
+          "apelido": "MAIA22",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 3200,
+          "data": "2026-11-24 23:50:51"
+        },
+        {
+          "apelido": "LB",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2800,
+          "data": "2026-11-24 22:23:10"
+        },
+        {
+          "apelido": "CARVALHO2",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2700,
+          "data": "2026-11-24 18:31:31"
+        },
+        {
+          "apelido": "FELCAR09",
+          "cidade": "Paraíba do Sul",
+          "uf": "RJ",
+          "valor": 2600,
+          "data": "2026-11-24 11:42:30"
+        },
         {
           "apelido": "LB",
           "cidade": "Petrópolis",
@@ -12083,13 +12892,6 @@
           "uf": "RJ",
           "valor": 2100,
           "data": "2026-11-20 00:13:51"
-        },
-        {
-          "apelido": "ODIMARCARRIELO",
-          "cidade": "Itaocara",
-          "uf": "RJ",
-          "valor": 2000,
-          "data": "2026-11-19 19:42:12"
         }
       ],
       "fotos": [
@@ -12109,7 +12911,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.82
       },
-      "fipeDiferenca": -92.9
+      "fipeDiferenca": -90.6
     },
     {
       "id": 2631,
@@ -12137,35 +12939,84 @@
       "descricao": "Chev/Onix Plus 10Mt Lt2 | RUT2F38/MG | 2022/2023 | Chassi: 9BGEB69A0PG164142 | Renavam: 1316704880 | Motor: LIJ*221964006* | Preta | Alco/Gasol | Veículo Conservado. Veículo de outro estado. De acordo com Edital de Leilão, item 18.16: Os veículos de outra unidade Federativa e com multa RENAINF, poderão demorar mais que o usual para sua legalização, uma vez que tal processo de legalização depende da comunicação interna dos Órgão Executivos de Trânsito e da Polícia Rodoviária Federal.",
       "avaliacao": 10000,
       "lanceInicial": 10000,
-      "lanceAtual": 12000,
+      "lanceAtual": 20700,
       "incremento": 100,
-      "valor": 12000,
-      "proximoLance": 12100,
+      "valor": 20700,
+      "proximoLance": 20800,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 13395,
-      "totalLances": 3,
+      "custoEstimado": 22530,
+      "totalLances": 27,
       "lances": [
         {
-          "apelido": "THAYANE",
+          "apelido": "BRENDA NEVES",
           "cidade": "Petrópolis",
           "uf": "RJ",
-          "valor": 12000,
-          "data": "2026-11-23 21:21:21"
+          "valor": 20700,
+          "data": "2026-11-25 08:19:37"
         },
         {
-          "apelido": "CELSO JUNIOR",
+          "apelido": "FELIPE ABREU",
           "cidade": "Petrópolis",
           "uf": "RJ",
-          "valor": 11000,
-          "data": "2026-11-23 13:42:48"
+          "valor": 20500,
+          "data": "2026-11-24 22:21:09"
         },
         {
           "apelido": "LRABELLOREIS",
           "cidade": "Petrópolis",
           "uf": "RJ",
-          "valor": 10000,
-          "data": "2026-11-23 12:08:27"
+          "valor": 20100,
+          "data": "2026-11-24 22:15:09"
+        },
+        {
+          "apelido": "ADILSONPM",
+          "cidade": "",
+          "uf": "",
+          "valor": 20000,
+          "data": "2026-11-24 22:14:40"
+        },
+        {
+          "apelido": "LRABELLOREIS",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 19900,
+          "data": "2026-11-24 21:28:09"
+        },
+        {
+          "apelido": "THAYANE",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 19800,
+          "data": "2026-11-24 20:54:09"
+        },
+        {
+          "apelido": "LRABELLOREIS",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 19400,
+          "data": "2026-11-24 20:54:04"
+        },
+        {
+          "apelido": "THAYANE",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 19300,
+          "data": "2026-11-24 20:54:04"
+        },
+        {
+          "apelido": "LRABELLOREIS",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 19200,
+          "data": "2026-11-24 20:53:59"
+        },
+        {
+          "apelido": "THAYANE",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 19100,
+          "data": "2026-11-24 20:53:59"
         }
       ],
       "fotos": [
@@ -12186,7 +13037,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.74
       },
-      "fipeDiferenca": -83.7
+      "fipeDiferenca": -71.8
     },
     {
       "id": 2634,
@@ -12264,15 +13115,64 @@
       "descricao": "Fiat/Palio Elx | LNP7368/RJ | 2001/2002 | Chassi: 9BD17141322105845 | Renavam: 769830307 | Motor: 5179065 | Cinza | Gasolina/Gnv | Veículo Conservado.",
       "avaliacao": 100,
       "lanceInicial": 100,
-      "lanceAtual": 400,
+      "lanceAtual": 1300,
       "incremento": 100,
-      "valor": 400,
-      "proximoLance": 500,
+      "valor": 1300,
+      "proximoLance": 1400,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1215,
-      "totalLances": 3,
+      "custoEstimado": 2160,
+      "totalLances": 10,
       "lances": [
+        {
+          "apelido": "MAIA22",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1300,
+          "data": "2026-11-24 23:51:28"
+        },
+        {
+          "apelido": "WLL",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-24 22:14:47"
+        },
+        {
+          "apelido": "CASTRORJ",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 900,
+          "data": "2026-11-24 22:11:03"
+        },
+        {
+          "apelido": "WLL",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 800,
+          "data": "2026-11-24 21:55:34"
+        },
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 700,
+          "data": "2026-11-24 21:06:55"
+        },
+        {
+          "apelido": "CASTRORJ",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 19:17:35"
+        },
+        {
+          "apelido": "HSREFORMASF4",
+          "cidade": "Nova Iguaçu",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-24 17:56:03"
+        },
         {
           "apelido": "MAIA22",
           "cidade": "Petrópolis",
@@ -12312,7 +13212,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.94
       },
-      "fipeDiferenca": -97
+      "fipeDiferenca": -90.3
     },
     {
       "id": 2639,
@@ -12338,15 +13238,36 @@
       "descricao": "Vw/Parati 1.8 Trackfield | HDH6799/RJ | 2006/2006 | Chassi: 9BWDC05W96T147470 | Renavam: 881770850 | Motor: BNY011513 | Prata | Gasolina/Alcool/Gas Natural | Veículo Conservado.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": 1000,
+      "lanceAtual": 1600,
       "incremento": 100,
-      "valor": 1000,
-      "proximoLance": 1100,
+      "valor": 1600,
+      "proximoLance": 1700,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1845,
-      "totalLances": 8,
+      "custoEstimado": 2475,
+      "totalLances": 11,
       "lances": [
+        {
+          "apelido": "ODIMARCARRIELO",
+          "cidade": "Itaocara",
+          "uf": "RJ",
+          "valor": 1600,
+          "data": "2026-11-25 00:35:18"
+        },
+        {
+          "apelido": "MAIA22",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1500,
+          "data": "2026-11-24 23:48:19"
+        },
+        {
+          "apelido": "RICARDO SILVA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1200,
+          "data": "2026-11-24 23:26:49"
+        },
         {
           "apelido": "LHA",
           "cidade": "Petrópolis",
@@ -12395,13 +13316,6 @@
           "uf": "RJ",
           "valor": 400,
           "data": "2026-11-19 19:40:01"
-        },
-        {
-          "apelido": "ROSCAO",
-          "cidade": "Teresópolis",
-          "uf": "RJ",
-          "valor": 300,
-          "data": "2026-11-19 15:25:21"
         }
       ],
       "fotos": [
@@ -12438,15 +13352,22 @@
       "descricao": "Ford/Escort Hobby | LJM2722/RJ | 1993/1994 | Chassi: 9BFZZZ54ZPB415316 | Renavam: 321499590 | Motor: 1601018 | Preta | Álcool | Veículo Conservado.",
       "avaliacao": 100,
       "lanceInicial": 100,
-      "lanceAtual": 200,
+      "lanceAtual": 300,
       "incremento": 100,
-      "valor": 200,
-      "proximoLance": 300,
+      "valor": 300,
+      "proximoLance": 400,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1005,
-      "totalLances": 1,
+      "custoEstimado": 1110,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "MARINHO",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 300,
+          "data": "2026-11-24 21:18:02"
+        },
         {
           "apelido": "BR77",
           "cidade": "Petrópolis",
@@ -12473,7 +13394,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -97.5
+      "fipeDiferenca": -96.2
     },
     {
       "id": 2646,
@@ -12499,15 +13420,22 @@
       "descricao": "I/Jac J6 2.0 Diamond 7S | LQT4043/RJ | 2011/2012 | Chassi: LJ16AK237C4495395 | Renavam: 471395170 | Motor: HFC4EA3DB3044502 | Preta | Gasolina/Gnv | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": 1000,
+      "lanceAtual": 1100,
       "incremento": 100,
-      "valor": 1000,
-      "proximoLance": 1100,
+      "valor": 1100,
+      "proximoLance": 1200,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1845,
-      "totalLances": 1,
+      "custoEstimado": 1950,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "RICARDO SILVA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1100,
+          "data": "2026-11-25 00:46:58"
+        },
         {
           "apelido": "XYLIPTO",
           "cidade": "Petrópolis",
@@ -12550,15 +13478,37 @@
       "descricao": "I/Gm Classic Life | KRQ0F05/RJ | 2007/2008 | Chassi: 8AGSA19908R150156 | Renavam: 941426831 | Motor: P75009792 | Prata | Gasolina/Alcool/Gas Natural | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": null,
+      "lanceAtual": 700,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 500,
+      "valor": 700,
+      "proximoLance": 800,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1320,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1530,
+      "totalLances": 3,
+      "lances": [
+        {
+          "apelido": "WILL3",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 700,
+          "data": "2026-11-25 09:44:37"
+        },
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 20:39:50"
+        },
+        {
+          "apelido": "PEDRINHO22",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-24 14:33:33"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4202/arquivos/6aff28d127f67-6aff28d133169.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4202/arquivos/6aff28d28c755-6aff28d297c04.jpg",
@@ -12707,15 +13657,50 @@
       "descricao": "Ford/Fiesta Flex | LLY7053/RJ | 2013/2014 | Chassi: 9BFZF55A2E8073471 | Renavam: 594744911 | Motor: SM9AE8073471 | Branca | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": 1000,
+      "lanceAtual": 1500,
       "incremento": 100,
-      "valor": 1000,
-      "proximoLance": 1100,
+      "valor": 1500,
+      "proximoLance": 1600,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1845,
-      "totalLances": 1,
+      "custoEstimado": 2370,
+      "totalLances": 6,
       "lances": [
+        {
+          "apelido": "LIN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1500,
+          "data": "2026-11-25 09:13:47"
+        },
+        {
+          "apelido": "ODIMARCARRIELO",
+          "cidade": "Itaocara",
+          "uf": "RJ",
+          "valor": 1400,
+          "data": "2026-11-25 00:33:40"
+        },
+        {
+          "apelido": "WLL",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1300,
+          "data": "2026-11-24 21:49:05"
+        },
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1200,
+          "data": "2026-11-24 21:24:52"
+        },
+        {
+          "apelido": "LIN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1100,
+          "data": "2026-11-24 20:58:18"
+        },
         {
           "apelido": "ODIMARCARRIELO",
           "cidade": "Itaocara",
@@ -12741,7 +13726,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.95
       },
-      "fipeDiferenca": -97.4
+      "fipeDiferenca": -96.1
     },
     {
       "id": 2622,
@@ -12767,15 +13752,37 @@
       "descricao": "I/Peugeot 3008 Griffe | LLM6H32/RJ | 2011/2011 | Chassi: VF30U5FVABS030439 | Renavam: 327284579 | Motor: 10FJBJ1066285 | Prata | Gasolina | Veículo Conservado.",
       "avaliacao": 1500,
       "lanceInicial": 1500,
-      "lanceAtual": null,
+      "lanceAtual": 1700,
       "incremento": 100,
-      "valor": 1500,
-      "proximoLance": 1500,
+      "valor": 1700,
+      "proximoLance": 1800,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 2370,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 2580,
+      "totalLances": 3,
+      "lances": [
+        {
+          "apelido": "MGPR",
+          "cidade": "Rio de Janeiro",
+          "uf": "RJ",
+          "valor": 1700,
+          "data": "2026-11-24 22:42:04"
+        },
+        {
+          "apelido": "LRABELLOREIS",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1600,
+          "data": "2026-11-24 22:05:46"
+        },
+        {
+          "apelido": "GUILHERMEGUIMARAES",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1500,
+          "data": "2026-11-24 21:25:55"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4206/arquivos/6aff2878cd3ec-6aff2878e3df6.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4206/arquivos/6aff287a651cc-6aff287a7be41.jpg",
@@ -12793,7 +13800,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.93
       },
-      "fipeDiferenca": -95.8
+      "fipeDiferenca": -95.3
     },
     {
       "id": 2624,
@@ -12819,15 +13826,23 @@
       "descricao": "M.Benz/A 190 | JFU4603/RJ | 2001/2001 | Chassi: 9BMMF32E61A030222 | Renavam: 754032477 | Motor: 16699000000000 | Azul | Gasolina | Veículo Conservado.",
       "avaliacao": 300,
       "lanceInicial": 300,
-      "lanceAtual": null,
+      "lanceAtual": 500,
       "incremento": 100,
-      "valor": 300,
-      "proximoLance": 300,
+      "valor": 500,
+      "proximoLance": 600,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 1110,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1320,
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "RICARDO SILVA",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-25 00:59:52"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4207/arquivos/6aff28842bbf7-6aff2884424e1.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4207/arquivos/6aff2885b7005-6aff2885cf162.jpg",
@@ -12845,7 +13860,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.96
       },
-      "fipeDiferenca": -97.9
+      "fipeDiferenca": -96.5
     },
     {
       "id": 2626,
@@ -12871,15 +13886,57 @@
       "descricao": "Ford/Fiesta 1.6 Flex | LLT2J47/RJ | 2012/2013 | Chassi: 9BFZF55P3D8420289 | Renavam: 489917054 | Motor: QF9AD8420289 | Branca | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 1500,
       "lanceInicial": 1500,
-      "lanceAtual": 2100,
+      "lanceAtual": 2700,
       "incremento": 100,
-      "valor": 2100,
-      "proximoLance": 2200,
+      "valor": 2700,
+      "proximoLance": 2800,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
-      "custoEstimado": 3000,
-      "totalLances": 7,
+      "custoEstimado": 3630,
+      "totalLances": 13,
       "lances": [
+        {
+          "apelido": "DANNI",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2700,
+          "data": "2026-11-25 07:38:26"
+        },
+        {
+          "apelido": "ODIMARCARRIELO",
+          "cidade": "Itaocara",
+          "uf": "RJ",
+          "valor": 2600,
+          "data": "2026-11-25 00:33:58"
+        },
+        {
+          "apelido": "EDUARDOLJH",
+          "cidade": "Duque de Caxias",
+          "uf": "RJ",
+          "valor": 2500,
+          "data": "2026-11-24 21:20:27"
+        },
+        {
+          "apelido": "DANNI",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2400,
+          "data": "2026-11-24 19:48:38"
+        },
+        {
+          "apelido": "EDUARDOLJH",
+          "cidade": "Duque de Caxias",
+          "uf": "RJ",
+          "valor": 2300,
+          "data": "2026-11-24 19:02:54"
+        },
+        {
+          "apelido": "DANNI",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2200,
+          "data": "2026-11-24 19:01:11"
+        },
         {
           "apelido": "EDUARDOLJH",
           "cidade": "Duque de Caxias",
@@ -12907,27 +13964,6 @@
           "uf": "RJ",
           "valor": 1800,
           "data": "2026-11-20 20:31:25"
-        },
-        {
-          "apelido": "VIVIDEBEL",
-          "cidade": "Rio de Janeiro",
-          "uf": "RJ",
-          "valor": 1700,
-          "data": "2026-11-20 19:43:04"
-        },
-        {
-          "apelido": "EDUARDOLJH",
-          "cidade": "Duque de Caxias",
-          "uf": "RJ",
-          "valor": 1600,
-          "data": "2026-11-20 10:32:34"
-        },
-        {
-          "apelido": "ODIMARCARRIELO",
-          "cidade": "Itaocara",
-          "uf": "RJ",
-          "valor": 1500,
-          "data": "2026-11-19 19:25:42"
         }
       ],
       "fotos": [
@@ -12947,7 +13983,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.97
       },
-      "fipeDiferenca": -93.9
+      "fipeDiferenca": -92.1
     },
     {
       "id": 2628,
@@ -12973,15 +14009,23 @@
       "descricao": "Ford/Fiesta Flex | LLB5346/RJ | 2010/2010 | Chassi: 9BFZF55A0A8007530 | Renavam: 192527487 | Motor: SM9AA8007530 | Preta | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": null,
+      "lanceAtual": 500,
       "incremento": 100,
       "valor": 500,
-      "proximoLance": 500,
+      "proximoLance": 600,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
       "custoEstimado": 1320,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "JEAN CHRISTIAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-24 14:29:40"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4209/arquivos/6aff289a661bf-6aff289a7e214.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4209/arquivos/6aff289c00320-6aff289c17cec.jpg",
@@ -13661,15 +14705,30 @@
       "descricao": "Honda/Nxr125 Bros Es | / | 2004/2005 | Chassi: 9C2JD20205R006196 | Renavam: | Motor: JC30E95006196 | Vermelha | Gasolina | Veículo Conservado. Gravação De Motor Levemente Riscado Sem Impedir Sua Visualização E Decalcagem. Eventual Regularização Por Conta Do Arrematante. Veículo de primeiro emplacamento, regularização por conta do arrematante.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": null,
+      "lanceAtual": 600,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 500,
+      "valor": 600,
+      "proximoLance": 700,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1220,
-      "totalLances": 0,
-      "lances": [],
+      "custoEstimado": 1325,
+      "totalLances": 2,
+      "lances": [
+        {
+          "apelido": "CLÁUDIO1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-25 08:27:43"
+        },
+        {
+          "apelido": "MOLTER",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 500,
+          "data": "2026-11-24 16:57:15"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4222/arquivos/6aff291c38781-6aff291c5608b.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4222/arquivos/6aff291e207ad-6aff291e3f1c9.jpg",
@@ -13685,7 +14744,7 @@
         "referencia": "novembro de 2026",
         "confianca": 1
       },
-      "fipeDiferenca": -93.8
+      "fipeDiferenca": -92.6
     },
     {
       "id": 2629,
@@ -13825,15 +14884,23 @@
       "descricao": "I/Ford Fiesta Se | KVN7336/RJ | 2011/2011 | Chassi: 3FADP4BK1BM203813 | Renavam: 349901635 | Motor: BM203813 | Preta | Alco/Gasol | Veículo Conservado. Gravação Do Motor Com Um Leve Risco Sem Prejudicar a Visualização e Decalcagem. Eventual Regularização Por Conta Do Arrematante.",
       "avaliacao": 1500,
       "lanceInicial": 1500,
-      "lanceAtual": null,
+      "lanceAtual": 1500,
       "incremento": 100,
       "valor": 1500,
-      "proximoLance": 1500,
+      "proximoLance": 1600,
       "comissaoPercentual": 5,
       "taxasFixas": 795,
       "custoEstimado": 2370,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "CLÁUDIO1",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1500,
+          "data": "2026-11-25 08:30:09"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4225/arquivos/6aff28a5320ce-6aff28a53e23c.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4225/arquivos/6aff28a625646-6aff28a632834.jpg",
@@ -14037,15 +15104,29 @@
       "descricao": "Yamaha/Fz25 Fazer | / | 2021/2022 | Chassi: 9C6RG5020N0000667 | Renavam: | Motor: G3K1E-091764 | Preta | Alco/Gasol | Veículo Conservado. Veículo de primeiro emplacamento.",
       "avaliacao": 2000,
       "lanceInicial": 2000,
-      "lanceAtual": 2000,
+      "lanceAtual": 2200,
       "incremento": 100,
-      "valor": 2000,
-      "proximoLance": 2100,
+      "valor": 2200,
+      "proximoLance": 2300,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 2795,
-      "totalLances": 1,
+      "custoEstimado": 3005,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "DANNI",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2200,
+          "data": "2026-11-25 07:37:29"
+        },
+        {
+          "apelido": "FELCAR09",
+          "cidade": "Paraíba do Sul",
+          "uf": "RJ",
+          "valor": 2100,
+          "data": "2026-11-24 11:53:20"
+        },
         {
           "apelido": "ZACHER",
           "cidade": "Petrópolis",
@@ -14069,7 +15150,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.98
       },
-      "fipeDiferenca": -89.9
+      "fipeDiferenca": -88.9
     },
     {
       "id": 2644,
@@ -14642,15 +15723,22 @@
       "descricao": "Honda/Cg 150 Titan Es | LKP7I89/RJ | 2008/2008 | Chassi: 9C2KC08508R043577 | Renavam: 958283834 | Motor: KC08E58043577 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 500,
       "lanceInicial": 500,
-      "lanceAtual": 500,
+      "lanceAtual": 600,
       "incremento": 100,
-      "valor": 500,
-      "proximoLance": 600,
+      "valor": 600,
+      "proximoLance": 700,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 1220,
-      "totalLances": 1,
+      "custoEstimado": 1325,
+      "totalLances": 2,
       "lances": [
+        {
+          "apelido": "MUTAN",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 600,
+          "data": "2026-11-24 21:51:20"
+        },
         {
           "apelido": "ROSCAO",
           "cidade": "Teresópolis",
@@ -14674,7 +15762,7 @@
         "referencia": "novembro de 2026",
         "confianca": 1
       },
-      "fipeDiferenca": -94.3
+      "fipeDiferenca": -93.2
     },
     {
       "id": 2663,
@@ -14703,15 +15791,23 @@
       "descricao": "Honda/Nxr150 Bros Mix Ks | LLE9I27/RJ | 2010/2010 | Chassi: 9C2KD0530AR010360 | Renavam: 224419633 | Motor: KD05E3A010360 | Preta | Alco/Gasol | Veículo Conservado. Reparo por solda no suporte do Cano. Veículo sem placa no físico, regularização por conta do arrematante",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": null,
+      "lanceAtual": 1000,
       "incremento": 100,
       "valor": 1000,
-      "proximoLance": 1000,
+      "proximoLance": 1100,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1745,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "MOLTER",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-24 16:56:41"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4241/arquivos/6aff28ff14e0f-6aff28ff2510c.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4241/arquivos/6aff290033db2-6aff290042707.jpg",
@@ -14753,15 +15849,22 @@
       "descricao": "Honda/Cg 160 Fan | TUE0C63/RJ | 2024/2025 | Chassi: 9C2KC2200SR114949 | Renavam: 1423021883 | Motor: KC22E0S114766 | Azul | Alco/Gasol | Veículo Conservado.",
       "avaliacao": 2500,
       "lanceInicial": 2500,
-      "lanceAtual": 2600,
+      "lanceAtual": 2700,
       "incremento": 100,
-      "valor": 2600,
-      "proximoLance": 2700,
+      "valor": 2700,
+      "proximoLance": 2800,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
-      "custoEstimado": 3425,
-      "totalLances": 2,
+      "custoEstimado": 3530,
+      "totalLances": 3,
       "lances": [
+        {
+          "apelido": "DANNI",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 2700,
+          "data": "2026-11-24 15:24:14"
+        },
         {
           "apelido": "JOTA",
           "cidade": "Petrópolis",
@@ -14792,7 +15895,7 @@
         "referencia": "novembro de 2026",
         "confianca": 0.99
       },
-      "fipeDiferenca": -86.6
+      "fipeDiferenca": -86.1
     },
     {
       "id": 2666,
@@ -14870,15 +15973,23 @@
       "descricao": "Honda/Nxr125 Bros Ks | LLV9277/RJ | 2013/2013 | Chassi: 9C2JD2310DR501277 | Renavam: 536861315 | Motor: JD23E1D501277 | Vermelha | Gasolina | Veículo Conservado.",
       "avaliacao": 1000,
       "lanceInicial": 1000,
-      "lanceAtual": null,
+      "lanceAtual": 1000,
       "incremento": 100,
       "valor": 1000,
-      "proximoLance": 1000,
+      "proximoLance": 1100,
       "comissaoPercentual": 5,
       "taxasFixas": 695,
       "custoEstimado": 1745,
-      "totalLances": 0,
-      "lances": [],
+      "totalLances": 1,
+      "lances": [
+        {
+          "apelido": "MOLTER",
+          "cidade": "Petrópolis",
+          "uf": "RJ",
+          "valor": 1000,
+          "data": "2026-11-24 16:55:45"
+        }
+      ],
       "fotos": [
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4244/arquivos/6aff290f9f97e-6aff290fab656.jpg",
         "https://static.suporteleiloes.com.br/sevidanesleiloeiracombr/bens/4244/arquivos/6aff2910a2af6-6aff2910b1c43.jpg",
@@ -14993,7 +16104,7 @@
     }
   ],
   "fipe": {
-    "consultadoEm": "2026-11-24T13:16:51.520Z",
+    "consultadoEm": "2026-11-25T13:18:20.486Z",
     "referencia": "novembro de 2026",
     "encontrados": 246,
     "total": 257,
