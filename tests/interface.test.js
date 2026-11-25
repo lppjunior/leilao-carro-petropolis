@@ -170,15 +170,24 @@ test("cartão destaca o custo total; desconto mínimo configurável deixa a % em
   const input = document.querySelector("#min-discount");
   setValue(dom, input, "85");
   assert.equal(percent().classList.contains("is-below-min"), true);
+  // O cartão inteiro fica em destaque (fundo laranja claro e custo total em laranja).
+  assert.equal(card().classList.contains("is-below-min"), true);
+  assert.ok(document.querySelector(".header-actions #min-discount"), "campo no topo, antes de Exportar");
+  assert.equal(document.querySelector("#min-discount").closest("label").nextElementSibling.id, "export-data");
   assert.equal(dom.window.localStorage.getItem("leilao-veiculos-desconto-minimo"), "85");
   card().click();
   const real = [...document.querySelectorAll("#vehicle-fields dt")].find(dt => dt.textContent === "Diferença real para a FIPE").nextElementSibling;
   assert.equal(real.querySelector(".fipe-percent").textContent, "-83%");
   assert.equal(real.querySelector(".fipe-percent").classList.contains("is-below-min"), true);
+  assert.equal(document.querySelector("#vehicle-dialog").classList.contains("is-below-min"), true);
   document.querySelector("#vehicle-dialog").close();
 
   setValue(dom, input, "80");
   assert.equal(percent().classList.contains("is-below-min"), false);
+  assert.equal(card().classList.contains("is-below-min"), false);
+  card().click();
+  assert.equal(document.querySelector("#vehicle-dialog").classList.contains("is-below-min"), false);
+  document.querySelector("#vehicle-dialog").close();
   setValue(dom, input, "");
   assert.equal(dom.window.localStorage.getItem("leilao-veiculos-desconto-minimo"), null);
 

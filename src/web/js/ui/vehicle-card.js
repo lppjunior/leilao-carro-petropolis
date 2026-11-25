@@ -45,6 +45,7 @@ export function createVehicleCard(vehicle, handlers, rank) {
   const realDifference = realFipeDifference(vehicle, purchases);
   if (realDifference !== null) {
     const below = isBelowMinDiscount(realDifference, handlers.minDiscount?.() ?? null);
+    card.classList.toggle("is-below-min", below);
     const difference = addText(priceRow, "span", formatFipeDifference(realDifference), below ? "fipe-diff is-below-min" : "fipe-diff");
     difference.title = `Diferença real para a FIPE: custo estimado + lista de compras${below ? " (desconto abaixo do mínimo)" : ""}`;
   }

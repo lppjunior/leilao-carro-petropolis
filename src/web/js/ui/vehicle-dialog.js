@@ -92,6 +92,7 @@ export function createVehicleDialog({ wishlist, discarded, inspections, minDisco
 
   function renderFields(vehicle) {
     fields.replaceChildren();
+    dialog.classList.remove("is-below-min");
     const extra = purchasesOf(vehicle);
     for (const [label, read, className] of FIELDS) {
       addText(fields, "dt", label);
@@ -103,6 +104,7 @@ export function createVehicleDialog({ wishlist, discarded, inspections, minDisco
       const [difference, rest] = value;
       const dd = addText(fields, "dd", "", className);
       const below = isBelowMinDiscount(difference, minDiscount());
+      dialog.classList.toggle("is-below-min", below);
       const percent = addText(dd, "span", formatFipeDifference(difference), below ? "fipe-percent is-below-min" : "fipe-percent");
       if (below) percent.title = "Desconto abaixo do mínimo configurado";
       dd.append(rest);

@@ -67,10 +67,11 @@ A tela mostra duas porcentagens:
 No cartão, o valor grande é o **custo total** (lance + comissão + taxas + lista
 de compras); o lance atual (ou inicial) aparece logo abaixo.
 
-**Desconto mín. (%)**, ao lado de "Ordenar por", define o desconto real mínimo
+**Desconto mín. (%)**, no topo da página (antes de Exportar), define o desconto real mínimo
 que um veículo deve ter. Quando o desconto real é menor que esse valor (ou o
-custo passa da FIPE), a porcentagem fica com fundo laranja e texto branco nos
-cartões e nos detalhes. O valor fica guardado no navegador; deixe vazio para
+custo passa da FIPE), a porcentagem fica com fundo laranja e texto branco, o
+custo total do cartão fica laranja e o fundo do cartão e do popup de detalhes
+fica laranja claro. O valor fica guardado no navegador; deixe vazio para
 desligar o destaque.
 
 - O casamento é automático e pode apontar para outra versão do mesmo modelo,

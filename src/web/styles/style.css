@@ -14,6 +14,8 @@
   --warn-soft: #fff3e8;
   --danger: #c62828;
   --below-min: #d9480f;
+  --below-min-soft: #fff1e6;
+  --below-min-tint: #ffe6d3;
   --focus: #f0c35c;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ink);
@@ -75,6 +77,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-strong)
 .button-muted { background: #f6f7f8; }
 .button-header { background: transparent; border-color: #5b6874; color: white; }
 .button-header:hover { background: #33404c; }
+.min-discount-field { display: flex; align-items: center; gap: .4rem; color: white; font-size: .75rem; white-space: nowrap; }
+.min-discount-field input { width: 4.5rem; padding: .35rem .45rem; border: 1px solid #5b6874; border-radius: .45rem; background: #33404c; color: white; }
 .retry { margin-top: 1rem; }
 
 .ranking { margin: 1.4rem 0; }
@@ -104,6 +108,10 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-strong)
 .fipe-diff { color: var(--danger); font-weight: 700; }
 .card-price-row .fipe-diff { font-size: .9rem; }
 /* Desconto real menor que o mínimo configurado. */
+.vehicle-card.is-below-min { background: var(--below-min-soft); border-color: #f5c4a1; }
+.vehicle-card.is-below-min .card-price { color: var(--below-min); }
+#vehicle-dialog.is-below-min { background: var(--below-min-soft); }
+#vehicle-dialog.is-below-min .check-item { background: var(--below-min-tint); }
 .fipe-diff.is-below-min, .fipe-percent.is-below-min { color: #fff; background: var(--below-min); border-radius: .3rem; padding: .05rem .35rem; font-weight: 700; }
 .card-hint { color: var(--muted); font-size: .7rem; }
 .card-hint.has-bids { color: var(--good); font-weight: 600; }
@@ -116,7 +124,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-strong)
 .results-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .sort-field { display: flex; align-items: center; gap: .4rem; font-size: .75rem; color: var(--ink-soft); white-space: nowrap; }
 .sort-field select { width: auto; }
-.sort-field input { width: 4.5rem; }
 .view-toggle { display: inline-flex; gap: .25rem; }
 .view-button { width: 2rem; height: 2rem; border: 1px solid #d6dadf; border-radius: .45rem; background: white; color: var(--ink-soft); }
 .view-button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink); }

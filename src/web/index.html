@@ -21,6 +21,9 @@
         <p id="backup-message" role="status" aria-live="polite"></p>
       </div>
       <div class="header-actions">
+        <label class="min-discount-field" title="Desconto real mínimo sobre a FIPE; abaixo dele o veículo fica em destaque laranja">Desconto mín. (%)
+          <input id="min-discount" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—">
+        </label>
         <button id="export-data" class="button button-header" type="button" title="Baixar um arquivo com a lista de desejos, os descartados e as vistorias">⤓ Exportar</button>
         <button id="import-data" class="button button-header" type="button" title="Carregar um arquivo exportado (soma ao que está guardado neste navegador, sem apagar nada)">⤒ Importar</button>
         <input id="import-file" type="file" accept="application/json,.json" hidden>
@@ -137,9 +140,6 @@
       <div class="panel-heading">
         <h2 id="results-title">Resultado <span id="result-count"></span></h2>
         <div class="results-tools">
-          <label class="sort-field" title="Desconto real mínimo sobre a FIPE; abaixo dele a porcentagem fica em destaque laranja">Desconto mín. (%)
-            <input id="min-discount" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—">
-          </label>
           <label class="sort-field">Ordenar por
             <select name="sort" form="filters">
               <option value="lote">Nº do lote</option>
