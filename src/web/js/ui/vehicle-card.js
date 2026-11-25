@@ -18,6 +18,8 @@ export function createVehicleCard(vehicle, handlers, rank) {
   if (rank) addText(badges, "span", `#${rank}`, "rank-badge");
   addText(badges, "span", `Lote ${vehicle.lote}`, "lot-badge");
   media.append(badges);
+  // Qualquer dado da vistoria (checklist, observação ou lista de compras) marca o veículo como verificado.
+  if (handlers.inspections?.summary(vehicle)) addText(media, "span", "VERIFICADO", "verified-badge");
   card.append(media);
 
   const body = document.createElement("div");

@@ -162,6 +162,10 @@ navegador.
 
 ## Vistoria e lista de compras
 
+Veículos com qualquer dado de vistoria (checklist, observações ou lista de
+compras) ganham o selo verde **VERIFICADO** sobre a foto, no canto direito do
+cartão.
+
 No popup de detalhes, a seção **Vistoria** traz um checklist adaptado ao tipo
 (carro ou moto). Cada item pode ser marcado como **Não visto**, **OK** ou
 **Problema** e ter uma anotação. Em um item com problema, **+ Compras** leva o

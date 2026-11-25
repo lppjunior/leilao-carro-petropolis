@@ -197,6 +197,22 @@ test("cartão destaca o custo total; desconto mínimo configurável deixa a % em
   assert.equal(reopened.document.querySelector("#result-cards .fipe-diff").classList.contains("is-below-min"), true);
 });
 
+test("cartão de veículo com vistoria ganha o selo VERIFICADO; adicionar dado no popup marca na hora", async () => {
+  const storage = { [INSPECTIONS_KEY]: JSON.stringify({ 3: { checks: {}, purchases: [], notes: "Visto no pátio" } }) };
+  const { dom, document } = await openPage(DATA, { storage });
+  document.querySelector("#grid-view").click();
+  const verified = () => [...document.querySelectorAll("#result-cards .vehicle-card")]
+    .filter(card => card.querySelector(".card-photo .verified-badge"))
+    .map(card => card.querySelector(".lot-badge").textContent);
+  assert.deepEqual(verified(), ["Lote 3"]);
+  assert.equal(document.querySelector("#result-cards .verified-badge").textContent, "VERIFICADO");
+
+  const card4 = [...document.querySelectorAll("#result-cards .vehicle-card")].find(card => card.querySelector(".lot-badge").textContent === "Lote 4");
+  card4.click();
+  setValue(dom, document.querySelector("#inspection-notes"), "Pneus bons");
+  assert.deepEqual(verified(), ["Lote 3", "Lote 4"]);
+});
+
 test("tipo → marca → modelo em cascata, com contagens", async () => {
   const { dom, document } = await openPage();
   assert.deepEqual(optionLabels(document, "tipo"), ["Moto:3", "Carro:2"]);

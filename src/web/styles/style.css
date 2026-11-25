@@ -96,6 +96,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-strong)
 .rank-badge, .lot-badge, .type-badge, .year-badge { border-radius: 1rem; padding: .2rem .55rem; font-size: .65rem; font-weight: 700; }
 .rank-badge { background: var(--accent); color: var(--ink); }
 .lot-badge { background: rgb(31 41 51 / 82%); color: white; }
+.verified-badge { position: absolute; top: .5rem; right: .5rem; border-radius: 1rem; padding: .2rem .55rem; background: var(--good); color: white; font-size: .65rem; font-weight: 700; letter-spacing: .03em; }
 .card-body { display: flex; flex-direction: column; gap: .35rem; padding: .8rem .9rem .9rem; flex: 1; }
 .card-heading { display: flex; justify-content: space-between; gap: .5rem; }
 .type-badge { color: var(--ink-soft); background: #eceef1; }
