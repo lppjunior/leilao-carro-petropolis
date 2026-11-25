@@ -81,7 +81,25 @@ const inspections = {
 };
 
 const minDiscount = () => store.get().minDiscount;
-const dialog = createVehicleDialog({ wishlist, discarded, inspections, minDiscount });
+// Posição do último veículo aberto no resultado: se ele sair do resultado (descartado), as setas seguem dali.
+let lastPosition = -1;
+const navigation = {
+  neighbors(vehicle) {
+    const { filtered } = store.get();
+    const index = filtered.findIndex(item => item.id === vehicle.id);
+    if (index === -1) {
+      return { previous: filtered[lastPosition - 1], next: filtered[Math.max(lastPosition, 0)], position: null, total: filtered.length };
+    }
+    lastPosition = index;
+    return { previous: filtered[index - 1], next: filtered[index + 1], position: index + 1, total: filtered.length };
+  },
+  // Troca o veículo sem criar entrada nova no histórico: Voltar continua fechando o popup.
+  go(vehicle) {
+    dialog.open(vehicle);
+    history.replaceState(null, "", vehicleHash(vehicle));
+  },
+};
+const dialog = createVehicleDialog({ wishlist, discarded, inspections, minDiscount, navigation });
 const handlers = { openDetails, wishlist, discarded, inspections, minDiscount };
 const ranking = createRanking(handlers);
 const results = createResults(handlers);
@@ -243,6 +261,7 @@ function setView(view) {
 store.subscribe(state => {
   ranking.render(state);
   results.render(state);
+  dialog.refreshNavigation();
 });
 ranking.onToggle(() => store.set({ rankingExpanded: !store.get().rankingExpanded }));
 results.onPrevious(() => {

@@ -190,6 +190,11 @@
 
   <dialog id="vehicle-dialog" aria-labelledby="vehicle-title">
     <div class="dialog-heading">
+      <div class="dialog-nav" role="group" aria-label="Navegar entre os veículos do resultado">
+        <button id="previous-vehicle" class="button button-muted nav-button" type="button" aria-label="Veículo anterior" title="Veículo anterior (seta para a esquerda)">‹</button>
+        <span id="vehicle-position" aria-live="polite"></span>
+        <button id="next-vehicle" class="button button-muted nav-button" type="button" aria-label="Próximo veículo" title="Próximo veículo (seta para a direita)">›</button>
+      </div>
       <h2 id="vehicle-title">Detalhes do veículo</h2>
       <div class="dialog-controls">
         <div id="vehicle-dialog-actions"></div>

@@ -156,7 +156,12 @@ dialog { border: 1px solid var(--line); border-radius: .8rem; padding: 1.5rem; c
 dialog::backdrop { background: rgb(0 0 0 / 55%); }
 dialog form { display: flex; justify-content: flex-end; margin: 0; }
 #vehicle-dialog { width: min(68rem, 95vw); max-height: 92vh; }
-.dialog-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+/* Cabeçalho fixo no topo do popup: título, setas e ações sempre à mão ao rolar. */
+.dialog-heading { position: sticky; top: -1.5rem; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1rem; margin: -1.5rem -1.5rem 0; padding: 1rem 1.5rem; background: inherit; border-bottom: 1px solid var(--line); }
+#vehicle-dialog { background: var(--surface); }
+.dialog-nav { display: flex; align-items: center; gap: .35rem; }
+.nav-button { min-width: 2.5rem; min-height: 2.5rem; padding: 0 .6rem; font-size: 1.3rem; line-height: 1; }
+#vehicle-position { min-width: 4.5rem; color: var(--muted); font-size: .75rem; text-align: center; white-space: nowrap; }
 .dialog-controls { display: flex; align-items: center; gap: .45rem; margin-left: auto; }
 .dialog-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.25rem; margin-top: 1rem; }
 .gallery-main { aspect-ratio: 4 / 3; background: #e9eaec; border-radius: .6rem; overflow: hidden; display: grid; place-items: center; }
@@ -190,6 +195,11 @@ dialog form { display: flex; justify-content: flex-end; margin: 0; }
   .card-grid { grid-template-columns: 1fr; }
   .multi-field:nth-child(even) .multi-menu { left: auto; right: 0; }
   #vehicle-fields { grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr); }
+  /* No celular o popup ocupa a tela toda e as setas ficam largas para o dedo. */
+  #vehicle-dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 1rem; border: 0; border-radius: 0; }
+  .dialog-heading { top: -1rem; margin: -1rem -1rem 0; padding: .75rem 1rem; }
+  .dialog-nav { order: -1; width: 100%; justify-content: space-between; }
+  .nav-button { flex: 1; max-width: 6rem; }
 }
 
 /* Lista de desejos */

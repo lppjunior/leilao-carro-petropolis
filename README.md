@@ -136,6 +136,14 @@ Seleções do mesmo filtro são combinadas com "ou"; filtros diferentes, com "e"
 O Top 20 mostra os menores valores
 entre os resultados filtrados.
 
+## Navegar entre os veículos
+
+No popup de detalhes, as setas **‹** e **›** (ou as setas do teclado) passam
+para o veículo anterior ou o próximo, na ordem do resultado e somente entre os
+veículos que passam nos filtros atuais. Enquanto se digita na vistoria, as
+setas do teclado movem o cursor normalmente. No celular o popup ocupa a tela
+toda e o cabeçalho com as setas fica fixo no topo ao rolar.
+
 ## Link de cada veículo
 
 Ao abrir os detalhes de um veículo, o endereço da página ganha `#veiculo-<id>`

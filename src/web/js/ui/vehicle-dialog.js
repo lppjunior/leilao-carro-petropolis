@@ -33,7 +33,9 @@ const FIELDS = [
   ["Observação", v => v.observacao],
 ];
 
-export function createVehicleDialog({ wishlist, discarded, inspections, minDiscount = () => null } = {}) {
+// `navigation.neighbors(vehicle)` devolve { previous, next, position, total } dentro do resultado filtrado;
+// `navigation.go(vehicle)` abre outro veículo (e atualiza o link).
+export function createVehicleDialog({ wishlist, discarded, inspections, minDiscount = () => null, navigation } = {}) {
   const dialog = $("#vehicle-dialog");
   const title = $("#vehicle-title");
   const actions = $("#vehicle-dialog-actions");
@@ -43,6 +45,10 @@ export function createVehicleDialog({ wishlist, discarded, inspections, minDisco
   const bidsBody = $("#bids-table tbody");
   const bidsEmpty = $("#bids-empty");
   const bidsTable = $("#bids-table");
+  const previousButton = $("#previous-vehicle");
+  const nextButton = $("#next-vehicle");
+  const position = $("#vehicle-position");
+  let neighbors = {};
 
   // Lista de compras do veículo aberto, que entra na diferença real para a FIPE.
   const purchasesOf = vehicle => {
@@ -54,6 +60,28 @@ export function createVehicleDialog({ wishlist, discarded, inspections, minDisco
   dialog.addEventListener("close", () => { current = null; });
 
   closeOnOutsideClick(dialog);
+
+  function renderNavigation() {
+    neighbors = current && navigation ? navigation.neighbors(current) : {};
+    previousButton.disabled = !neighbors.previous;
+    nextButton.disabled = !neighbors.next;
+    position.textContent = neighbors.position ? `${neighbors.position} de ${neighbors.total}` : "";
+  }
+
+  const goTo = target => {
+    if (target) navigation.go(target);
+  };
+  previousButton.addEventListener("click", () => goTo(neighbors.previous));
+  nextButton.addEventListener("click", () => goTo(neighbors.next));
+  // Setas do teclado navegam, exceto enquanto se digita ou escolhe algo na vistoria.
+  dialog.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+    if (event.key === "ArrowLeft") goTo(neighbors.previous);
+    else if (event.key === "ArrowRight") goTo(neighbors.next);
+    else return;
+    event.preventDefault();
+  });
 
   function showPhoto(url, name, index, total) {
     mainPhoto.replaceChildren();
@@ -137,9 +165,12 @@ export function createVehicleDialog({ wishlist, discarded, inspections, minDisco
       inspection.open(vehicle);
       renderBids(vehicle);
       current = vehicle;
+      renderNavigation();
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
     },
+    // O resultado filtrado mudou (ex.: veículo descartado no popup): recalcula anterior e próximo.
+    refreshNavigation: () => current && renderNavigation(),
     // Veículo exibido no momento, ou null com o popup fechado.
     current: () => current,
     close: () => dialog.close(),

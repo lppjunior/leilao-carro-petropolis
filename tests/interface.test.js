@@ -213,6 +213,52 @@ test("cartão de veículo com vistoria ganha o selo VERIFICADO; adicionar dado n
   assert.deepEqual(verified(), ["Lote 3", "Lote 4"]);
 });
 
+test("setas do popup e do teclado navegam só pelos veículos do resultado filtrado", async () => {
+  const { dom, document } = await openPage();
+  const title = () => document.querySelector("#vehicle-title").textContent;
+  const previous = document.querySelector("#previous-vehicle");
+  const next = document.querySelector("#next-vehicle");
+  const position = document.querySelector("#vehicle-position");
+  // Somente carros: lotes 3 e 4.
+  setValue(dom, document.querySelector("#tipo-filter input[value=Carro]"), true);
+  assert.deepEqual(lots(document), [3, 4]);
+
+  rowOf(document, 3).querySelector("td:nth-child(5)").click();
+  assert.equal(position.textContent, "1 de 2");
+  assert.equal(previous.disabled, true);
+  assert.equal(next.disabled, false);
+
+  next.click();
+  assert.match(title(), /^Lote 4 /);
+  assert.equal(dom.window.location.hash, "#veiculo-4");
+  assert.equal(position.textContent, "2 de 2");
+  assert.equal(next.disabled, true);
+
+  const key = (target, value) => target.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: value, bubbles: true }));
+  const dialog = document.querySelector("#vehicle-dialog");
+  key(dialog, "ArrowLeft");
+  assert.match(title(), /^Lote 3 /);
+  key(dialog, "ArrowLeft");
+  assert.match(title(), /^Lote 3 /);
+  // Digitando na vistoria, as setas movem o cursor em vez de trocar de veículo.
+  key(document.querySelector("#inspection-notes"), "ArrowRight");
+  assert.match(title(), /^Lote 3 /);
+  key(dialog, "ArrowRight");
+  assert.match(title(), /^Lote 4 /);
+
+  // Descartar o veículo aberto o tira do resultado; a seta para a esquerda continua de onde estava.
+  document.querySelector("#vehicle-dialog-actions .discard-button").click();
+  assert.equal(position.textContent, "");
+  assert.equal(next.disabled, true);
+  previous.click();
+  assert.match(title(), /^Lote 3 /);
+  assert.equal(position.textContent, "1 de 1");
+
+  // Voltar do navegador fecha o popup mesmo depois de navegar.
+  dom.window.history.back();
+  await until(() => !dialog.open);
+});
+
 test("tipo → marca → modelo em cascata, com contagens", async () => {
   const { dom, document } = await openPage();
   assert.deepEqual(optionLabels(document, "tipo"), ["Moto:3", "Carro:2"]);
