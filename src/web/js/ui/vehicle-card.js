@@ -7,6 +7,8 @@ import { createVehiclePhoto } from "./vehicle-photo.js";
 export function createVehicleCard(vehicle, handlers, rank) {
   const card = document.createElement("article");
   card.className = "vehicle-card";
+  card.classList.toggle("is-wished", Boolean(handlers.wishlist?.has(vehicle)));
+  card.classList.toggle("is-discarded", Boolean(handlers.discarded?.has(vehicle)));
   makeClickable(card, () => handlers.openDetails(vehicle));
 
   const media = createVehiclePhoto(vehicle, "card-photo");
@@ -50,7 +52,9 @@ export function createVehicleCard(vehicle, handlers, rank) {
   const meta = document.createElement("div");
   meta.className = "card-meta";
   addText(meta, "span", `Custo est. ${formatMoney(vehicle.custoEstimado)}`);
-  meta.append(createVehicleActions(vehicle, { onOpenDetails: handlers.openDetails }));
+  meta.append(createVehicleActions(vehicle, {
+    onOpenDetails: handlers.openDetails, wishlist: handlers.wishlist, discarded: handlers.discarded,
+  }));
   body.append(meta);
   card.append(body);
   return card;

@@ -26,7 +26,7 @@ const FIELDS = [
   ["Observação", v => v.observacao],
 ];
 
-export function createVehicleDialog() {
+export function createVehicleDialog({ wishlist, discarded } = {}) {
   const dialog = $("#vehicle-dialog");
   const title = $("#vehicle-title");
   const actions = $("#vehicle-dialog-actions");
@@ -102,7 +102,7 @@ export function createVehicleDialog() {
   return {
     open(vehicle) {
       title.textContent = `Lote ${vehicle.lote} · ${vehicleName(vehicle)}`;
-      actions.replaceChildren(createVehicleActions(vehicle));
+      actions.replaceChildren(createVehicleActions(vehicle, { wishlist, discarded }));
       renderGallery(vehicle);
       renderFields(vehicle);
       renderBids(vehicle);

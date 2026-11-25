@@ -43,6 +43,13 @@ function matchesNotes(vehicle, criteria) {
   return !criteria.notes?.size || vehicle.notes.some(note => criteria.notes.has(note));
 }
 
+// "all" esconde os descartados; "wishlist" e "discarded" mostram somente a lista escolhida.
+function matchesList(vehicle, { list = "all", wishlist, discarded }) {
+  if (list === "wishlist") return Boolean(wishlist?.has(vehicle.id));
+  const isDiscarded = Boolean(discarded?.has(vehicle.id));
+  return list === "discarded" ? isDiscarded : !isDiscarded;
+}
+
 // Critérios fora das seleções múltiplas (busca, faixas e caixas de seleção).
 function matchesScalars(vehicle, criteria) {
   const terms = normalize(criteria.search).split(/\s+/).filter(Boolean);
@@ -52,6 +59,7 @@ function matchesScalars(vehicle, criteria) {
     atLeast(criteria.minPrice, vehicle.valor) &&
     atMost(criteria.maxPrice, vehicle.valor) &&
     (!criteria.noBidsOnly || vehicle.totalLances === 0) &&
+    matchesList(vehicle, criteria) &&
     matchesNotes(vehicle, criteria);
 }
 

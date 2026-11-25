@@ -5,6 +5,7 @@ import { createVehicleCard } from "./vehicle-card.js";
 const COLLAPSED_SIZE = 4;
 
 export function createRanking(handlers) {
+  const section = $("#ranking");
   const cards = $("#ranking-cards");
   const toggle = $("#ranking-toggle");
   const empty = $("#ranking-empty");
@@ -13,7 +14,10 @@ export function createRanking(handlers) {
     onToggle(listener) {
       toggle.addEventListener("click", listener);
     },
-    render({ filtered, rankingExpanded: expanded }) {
+    // O Top 20 só faz sentido sobre todos os veículos; some ao exibir somente desejos ou descartados.
+    render({ filtered, rankingExpanded: expanded, list }) {
+      section.hidden = list !== "all";
+      if (section.hidden) return;
       const ranked = cheapest(filtered);
       const shown = ranked.slice(0, expanded ? ranked.length : COLLAPSED_SIZE);
       cards.replaceChildren(...shown.map((vehicle, index) => createVehicleCard(vehicle, handlers, index + 1)));

@@ -2,7 +2,6 @@ import { buildFacetOptions, FACETS, hasValidRanges, rangeOf } from "../domain/fi
 import { $ } from "./dom.js";
 import { createMultiSelect } from "./multi-select.js";
 
-const FIELD_NAMES = ["search", "minYear", "maxYear", "minPrice", "maxPrice", "sort", "noBidsOnly", "cleanOnly"];
 const MULTI_FILTERS = [
   ["tipo", "Todos", true],
   ["marca", "Todas", true],
@@ -15,9 +14,12 @@ const CASCADE_DEPTH = 3;
 
 const numberOrNull = field => (field.value === "" ? null : Number(field.value));
 
-export function createFilterForm({ onChange }) {
+// `getLists` devolve os ids da lista de desejos e dos descartados, usados pela opção "Exibir".
+export function createFilterForm({ onChange, getLists = () => ({ wishlist: new Set(), discarded: new Set() }) }) {
   const form = $("#filters");
   const fields = form.elements;
+  const wishlistCount = $("#wishlist-count");
+  const discardedCount = $("#discarded-count");
   const message = $("#filter-message");
   const priceChips = [...document.querySelectorAll("[data-price-range]")];
   let vehicles = [];
@@ -47,6 +49,8 @@ export function createFilterForm({ onChange }) {
       sort: fields.sort.value,
       noBidsOnly: fields.noBidsOnly.checked,
       cleanOnly: fields.cleanOnly.checked,
+      list: fields.list.value,
+      ...getLists(),
     };
   }
 
@@ -78,7 +82,7 @@ export function createFilterForm({ onChange }) {
 
   form.addEventListener("submit", event => event.preventDefault());
   // Texto e números filtram enquanto se digita; selects e caixas de seleção, ao mudar.
-  const isDiscrete = target => target.tagName === "SELECT" || target.type === "checkbox";
+  const isDiscrete = target => target.tagName === "SELECT" || target.type === "checkbox" || target.type === "radio";
   form.addEventListener("input", ({ target }) => {
     if (!target.closest(".multi-select") && !isDiscrete(target)) onChange();
   });
@@ -144,22 +148,10 @@ export function createFilterForm({ onChange }) {
       form.reset();
       multiList.forEach(multi => multi.reset());
     },
-    snapshot() {
-      return {
-        ...Object.fromEntries(FIELD_NAMES.map(key => [key, fields[key].type === "checkbox" ? fields[key].checked : fields[key].value])),
-        ...Object.fromEntries(MULTI_FILTERS.map(([key]) => [key, [...multis[key].selected]])),
-      };
+    setListCounts({ wishlist, discarded }) {
+      wishlistCount.textContent = `(${wishlist})`;
+      discardedCount.textContent = `(${discarded})`;
     },
-    restore(saved) {
-      this.reset();
-      for (const key of FIELD_NAMES) {
-        if (fields[key].type === "checkbox") fields[key].checked = Boolean(saved[key]);
-        else if (typeof saved[key] === "string") fields[key].value = saved[key];
-      }
-      if (!fields.sort.value) fields.sort.value = "lote";
-      for (const [key] of MULTI_FILTERS) {
-        if (Array.isArray(saved[key])) multis[key].select(saved[key]);
-      }
-    },
+    list: () => fields.list.value,
   };
 }

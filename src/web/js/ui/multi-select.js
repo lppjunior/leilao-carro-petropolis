@@ -79,9 +79,6 @@ export function createMultiSelect(root, { placeholder, onSelectionChange, dropUn
       render();
       return dropped;
     },
-    select(values) {
-      for (const value of values) if (typeof value === "string" && value) selected.add(value);
-    },
     reset() {
       selected.clear();
       search.value = "";

@@ -48,7 +48,7 @@ const DATA = {
   ],
 };
 
-async function openPage(data = DATA) {
+async function openPage(data = DATA, { storage = {} } = {}) {
   const html = await readFile(path.join(WEB_ROOT, "index.html"), "utf8");
   const script = await bundleApp();
   const dom = new JSDOM(html, { url: "http://localhost:8001", runScripts: "outside-only" });
@@ -57,6 +57,7 @@ async function openPage(data = DATA) {
     calls.push([options.method ?? "GET", url]);
     return { ok: true, status: 200, json: async () => data };
   };
+  for (const [key, value] of Object.entries(storage)) dom.window.localStorage.setItem(key, value);
   dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   dom.window.HTMLDialogElement.prototype.close = function () { this.open = false; };
   dom.window.eval(script);
@@ -67,9 +68,10 @@ async function openPage(data = DATA) {
 const lots = document => [...document.querySelectorAll("#vehicles tbody tr td:first-child")].map(td => Number(td.textContent));
 
 function setValue(dom, control, value) {
-  if (control.type === "checkbox") control.checked = value;
+  const checkable = control.type === "checkbox" || control.type === "radio";
+  if (checkable) control.checked = value;
   else control.value = value;
-  const type = control.tagName === "SELECT" || control.type === "checkbox" ? "change" : "input";
+  const type = control.tagName === "SELECT" || checkable ? "change" : "input";
   control.dispatchEvent(new dom.window.Event(type, { bubbles: true }));
 }
 
@@ -200,24 +202,129 @@ test("popup mostra fotos, dados, lances e só aceita links oficiais", async () =
     ["JOKA", "Petrópolis/RJ", "23/11/2026 20:31", "R$ 5.000,00"]);
   assert.equal(document.querySelector("#vehicle-dialog-actions a").href, DATA.veiculos[2].url);
 
-  const unsafe = document.querySelectorAll("#vehicles tbody tr")[4].querySelector(".action-links > :first-child");
+  const unsafe = document.querySelectorAll("#vehicles tbody tr")[4].querySelector('.action-links [aria-label*="site da leiloeira"]');
   assert.equal(unsafe.tagName, "SPAN");
   assert.equal(unsafe.getAttribute("aria-disabled"), "true");
 });
 
-test("visualização em cartões e filtros salvos", async () => {
-  const { dom, document } = await openPage();
+test("visualização em cartões e ausência de filtros salvos", async () => {
+  const { document } = await openPage();
   document.querySelector("#grid-view").click();
   assert.equal(document.querySelectorAll("#result-cards .vehicle-card").length, 5);
   assert.equal(document.querySelector("#vehicles").hidden, true);
+  for (const id of ["#filter-name", "#save-filter", "#saved-filters"]) assert.equal(document.querySelector(id), null);
+});
 
+const WISHLIST_KEY = "leilao-veiculos-lista-desejos";
+const wishButton = element => element.querySelector(".wish-button");
+
+test("lista de desejos: adicionar, filtrar, remover e guardar no navegador", async () => {
+  const { dom, document } = await openPage();
+  const onlyWished = document.querySelector("[name=list][value=wishlist]");
+  assert.equal(document.querySelector("#wishlist-count").textContent, "(0)");
+
+  const row = () => [...document.querySelectorAll("#vehicles tbody tr")].find(tr => tr.firstChild.textContent === "3");
+  assert.equal(wishButton(row()).getAttribute("aria-pressed"), "false");
+  assert.match(wishButton(row()).getAttribute("aria-label"), /Adicionar lote 3 à lista de desejos/);
+  wishButton(row()).click();
+  // Clicar no coração não abre o popup.
+  assert.equal(document.querySelector("#vehicle-dialog").open, false);
+  assert.equal(wishButton(row()).getAttribute("aria-pressed"), "true");
+  assert.ok(row().classList.contains("is-wished"));
+  assert.equal(document.querySelector("#wishlist-count").textContent, "(1)");
+  assert.equal(dom.window.localStorage.getItem(WISHLIST_KEY), "[3]");
+
+  wishButton(document.querySelector("#vehicles tbody tr")).click();
+  setValue(dom, onlyWished, true);
+  assert.deepEqual(lots(document), [1, 3]);
+  // Com "Somente desejos" o Top 20 some.
+  assert.equal(document.querySelector("#ranking").hidden, true);
+  // Os filtros continuam combinando com a lista.
   toggle(document, "tipo", "Carro");
-  document.querySelector("#filter-name").value = "Carros";
-  document.querySelector("#save-filter").click();
+  assert.deepEqual(lots(document), [3]);
+  document.querySelector("#tipo-filter .multi-clear").click();
+
+  // No popup o botão reflete e altera o mesmo estado; removido, o lote sai do resultado filtrado.
+  row().querySelector("td:nth-child(5)").click();
+  const dialogWish = wishButton(document.querySelector("#vehicle-dialog-actions"));
+  assert.equal(dialogWish.getAttribute("aria-pressed"), "true");
+  dialogWish.click();
+  assert.equal(dialogWish.getAttribute("aria-pressed"), "false");
+  assert.deepEqual(lots(document), [1]);
+  assert.equal(document.querySelector("#wishlist-count").textContent, "(1)");
+  assert.equal(dom.window.localStorage.getItem(WISHLIST_KEY), "[1]");
+
+  // "Limpar filtros" desmarca a opção, mas não esvazia a lista.
   document.querySelector("#clear-filters").click();
-  assert.equal(document.querySelectorAll("#result-cards .vehicle-card").length, 5);
-  setValue(dom, document.querySelector("#saved-filters"), "Carros");
+  assert.equal(onlyWished.checked, false);
+  assert.deepEqual(lots(document), [1, 2, 3, 4, 5]);
+  assert.equal(document.querySelector("#ranking").hidden, false);
+  assert.equal(dom.window.localStorage.getItem(WISHLIST_KEY), "[1]");
+});
+
+test("lista de desejos guardada é restaurada ao abrir a página e marca os cartões", async () => {
+  const { dom, document } = await openPage(DATA, { storage: { [WISHLIST_KEY]: "[2,4,999]" } });
+  // O lote 999 não está na coleta atual e não entra na contagem.
+  assert.equal(document.querySelector("#wishlist-count").textContent, "(2)");
+  document.querySelector("#grid-view").click();
+  const wished = [...document.querySelectorAll("#result-cards .vehicle-card.is-wished")].map(card => card.querySelector(".lot-badge").textContent);
+  assert.deepEqual(wished, ["Lote 2", "Lote 4"]);
+  setValue(dom, document.querySelector("[name=list][value=wishlist]"), true);
   assert.equal(document.querySelectorAll("#result-cards .vehicle-card").length, 2);
+});
+
+const DISCARDED_KEY = "leilao-veiculos-descartados";
+const discardButton = element => element.querySelector(".discard-button");
+
+test("descartados: somem do resultado e do Top 20, aparecem no filtro e podem ser restaurados", async () => {
+  const { dom, document } = await openPage(DATA, { storage: { [WISHLIST_KEY]: "[5]" } });
+  const row = lote => [...document.querySelectorAll("#vehicles tbody tr")].find(tr => tr.firstChild.textContent === String(lote));
+  const rankingPrices = () => [...document.querySelectorAll("#ranking-cards .card-price")].map(el => el.textContent.replace(/\s/g, " "));
+  assert.equal(document.querySelector("#discarded-count").textContent, "(0)");
+  assert.match(discardButton(row(2)).getAttribute("aria-label"), /Descartar lote 2/);
+
+  discardButton(row(2)).click();
+  assert.equal(document.querySelector("#vehicle-dialog").open, false);
+  assert.deepEqual(lots(document), [1, 3, 4, 5]);
+  assert.deepEqual(rankingPrices(), ["R$ 300,00", "R$ 1.000,00", "R$ 5.000,00", "R$ 12.000,00"]);
+  assert.equal(document.querySelector("#discarded-count").textContent, "(1)");
+  assert.equal(dom.window.localStorage.getItem(DISCARDED_KEY), "[2]");
+
+  // Descartar um desejado o tira da lista de desejos.
+  discardButton(row(5)).click();
+  assert.equal(document.querySelector("#wishlist-count").textContent, "(0)");
+  assert.equal(dom.window.localStorage.getItem(WISHLIST_KEY), "[]");
+
+  setValue(dom, document.querySelector("[name=list][value=discarded]"), true);
+  assert.deepEqual(lots(document), [2, 5]);
+  assert.ok(row(2).classList.contains("is-discarded"));
+  assert.equal(document.querySelector("#ranking").hidden, true);
+
+  // No popup, desejar um descartado o restaura e atualiza o botão de descarte.
+  row(2).querySelector("td:nth-child(5)").click();
+  const actions = document.querySelector("#vehicle-dialog-actions");
+  assert.equal(discardButton(actions).getAttribute("aria-pressed"), "true");
+  wishButton(actions).click();
+  assert.equal(discardButton(actions).getAttribute("aria-pressed"), "false");
+  assert.deepEqual(lots(document), [5]);
+  assert.equal(dom.window.localStorage.getItem(DISCARDED_KEY), "[5]");
+  assert.equal(dom.window.localStorage.getItem(WISHLIST_KEY), "[2]");
+
+  discardButton(row(5)).click();
+  assert.equal(document.querySelector("#results-empty").hidden, false);
+  assert.equal(document.querySelector("#discarded-count").textContent, "(0)");
+});
+
+test("descartados guardados no navegador ficam fora do resultado ao abrir a página", async () => {
+  const { document } = await openPage(DATA, { storage: { [DISCARDED_KEY]: "[1,4,999]" } });
+  assert.equal(document.querySelector("#discarded-count").textContent, "(2)");
+  assert.deepEqual(lots(document), [2, 3, 5]);
+});
+
+test("lista de desejos inválida no navegador é ignorada", async () => {
+  const { document } = await openPage(DATA, { storage: { [WISHLIST_KEY]: "{quebrado" } });
+  assert.equal(document.querySelector("#wishlist-count").textContent, "(0)");
+  assert.deepEqual(lots(document), [1, 2, 3, 4, 5]);
 });
 
 test("Atualizar do site inicia a coleta e recarrega os dados ao terminar", async () => {

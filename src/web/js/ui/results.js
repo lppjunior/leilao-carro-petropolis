@@ -10,6 +10,8 @@ export const PAGE_SIZE = 50;
 function createRow(vehicle, handlers) {
   const tr = document.createElement("tr");
   makeClickable(tr, () => handlers.openDetails(vehicle));
+  tr.classList.toggle("is-wished", Boolean(handlers.wishlist?.has(vehicle)));
+  tr.classList.toggle("is-discarded", Boolean(handlers.discarded?.has(vehicle)));
 
   addText(tr, "td", String(vehicle.lote), "num");
   const photo = document.createElement("td");
@@ -17,7 +19,9 @@ function createRow(vehicle, handlers) {
   tr.append(photo);
   const actions = document.createElement("td");
   actions.className = "row-actions";
-  actions.append(createVehicleActions(vehicle, { onOpenDetails: handlers.openDetails }));
+  actions.append(createVehicleActions(vehicle, {
+    onOpenDetails: handlers.openDetails, wishlist: handlers.wishlist, discarded: handlers.discarded,
+  }));
   tr.append(actions);
 
   const values = [vehicle.tipo, vehicle.marca, vehicle.versao, formatYears(vehicle), vehicle.cor, vehicle.combustivel,

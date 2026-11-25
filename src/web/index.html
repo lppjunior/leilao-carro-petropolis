@@ -26,14 +26,7 @@
     <section class="panel filters" aria-labelledby="filters-title">
       <div class="panel-heading">
         <h2 id="filters-title">Filtros</h2>
-        <div class="saved-filters">
-          <label class="sr-only" for="filter-name">Nome do filtro</label>
-          <input id="filter-name" placeholder="Nome do filtro" maxlength="80">
-          <button id="save-filter" class="button button-primary" type="button">Salvar</button>
-          <button id="clear-filters" class="button button-muted" type="button">Limpar</button>
-          <label class="sr-only" for="saved-filters">Filtros salvos</label>
-          <select id="saved-filters" aria-label="Filtros salvos"><option value="">Filtros salvos</option></select>
-        </div>
+        <button id="clear-filters" class="button button-muted" type="button">Limpar filtros</button>
       </div>
       <form id="filters" novalidate>
         <div class="filter-grid">
@@ -114,6 +107,12 @@
           </div>
           <label class="check-label"><input name="noBidsOnly" type="checkbox"> Somente sem lances</label>
           <label class="check-label"><input name="cleanOnly" type="checkbox"> Somente sem ressalvas</label>
+          <fieldset class="list-filter">
+            <legend>Exibir:</legend>
+            <label class="check-label"><input name="list" type="radio" value="all" checked> Todos</label>
+            <label class="check-label wishlist-filter"><input name="list" type="radio" value="wishlist"> <span aria-hidden="true">♥</span> Somente desejos <span id="wishlist-count">(0)</span></label>
+            <label class="check-label discarded-filter"><input name="list" type="radio" value="discarded"> <span aria-hidden="true">✕</span> Descartados <span id="discarded-count">(0)</span></label>
+          </fieldset>
         </div>
         <p id="filter-message" class="form-message" role="status" aria-live="polite"></p>
       </form>
@@ -121,7 +120,7 @@
 
     <button id="retry" class="button button-muted retry" type="button" hidden>Tentar novamente</button>
 
-    <section class="ranking" aria-labelledby="ranking-title">
+    <section id="ranking" class="ranking" aria-labelledby="ranking-title">
       <h2 id="ranking-title">Top 20 · menores valores</h2>
       <div id="ranking-cards" class="card-grid"></div>
       <button id="ranking-toggle" class="button button-muted ranking-toggle" type="button" aria-controls="ranking-cards" aria-expanded="false" hidden>Mostrar todos ↓</button>

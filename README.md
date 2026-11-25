@@ -115,8 +115,24 @@ como o site exibe publicamente; o nome completo dos licitantes não é gravado.
   alta sobre a avaliação.
 
 Seleções do mesmo filtro são combinadas com "ou"; filtros diferentes, com "e".
-Filtros nomeados são salvos no navegador. O Top 20 mostra os menores valores
+O Top 20 mostra os menores valores
 entre os resultados filtrados.
+
+## Lista de desejos e descartados
+
+O coração nos cartões, na tabela e no popup de detalhes adiciona ou remove o
+veículo da lista de desejos; o ✕ descarta o veículo ou o restaura. Um veículo
+não fica nas duas listas: desejar um descartado o restaura, e descartar um
+desejado o tira dos desejos.
+
+Os descartados somem do resultado e do Top 20. A opção **Exibir** escolhe entre
+**Todos** (sem os descartados), **Somente desejos** e **Descartados**; as duas
+últimas combinam com os demais filtros e escondem o Top 20.
+
+As listas ficam guardadas neste navegador, pelo identificador do lote, e
+continuam valendo depois de **Atualizar do site**. Elas não são compartilhadas
+com outros navegadores e se perdem se os dados do site forem apagados no
+navegador.
 
 ## Avisos
 

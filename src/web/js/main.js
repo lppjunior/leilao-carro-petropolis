@@ -1,12 +1,12 @@
 import { fetchCollectionStatus, fetchVehicles, startCollection } from "./data/api.js";
+import { DISCARDED_KEY, loadIds, saveIds, WISHLIST_KEY } from "./data/vehicle-lists-storage.js";
 import { filterVehicles } from "./domain/filtering.js";
 import { createVehicle } from "./domain/vehicle.js";
 import { createStore } from "./store.js";
 import { $ } from "./ui/dom.js";
 import { createFilterForm } from "./ui/filter-form.js";
 import { createRanking } from "./ui/ranking.js";
-import { createResults } from "./ui/results.js";
-import { createSavedFilters } from "./ui/saved-filters.js";
+import { createResults, PAGE_SIZE } from "./ui/results.js";
 import { createStatusBar } from "./ui/status-bar.js";
 import { createVehicleDialog } from "./ui/vehicle-dialog.js";
 
@@ -21,20 +21,54 @@ function readView() {
   }
 }
 
-const store = createStore({ vehicles: [], filtered: [], page: 0, view: readView(), rankingExpanded: false });
+const store = createStore({ vehicles: [], filtered: [], page: 0, view: readView(), rankingExpanded: false, list: "all" });
 
-const dialog = createVehicleDialog();
-const handlers = { openDetails: vehicle => dialog.open(vehicle) };
+const wishedIds = loadIds(WISHLIST_KEY);
+const discardedIds = loadIds(DISCARDED_KEY);
+
+// Desejar e descartar se excluem: entrar numa lista tira o veículo da outra.
+function createVehicleList(ids, key, otherIds, otherKey, name) {
+  return {
+    has: vehicle => ids.has(vehicle.id),
+    toggle(vehicle) {
+      if (ids.has(vehicle.id)) ids.delete(vehicle.id);
+      else {
+        ids.add(vehicle.id);
+        if (otherIds.delete(vehicle.id)) saveIds(otherKey, otherIds);
+      }
+      if (!saveIds(key, ids)) form.showMessage(`Não foi possível guardar ${name} neste navegador.`);
+      updateListCounts();
+      // O veículo pode entrar ou sair do resultado (descartados somem; listas exibidas mudam).
+      applyFilters(undefined, { keepPage: true });
+    },
+  };
+}
+
+const wishlist = createVehicleList(wishedIds, WISHLIST_KEY, discardedIds, DISCARDED_KEY, "a lista de desejos");
+const discarded = createVehicleList(discardedIds, DISCARDED_KEY, wishedIds, WISHLIST_KEY, "os descartados");
+
+const dialog = createVehicleDialog({ wishlist, discarded });
+const handlers = { openDetails: vehicle => dialog.open(vehicle), wishlist, discarded };
 const ranking = createRanking(handlers);
 const results = createResults(handlers);
 const statusBar = createStatusBar();
-const form = createFilterForm({ onChange: () => applyFilters() });
-const savedFilters = createSavedFilters(form, { onApply: () => applyFilters() });
+const form = createFilterForm({ onChange: () => applyFilters(), getLists: () => ({ wishlist: wishedIds, discarded: discardedIds }) });
 
-function applyFilters(vehicles = store.get().vehicles) {
+function applyFilters(vehicles = store.get().vehicles, { keepPage = false } = {}) {
   const criteria = form.criteria();
   if (!criteria) return;
-  store.set({ vehicles, filtered: filterVehicles(vehicles, criteria), page: 0 });
+  const filtered = filterVehicles(vehicles, criteria);
+  const lastPage = Math.max(0, Math.ceil(filtered.length / PAGE_SIZE) - 1);
+  store.set({ vehicles, filtered, list: criteria.list, page: keepPage ? Math.min(store.get().page, lastPage) : 0 });
+}
+
+// Conta apenas lotes presentes na coleta atual (lotes de leilões antigos continuam guardados).
+function updateListCounts() {
+  const { vehicles } = store.get();
+  form.setListCounts({
+    wishlist: vehicles.filter(vehicle => wishedIds.has(vehicle.id)).length,
+    discarded: vehicles.filter(vehicle => discardedIds.has(vehicle.id)).length,
+  });
 }
 
 function showData(data) {
@@ -42,6 +76,7 @@ function showData(data) {
   statusBar.showLoaded(data, vehicles.length);
   form.setVehicles(vehicles);
   applyFilters(vehicles);
+  updateListCounts();
 }
 
 async function loadVehicles() {
@@ -106,7 +141,6 @@ statusBar.onRefresh(refreshFromSite);
 statusBar.onRetry(loadVehicles);
 $("#clear-filters").addEventListener("click", () => {
   form.reset();
-  savedFilters.clearSelection();
   applyFilters();
 });
 
