@@ -192,3 +192,41 @@ dialog form { display: flex; justify-content: flex-end; margin: 0; }
 /* Descartados */
 .discard-button[aria-pressed="true"] { color: white; border-color: var(--ink-soft); background: var(--ink-soft); }
 .vehicle-card.is-discarded, #vehicles tbody tr.is-discarded td { opacity: .6; }
+
+/* Vistoria e lista de compras (popup) */
+.inspection { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.inspection h3 { font-size: .95rem; }
+.inspection-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin-bottom: .6rem; }
+#inspection-summary { color: var(--muted); font-size: .78rem; }
+#inspection-summary.is-error { color: var(--danger); font-weight: 600; }
+.inspection-checklist { display: grid; gap: .35rem; }
+.check-item { display: grid; grid-template-columns: minmax(10rem, 1.2fr) auto minmax(8rem, 1.5fr) auto; align-items: center; gap: .5rem; padding: .35rem .5rem; border-radius: .45rem; background: #f7f7f5; }
+.check-item[data-status="problema"] { background: #fff1f1; }
+.check-item[data-status="ok"] { background: #eef7f1; }
+.check-name { font-weight: 600; font-size: .8rem; }
+.status-group { display: inline-flex; border: 1px solid #d6dadf; border-radius: .45rem; overflow: hidden; background: white; }
+.status-option { position: relative; padding: .35rem .6rem; font-size: .74rem; cursor: pointer; white-space: nowrap; }
+.status-option + .status-option { border-left: 1px solid #d6dadf; }
+.status-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.status-option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: -3px; }
+.status-option:has(input:checked) { font-weight: 700; background: #e9ecef; }
+.status-ok:has(input:checked) { background: var(--good); color: white; }
+.status-problema:has(input:checked) { background: var(--danger); color: white; }
+.to-purchases[hidden] { display: none; }
+.inspection-notes { display: flex; flex-direction: column; gap: .25rem; margin: .8rem 0 1rem; font-size: .75rem; color: var(--ink-soft); }
+.inspection-notes textarea { font: inherit; padding: .45rem .55rem; border: 1px solid #d6dadf; border-radius: .4rem; resize: vertical; }
+#purchases-title { margin-bottom: .5rem; }
+.purchase-list { display: grid; gap: .35rem; margin-bottom: .5rem; }
+.purchase-item { display: grid; grid-template-columns: minmax(0, 1fr) 8rem auto; gap: .4rem; align-items: center; }
+.purchase-list .empty { padding: .2rem 0; }
+.inspection-costs { display: grid; grid-template-columns: max-content max-content; gap: .3rem 1rem; margin: 1rem 0 0; }
+.inspection-costs dt { color: var(--ink-soft); }
+.inspection-costs dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.inspection-costs .is-total { font-weight: 700; font-size: .95rem; color: var(--ink); }
+.card-inspection { color: var(--primary); background: #eef1f4; border-radius: .4rem; padding: .3rem .45rem; font-size: .7rem; }
+td.inspection-text { color: var(--primary); font-weight: 600; }
+
+@media (max-width: 700px) {
+  .check-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .check-note { grid-column: 1 / -1; }
+}

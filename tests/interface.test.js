@@ -347,3 +347,62 @@ test("Atualizar do site inicia a coleta e recarrega os dados ao terminar", async
   assert.deepEqual(lots(document), [1, 2]);
   assert.equal(document.querySelector("#refresh").disabled, false);
 });
+
+const INSPECTIONS_KEY = "leilao-veiculos-vistorias";
+const rowOf = (document, lote) => [...document.querySelectorAll("#vehicles tbody tr")].find(tr => tr.firstChild.textContent === String(lote));
+const checkItem = (document, label) => [...document.querySelectorAll("#inspection-checklist .check-item")]
+  .find(item => item.querySelector(".check-name").textContent === label);
+
+test("vistoria: checklist por tipo, anotações, lista de compras e custo total guardados no navegador", async () => {
+  const { dom, document } = await openPage();
+  rowOf(document, 3).querySelector("td:nth-child(5)").click();
+  const names = [...document.querySelectorAll("#inspection-checklist .check-name")].map(el => el.textContent);
+  assert.ok(names.includes("Lataria e pintura"));
+  assert.ok(!names.includes("Corrente, coroa e pinhão"));
+  assert.match(document.querySelector("#inspection-summary").textContent, /^0 de \d+ itens vistos · 0 problemas$/);
+
+  const tires = checkItem(document, "Pneus");
+  assert.equal(tires.querySelector(".to-purchases").hidden, true);
+  setValue(dom, tires.querySelector("input[value=problema]"), true);
+  assert.equal(tires.dataset.status, "problema");
+  setValue(dom, tires.querySelector(".check-note"), "dois carecas");
+  setValue(dom, checkItem(document, "Chave").querySelector("input[value=ok]"), true);
+  assert.match(document.querySelector("#inspection-summary").textContent, /^2 de \d+ itens vistos · 1 problema$/);
+
+  tires.querySelector(".to-purchases").click();
+  const [item, cost] = document.querySelectorAll("#purchase-list .purchase-item input");
+  assert.equal(item.value, "Pneus — dois carecas");
+  setValue(dom, cost, "400");
+  document.querySelector("#add-purchase").click();
+  const second = document.querySelectorAll("#purchase-list .purchase-item")[1];
+  setValue(dom, second.querySelector("input[type=text]"), "Bateria");
+  setValue(dom, second.querySelector("input[type=number]"), "350.5");
+  setValue(dom, document.querySelector("#inspection-notes"), "Cheiro de queimado");
+  const costs = [...document.querySelectorAll("#inspection-costs dd")].map(dd => dd.textContent.replace(/\s/g, " "));
+  assert.deepEqual(costs, ["R$ 1.745,00", "R$ 750,50", "R$ 2.495,50"]);
+
+  // Resumo na tabela e nos cartões.
+  assert.equal(rowOf(document, 3).querySelector(".inspection-text").textContent.replace(/\s/g, " "), "1 problema · compras R$ 750,50");
+  const stored = JSON.parse(dom.window.localStorage.getItem(INSPECTIONS_KEY))[3];
+  assert.deepEqual(stored.checks.pneus, { status: "problema", note: "dois carecas" });
+  assert.deepEqual(stored.purchases, [{ item: "Pneus — dois carecas", cost: 400 }, { item: "Bateria", cost: 350.5 }]);
+  assert.equal(stored.notes, "Cheiro de queimado");
+
+  // Remover item e reabrir mantém o restante.
+  document.querySelector("#purchase-list .purchase-item button").click();
+  rowOf(document, 1).querySelector("td:nth-child(5)").click();
+  assert.equal(document.querySelectorAll("#purchase-list .purchase-item").length, 0);
+  assert.ok(checkItem(document, "Corrente, coroa e pinhão"));
+  rowOf(document, 3).querySelector("td:nth-child(5)").click();
+  assert.equal(document.querySelectorAll("#purchase-list .purchase-item").length, 1);
+  assert.equal(checkItem(document, "Pneus").querySelector("input[value=problema]").checked, true);
+  assert.equal(document.querySelector("#inspection-notes").value, "Cheiro de queimado");
+});
+
+test("vistoria guardada aparece no cartão ao abrir a página", async () => {
+  const storage = { [INSPECTIONS_KEY]: JSON.stringify({ 2: { checks: { pneus: { status: "problema", note: "" } }, purchases: [{ item: "Pneu", cost: 200 }], notes: "" } }) };
+  const { document } = await openPage(DATA, { storage });
+  document.querySelector("#grid-view").click();
+  const card = [...document.querySelectorAll("#result-cards .vehicle-card")].find(el => el.querySelector(".lot-badge").textContent === "Lote 2");
+  assert.equal(card.querySelector(".card-inspection").textContent.replace(/\s/g, " "), "Vistoria: 1 problema · compras R$ 200,00");
+});

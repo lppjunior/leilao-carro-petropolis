@@ -1,6 +1,7 @@
 import { formatDateTime, formatFipeDifference, formatMoney, formatYears } from "../domain/format.js";
 import { fipeDescription, photoUrls, vehicleName } from "../domain/vehicle.js";
 import { $, addText, closeOnOutsideClick } from "./dom.js";
+import { createInspectionPanel } from "./inspection-panel.js";
 import { createVehicleActions } from "./vehicle-actions.js";
 
 const FIELDS = [
@@ -26,7 +27,7 @@ const FIELDS = [
   ["Observação", v => v.observacao],
 ];
 
-export function createVehicleDialog({ wishlist, discarded } = {}) {
+export function createVehicleDialog({ wishlist, discarded, inspections } = {}) {
   const dialog = $("#vehicle-dialog");
   const title = $("#vehicle-title");
   const actions = $("#vehicle-dialog-actions");
@@ -36,6 +37,8 @@ export function createVehicleDialog({ wishlist, discarded } = {}) {
   const bidsBody = $("#bids-table tbody");
   const bidsEmpty = $("#bids-empty");
   const bidsTable = $("#bids-table");
+
+  const inspection = createInspectionPanel({ inspections });
 
   closeOnOutsideClick(dialog);
 
@@ -105,6 +108,7 @@ export function createVehicleDialog({ wishlist, discarded } = {}) {
       actions.replaceChildren(createVehicleActions(vehicle, { wishlist, discarded }));
       renderGallery(vehicle);
       renderFields(vehicle);
+      inspection.open(vehicle);
       renderBids(vehicle);
       dialog.showModal();
       dialog.scrollTop = 0;

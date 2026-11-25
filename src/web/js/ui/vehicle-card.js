@@ -1,4 +1,5 @@
 import { formatBids, formatFipeDifference, formatMoney, formatYears } from "../domain/format.js";
+import { describeInspection } from "../domain/inspection.js";
 import { fipeDescription, vehicleName } from "../domain/vehicle.js";
 import { addText, makeClickable } from "./dom.js";
 import { createVehicleActions } from "./vehicle-actions.js";
@@ -48,6 +49,8 @@ export function createVehicleCard(vehicle, handlers, rank) {
 
   addText(body, "p", [vehicle.cor, vehicle.combustivel, vehicle.placa || "sem placa"].join(" · "), "card-specs");
   if (vehicle.ressalvas.length) addText(body, "p", vehicle.ressalvas.join(" · "), "card-notes");
+  const inspection = describeInspection(handlers.inspections?.summary(vehicle), formatMoney);
+  if (inspection) addText(body, "p", `Vistoria: ${inspection}`, "card-inspection");
 
   const meta = document.createElement("div");
   meta.className = "card-meta";

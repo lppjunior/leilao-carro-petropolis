@@ -1,6 +1,9 @@
 import { fetchCollectionStatus, fetchVehicles, startCollection } from "./data/api.js";
-import { DISCARDED_KEY, loadIds, saveIds, WISHLIST_KEY } from "./data/vehicle-lists-storage.js";
+import {
+  DISCARDED_KEY, loadIds, loadInspections, saveIds, saveInspections, WISHLIST_KEY,
+} from "./data/local-storage.js";
 import { filterVehicles } from "./domain/filtering.js";
+import { isEmptyInspection, normalizeInspection, summarizeInspection } from "./domain/inspection.js";
 import { createVehicle } from "./domain/vehicle.js";
 import { createStore } from "./store.js";
 import { $ } from "./ui/dom.js";
@@ -47,8 +50,21 @@ function createVehicleList(ids, key, otherIds, otherKey, name) {
 const wishlist = createVehicleList(wishedIds, WISHLIST_KEY, discardedIds, DISCARDED_KEY, "a lista de desejos");
 const discarded = createVehicleList(discardedIds, DISCARDED_KEY, wishedIds, WISHLIST_KEY, "os descartados");
 
-const dialog = createVehicleDialog({ wishlist, discarded });
-const handlers = { openDetails: vehicle => dialog.open(vehicle), wishlist, discarded };
+const inspectionMap = loadInspections(normalizeInspection);
+const inspections = {
+  get: vehicle => normalizeInspection(inspectionMap.get(vehicle.id)),
+  summary: vehicle => (inspectionMap.has(vehicle.id) ? summarizeInspection(inspectionMap.get(vehicle.id)) : null),
+  // Retorna false se o navegador bloquear o armazenamento.
+  save(vehicle, inspection) {
+    if (isEmptyInspection(inspection)) inspectionMap.delete(vehicle.id);
+    else inspectionMap.set(vehicle.id, normalizeInspection(inspection));
+    store.set({});
+    return saveInspections(inspectionMap);
+  },
+};
+
+const dialog = createVehicleDialog({ wishlist, discarded, inspections });
+const handlers = { openDetails: vehicle => dialog.open(vehicle), wishlist, discarded, inspections };
 const ranking = createRanking(handlers);
 const results = createResults(handlers);
 const statusBar = createStatusBar();

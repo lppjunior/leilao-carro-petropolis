@@ -157,7 +157,7 @@
             <th scope="col">Tipo</th><th scope="col">Marca</th><th scope="col">Modelo / versão</th><th scope="col">Ano</th>
             <th scope="col">Cor</th><th scope="col">Combustível</th><th scope="col">Placa</th>
             <th scope="col">Avaliação</th><th scope="col">FIPE</th><th scope="col">Valor atual</th><th scope="col">% FIPE</th><th scope="col">Lances</th>
-            <th scope="col">Custo est.</th><th scope="col">Ressalvas</th>
+            <th scope="col">Custo est.</th><th scope="col">Vistoria</th><th scope="col">Ressalvas</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -194,6 +194,18 @@
       </div>
       <dl id="vehicle-fields"></dl>
     </div>
+    <section class="inspection" aria-labelledby="inspection-title">
+      <div class="inspection-heading">
+        <h3 id="inspection-title">Vistoria</h3>
+        <p id="inspection-summary" role="status" aria-live="polite"></p>
+      </div>
+      <div id="inspection-checklist" class="inspection-checklist"></div>
+      <label class="inspection-notes">Observações gerais<textarea id="inspection-notes" rows="3" placeholder="Impressões gerais, quilometragem, o que mais chamou atenção..."></textarea></label>
+      <h3 id="purchases-title">Lista de compras</h3>
+      <div id="purchase-list" class="purchase-list" role="group" aria-labelledby="purchases-title"></div>
+      <button id="add-purchase" class="button button-muted" type="button">+ Adicionar item</button>
+      <dl id="inspection-costs" class="inspection-costs"></dl>
+    </section>
     <section class="bids" aria-labelledby="bids-title">
       <h3 id="bids-title">Histórico de lances</h3>
       <table id="bids-table">

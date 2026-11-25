@@ -1,4 +1,5 @@
 import { formatFipeDifference, formatMoney, formatYears } from "../domain/format.js";
+import { describeInspection } from "../domain/inspection.js";
 import { fipeDescription } from "../domain/vehicle.js";
 import { $, addText, makeClickable } from "./dom.js";
 import { createVehicleActions } from "./vehicle-actions.js";
@@ -33,6 +34,8 @@ function createRow(vehicle, handlers) {
   addText(tr, "td", formatFipeDifference(vehicle.fipeDiferenca), vehicle.fipeDiferenca === null ? "num" : "num fipe-diff");
   addText(tr, "td", String(vehicle.totalLances), "num");
   addText(tr, "td", formatMoney(vehicle.custoEstimado), "num");
+  const inspection = describeInspection(handlers.inspections?.summary(vehicle), formatMoney);
+  addText(tr, "td", inspection ?? "—", inspection ? "inspection-text" : "");
   addText(tr, "td", vehicle.ressalvas.join(" · ") || "—", vehicle.ressalvas.length ? "notes-text" : "");
   return tr;
 }

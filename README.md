@@ -134,6 +134,18 @@ continuam valendo depois de **Atualizar do site**. Elas não são compartilhadas
 com outros navegadores e se perdem se os dados do site forem apagados no
 navegador.
 
+## Vistoria e lista de compras
+
+No popup de detalhes, a seção **Vistoria** traz um checklist adaptado ao tipo
+(carro ou moto). Cada item pode ser marcado como **Não visto**, **OK** ou
+**Problema** e ter uma anotação. Em um item com problema, **+ Compras** leva o
+item (com a anotação) para a **Lista de compras**, onde se informa o valor de
+cada peça ou serviço. O popup soma o custo estimado do lote com a lista de
+compras no **Total estimado**. A tabela (coluna Vistoria) e os cartões mostram
+o número de problemas e o valor das compras.
+
+Tudo é guardado na hora, neste navegador, como a lista de desejos.
+
 ## Avisos
 
 Os dados são uma cópia do site no momento da coleta, e os lances mudam a todo
