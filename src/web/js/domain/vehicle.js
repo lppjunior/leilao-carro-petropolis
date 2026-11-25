@@ -41,4 +41,17 @@ export function fipeDescription({ fipe }) {
     .filter(Boolean).join(" · ");
 }
 
+// Diferença percentual de um valor em relação à FIPE (negativa = abaixo da FIPE), como em `fipeDiferenca`.
+const percentOfFipe = (value, { fipe }) =>
+  value !== null && value !== undefined && fipe?.valor ? Math.round(((value - fipe.valor) / fipe.valor) * 1000) / 10 : null;
+
+// O que se gasta de fato para ter o veículo: custo estimado do lote (lance + comissão + taxas) e a lista de compras.
+export const realCost = (vehicle, purchases = 0) =>
+  (vehicle.custoEstimado === null ? null : Math.round((vehicle.custoEstimado + purchases) * 100) / 100);
+
+export const realFipeDifference = (vehicle, purchases = 0) => percentOfFipe(realCost(vehicle, purchases), vehicle);
+
+// A % da FIPE é sobre o lance atual; sem lances, sobre o lance inicial (o valor do primeiro lance).
+export const fipeBaseLabel = vehicle => (vehicle.lanceAtual === null ? "lance inicial (sem lances)" : "lance atual");
+
 export const vehicleName =vehicle => `${vehicle.marca} ${vehicle.versao}`.trim();

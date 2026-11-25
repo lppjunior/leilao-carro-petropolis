@@ -1,6 +1,6 @@
 import { formatBids, formatFipeDifference, formatMoney, formatYears } from "../domain/format.js";
 import { describeInspection } from "../domain/inspection.js";
-import { fipeDescription, vehicleName } from "../domain/vehicle.js";
+import { fipeDescription, realFipeDifference, vehicleName } from "../domain/vehicle.js";
 import { addText, makeClickable } from "./dom.js";
 import { createVehicleActions } from "./vehicle-actions.js";
 import { createVehiclePhoto } from "./vehicle-photo.js";
@@ -38,9 +38,11 @@ export function createVehicleCard(vehicle, handlers, rank) {
   const priceRow = document.createElement("div");
   priceRow.className = "card-price-row";
   addText(priceRow, "strong", formatMoney(vehicle.valor), "card-price");
-  if (vehicle.fipeDiferenca !== null && vehicle.fipeDiferenca !== undefined) {
-    const difference = addText(priceRow, "span", formatFipeDifference(vehicle.fipeDiferenca), "fipe-diff");
-    difference.title = "Diferença entre o valor atual e a FIPE";
+  const inspectionSummary = handlers.inspections?.summary(vehicle);
+  const realDifference = realFipeDifference(vehicle, inspectionSummary?.purchases ?? 0);
+  if (realDifference !== null) {
+    const difference = addText(priceRow, "span", formatFipeDifference(realDifference), "fipe-diff");
+    difference.title = "Diferença real para a FIPE: custo estimado + lista de compras";
   }
   body.append(priceRow);
   addText(body, "span", vehicle.lanceAtual === null
@@ -49,7 +51,7 @@ export function createVehicleCard(vehicle, handlers, rank) {
 
   addText(body, "p", [vehicle.cor, vehicle.combustivel, vehicle.placa || "sem placa"].join(" · "), "card-specs");
   if (vehicle.ressalvas.length) addText(body, "p", vehicle.ressalvas.join(" · "), "card-notes");
-  const inspection = describeInspection(handlers.inspections?.summary(vehicle), formatMoney);
+  const inspection = describeInspection(inspectionSummary, formatMoney);
   if (inspection) addText(body, "p", `Vistoria: ${inspection}`, "card-inspection");
 
   const meta = document.createElement("div");

@@ -5,7 +5,7 @@ import { $, addText } from "./dom.js";
 const numberOrNull = value => (value === "" || !Number.isFinite(Number(value)) ? null : Math.max(0, Number(value)));
 
 // Checklist da vistoria e lista de compras do veículo aberto no popup; cada alteração é guardada na hora.
-export function createInspectionPanel({ inspections }) {
+export function createInspectionPanel({ inspections, onChange = () => {} }) {
   const checklist = $("#inspection-checklist");
   const notes = $("#inspection-notes");
   const purchaseList = $("#purchase-list");
@@ -18,6 +18,7 @@ export function createInspectionPanel({ inspections }) {
   function save() {
     const saved = inspections.save(vehicle, inspection);
     renderTotals(saved);
+    onChange();
   }
 
   function renderTotals(saved = true) {

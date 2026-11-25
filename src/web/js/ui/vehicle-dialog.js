@@ -1,6 +1,7 @@
 import { formatDateTime, formatFipeDifference, formatMoney, formatYears } from "../domain/format.js";
-import { fipeDescription, photoUrls, vehicleName } from "../domain/vehicle.js";
+import { fipeBaseLabel, fipeDescription, photoUrls, realCost, realFipeDifference, vehicleName } from "../domain/vehicle.js";
 import { $, addText, closeOnOutsideClick } from "./dom.js";
+import { purchasesTotal } from "../domain/inspection.js";
 import { createInspectionPanel } from "./inspection-panel.js";
 import { createVehicleActions } from "./vehicle-actions.js";
 
@@ -19,11 +20,15 @@ const FIELDS = [
   ["Avaliação", v => formatMoney(v.avaliacao)],
   ["Lance inicial", v => formatMoney(v.lanceInicial)],
   ["Lance atual", v => (v.lanceAtual === null ? "Sem lances" : formatMoney(v.lanceAtual))],
-  ["Valor FIPE", v => (v.fipe ? `${formatMoney(v.fipe.valor)} (${formatFipeDifference(v.fipeDiferenca)} em relação ao valor atual)` : "Não encontrado"), "fipe-text"],
+  ["Valor FIPE", v => (v.fipe ? `${formatMoney(v.fipe.valor)} (${formatFipeDifference(v.fipeDiferenca)} em relação ao ${fipeBaseLabel(v)})` : "Não encontrado"), "fipe-text"],
   ["Modelo na FIPE", v => (v.fipe ? `${fipeDescription(v)} · correspondência automática, semelhança ${Math.round(v.fipe.confianca * 100)}%` : ""), "fipe-text"],
   ["Incremento", v => formatMoney(v.incremento)],
   ["Próximo lance mínimo", v => formatMoney(v.proximoLance)],
   ["Custo estimado", v => `${formatMoney(v.custoEstimado)} (valor + comissão de ${v.comissaoPercentual}% + taxas de ${formatMoney(v.taxasFixas)})`],
+  ["Lista de compras", (v, { purchases, items }) => (items ? `${formatMoney(purchases)} (${items === 1 ? "1 item" : `${items} itens`})` : "Nenhum item")],
+  ["Diferença real para a FIPE", (v, { purchases }) => (v.fipe
+    ? `${formatFipeDifference(realFipeDifference(v, purchases))} (custo estimado + lista de compras = ${formatMoney(realCost(v, purchases))})`
+    : "FIPE não encontrada"), "fipe-text"],
   ["Observação", v => v.observacao],
 ];
 
@@ -38,7 +43,12 @@ export function createVehicleDialog({ wishlist, discarded, inspections } = {}) {
   const bidsEmpty = $("#bids-empty");
   const bidsTable = $("#bids-table");
 
-  const inspection = createInspectionPanel({ inspections });
+  // Lista de compras do veículo aberto, que entra na diferença real para a FIPE.
+  const purchasesOf = vehicle => {
+    const { purchases } = inspections.get(vehicle);
+    return { purchases: purchasesTotal({ purchases }), items: purchases.length };
+  };
+  const inspection = createInspectionPanel({ inspections, onChange: () => current && renderFields(current) });
   let current = null;
   dialog.addEventListener("close", () => { current = null; });
 
@@ -81,9 +91,10 @@ export function createVehicleDialog({ wishlist, discarded, inspections } = {}) {
 
   function renderFields(vehicle) {
     fields.replaceChildren();
+    const extra = purchasesOf(vehicle);
     for (const [label, read, className] of FIELDS) {
       addText(fields, "dt", label);
-      addText(fields, "dd", read(vehicle) || "Não informado", className);
+      addText(fields, "dd", read(vehicle, extra) || "Não informado", className);
     }
     if (vehicle.ressalvas.length) {
       addText(fields, "dt", "Ressalvas");

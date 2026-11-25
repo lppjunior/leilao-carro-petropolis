@@ -54,7 +54,15 @@ marca que existem no ano-modelo e combustível do lote, escolhe o nome mais
 parecido com o do leilão e consulta o preço. Ficam gravados em `fipe` o valor,
 o modelo e o código FIPE, o mês de referência e o grau de semelhança dos nomes
 (`confianca`, de 0 a 1). Em `fipeDiferenca` fica a diferença percentual entre o
-valor atual do lote e a FIPE.
+lance atual do lote (ou o lance inicial, se ainda não houver lances) e a FIPE.
+
+A tela mostra duas porcentagens:
+
+- **% FIPE** (tabela e "Valor FIPE" nos detalhes): lance atual em relação à FIPE.
+  É a usada na ordenação "Maior desconto sobre a FIPE".
+- **Diferença real** (cartões e "Diferença real para a FIPE" nos detalhes, em
+  vermelho): custo estimado (lance + comissão + taxas) somado à lista de
+  compras da vistoria, em relação à FIPE. Muda na hora ao editar a lista.
 
 - O casamento é automático e pode apontar para outra versão do mesmo modelo,
   principalmente quando o leilão traz pouca informação (ex.: "Fiesta Flex").

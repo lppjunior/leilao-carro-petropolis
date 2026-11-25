@@ -111,7 +111,8 @@ test("cartão mostra a FIPE riscada acima do valor e a diferença ao lado; tabel
   assert.equal(fipe.tagName, "S");
   assert.equal(fipe.textContent.replace(/\s/g, " "), "FIPE R$ 13.201,00");
   assert.equal(fipe.nextElementSibling.className, "card-price-row");
-  assert.equal(withFipe.querySelector(".card-price-row .fipe-diff").textContent, "-92%");
+  // No cartão, a % é a diferença real: custo estimado (R$ 1.745) em relação à FIPE (R$ 13.201).
+  assert.equal(withFipe.querySelector(".card-price-row .fipe-diff").textContent, "-87%");
   assert.equal(withoutFipe.querySelector(".card-fipe").textContent, "FIPE não encontrada");
   assert.equal(withoutFipe.querySelector(".fipe-diff"), null);
 
@@ -122,12 +123,34 @@ test("cartão mostra a FIPE riscada acima do valor e a diferença ao lado; tabel
   assert.match(document.querySelector("#vehicle-fields").textContent, /HONDA CG 160 FAN Flex · 2015 · cód\. 811125-0/);
   // Os dados da FIPE no popup ficam destacados em vermelho.
   assert.deepEqual([...document.querySelectorAll("#vehicle-fields .fipe-text")].map(dd => dd.previousElementSibling.textContent),
-    ["Valor FIPE", "Modelo na FIPE"]);
+    ["Valor FIPE", "Modelo na FIPE", "Diferença real para a FIPE"]);
 
   const sort = document.querySelector("[name=sort]");
   sort.value = "maiorDescontoFipe";
   sort.dispatchEvent(new document.defaultView.Event("change", { bubbles: true }));
   assert.equal(lots(document)[0], 1);
+});
+
+test("diferença real para a FIPE soma a lista de compras no cartão e no popup; tabela segue o lance", async () => {
+  const storage = { [INSPECTIONS_KEY]: JSON.stringify({ 1: { checks: {}, purchases: [{ item: "Pneu", cost: 500 }], notes: "" } }) };
+  const { dom, document } = await openPage(DATA, { storage });
+  // Tabela: lance inicial R$ 1.000 (sem lances) em relação à FIPE.
+  assert.equal(rowOf(document, 1).querySelector(".fipe-diff").textContent, "-92%");
+  rowOf(document, 1).querySelector("td:nth-child(5)").click();
+  const field = label => [...document.querySelectorAll("#vehicle-fields dt")].find(dt => dt.textContent === label).nextElementSibling;
+  assert.match(field("Valor FIPE").textContent, /-92% em relação ao lance inicial \(sem lances\)/);
+  assert.equal(field("Custo estimado").nextElementSibling.textContent, "Lista de compras");
+  assert.equal(field("Lista de compras").textContent.replace(/\s/g, " "), "R$ 500,00 (1 item)");
+  const real = field("Diferença real para a FIPE");
+  assert.equal(real.className, "fipe-text");
+  assert.equal(real.textContent.replace(/\s/g, " "), "-83% (custo estimado + lista de compras = R$ 2.245,00)");
+
+  // Mudar a lista de compras no popup atualiza a diferença real e o cartão.
+  setValue(dom, document.querySelector("#purchase-list input[type=number]"), "2000");
+  assert.match(field("Diferença real para a FIPE").textContent, /^-72% /);
+  document.querySelector("#vehicle-dialog").close();
+  document.querySelector("#grid-view").click();
+  assert.equal(document.querySelector("#result-cards .vehicle-card .fipe-diff").textContent, "-72%");
 });
 
 test("tipo → marca → modelo em cascata, com contagens", async () => {
