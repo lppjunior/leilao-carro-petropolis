@@ -64,6 +64,31 @@ export function normalizeInspection(raw) {
   return inspection;
 }
 
+// Junta dois textos sem repetir o que um já contém.
+function joinText(a, b, separator) {
+  if (!b.trim() || a.includes(b)) return a;
+  if (!a.trim() || b.includes(a)) return b;
+  return `${a}${separator}${b}`;
+}
+
+const purchaseKey = purchase => `${purchase.item.trim().toLowerCase()}|${purchase.cost}`;
+
+// Mescla a vistoria vinda de outro aparelho sem perder nada da local: a situação marcada aqui prevalece,
+// observações diferentes são somadas e itens de compra novos entram na lista.
+export function mergeInspections(local, imported) {
+  const merged = { checks: { ...local.checks }, purchases: [...local.purchases], notes: joinText(local.notes, imported.notes, "\n\n") };
+  for (const [key, check] of Object.entries(imported.checks)) {
+    const current = merged.checks[key];
+    merged.checks[key] = current ? { status: current.status || check.status, note: joinText(current.note, check.note, " / ") } : check;
+  }
+  const known = new Set(merged.purchases.map(purchaseKey));
+  for (const purchase of imported.purchases) {
+    if (!known.has(purchaseKey(purchase))) merged.purchases.push(purchase);
+    known.add(purchaseKey(purchase));
+  }
+  return normalizeInspection(merged);
+}
+
 export function isEmptyInspection(inspection) {
   return !Object.keys(inspection.checks).length && !inspection.purchases.length && !inspection.notes.trim();
 }

@@ -151,8 +151,17 @@ Tudo é guardado na hora, neste navegador, como a lista de desejos.
 **Exportar**, no topo da página, baixa um arquivo `.json` com a lista de
 desejos, os descartados e as vistorias. **Importar** carrega esse arquivo em
 outro navegador ou aparelho (por exemplo, do celular usado no pátio para o
-computador). A importação pede confirmação e **substitui** o que estiver
-guardado no navegador de destino.
+computador). A importação pede confirmação e **soma** o conteúdo do arquivo ao
+que já está guardado no navegador de destino, sem apagar nada:
+
+- desejos e descartados são unidos; um lote desejado em qualquer um dos lados
+  fica na lista de desejos (sai dos descartados);
+- vistorias do mesmo lote são mescladas: a situação marcada no aparelho de
+  destino prevalece (a do arquivo só preenche itens ainda não vistos),
+  observações diferentes são juntadas e itens novos da lista de compras são
+  acrescentados (itens iguais, mesmo nome e valor, não se repetem).
+
+Importar o mesmo arquivo mais de uma vez não duplica nada.
 
 ## Publicar na Vercel
 

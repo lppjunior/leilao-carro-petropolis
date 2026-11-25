@@ -1,4 +1,4 @@
-import { isEmptyInspection, normalizeInspection } from "../domain/inspection.js";
+import { isEmptyInspection, mergeInspections, normalizeInspection } from "../domain/inspection.js";
 
 const APP = "leilao-veiculos";
 const VERSION = 1;
@@ -44,6 +44,18 @@ export function parseBackup(text) {
     const id = Number(key);
     const inspection = normalizeInspection(raw);
     if (Number.isInteger(id) && !isEmptyInspection(inspection)) inspections.set(id, inspection);
+  }
+  return { wishlist, discarded, inspections };
+}
+
+// Soma o arquivo importado aos dados deste navegador; nada local é apagado.
+// Desejar e descartar se excluem: um lote desejado em qualquer lado fica na lista de desejos.
+export function mergeBackup(local, imported) {
+  const wishlist = new Set([...local.wishlist, ...imported.wishlist]);
+  const discarded = new Set([...local.discarded, ...imported.discarded].filter(id => !wishlist.has(id)));
+  const inspections = new Map(local.inspections);
+  for (const [id, inspection] of imported.inspections) {
+    inspections.set(id, inspections.has(id) ? mergeInspections(inspections.get(id), inspection) : inspection);
   }
   return { wishlist, discarded, inspections };
 }

@@ -1,5 +1,5 @@
 import { fetchCollectionStatus, fetchVehicles, isStaticSite, startCollection } from "./data/api.js";
-import { buildBackup, parseBackup } from "./data/backup.js";
+import { buildBackup, mergeBackup, parseBackup } from "./data/backup.js";
 import {
   DISCARDED_KEY, loadIds, loadInspections, saveIds, saveInspections, WISHLIST_KEY,
 } from "./data/local-storage.js";
@@ -103,7 +103,7 @@ function replaceSet(target, source) {
   source.forEach(value => target.add(value));
 }
 
-// Substitui desejos, descartados e vistorias deste navegador pelo conteúdo do arquivo.
+// Soma desejos, descartados e vistorias do arquivo aos deste navegador, sem apagar nada.
 function importBackup(text) {
   let imported;
   try {
@@ -114,16 +114,17 @@ function importBackup(text) {
   }
   const description = `${plural(imported.wishlist.size, "desejo", "desejos")}, ` +
     `${plural(imported.discarded.size, "descartado", "descartados")} e ${plural(imported.inspections.size, "vistoria", "vistorias")}`;
-  if (!window.confirm(`Importar ${description}? Isso substitui o que está guardado neste navegador.`)) return;
-  replaceSet(wishedIds, imported.wishlist);
-  replaceSet(discardedIds, imported.discarded);
+  if (!window.confirm(`Importar ${description}? Eles serão somados ao que já está guardado neste navegador; nada será apagado.`)) return;
+  const merged = mergeBackup({ wishlist: wishedIds, discarded: discardedIds, inspections: inspectionMap }, imported);
+  replaceSet(wishedIds, merged.wishlist);
+  replaceSet(discardedIds, merged.discarded);
   inspectionMap.clear();
-  imported.inspections.forEach((inspection, id) => inspectionMap.set(id, inspection));
+  merged.inspections.forEach((inspection, id) => inspectionMap.set(id, inspection));
   const saved = [saveIds(WISHLIST_KEY, wishedIds), saveIds(DISCARDED_KEY, discardedIds), saveInspections(inspectionMap)].every(Boolean);
   updateListCounts();
   applyFilters(undefined, { keepPage: true });
   backup.showMessage(saved
-    ? `Importados ${description}.`
+    ? `Importados ${description}, somados aos dados deste navegador.`
     : "Importado, mas o navegador bloqueou o armazenamento: os dados valem só até recarregar a página.", !saved);
 }
 

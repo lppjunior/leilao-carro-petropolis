@@ -450,7 +450,7 @@ test("exportar gera um arquivo com desejos, descartados e vistorias", async () =
   assert.equal(data.lotes["3"].lote, 3);
 });
 
-test("importar substitui os dados após confirmação e rejeita arquivos inválidos", async () => {
+test("importar soma os dados aos do navegador após confirmação e rejeita arquivos inválidos", async () => {
   const { dom, document } = await openPage(DATA, { storage: { [WISHLIST_KEY]: "[5]" } });
   const message = document.querySelector("#backup-message");
   let asked;
@@ -472,15 +472,55 @@ test("importar substitui os dados após confirmação e rejeita arquivos inváli
 
   dom.window.confirm = text => { asked = text; return true; };
   await importFile(dom, document, file);
-  assert.match(asked, /Importar 2 desejos, 1 descartado e 1 vistoria\?/);
-  assert.equal(message.textContent, "Importados 2 desejos, 1 descartado e 1 vistoria.");
-  assert.equal(dom.window.localStorage.getItem(WISHLIST_KEY), "[2,4]");
+  assert.match(asked, /Importar 2 desejos, 1 descartado e 1 vistoria\? .*nada será apagado/);
+  assert.equal(message.textContent, "Importados 2 desejos, 1 descartado e 1 vistoria, somados aos dados deste navegador.");
+  // O desejo local (lote 5) é mantido.
+  assert.equal(dom.window.localStorage.getItem(WISHLIST_KEY), "[5,2,4]");
   // O lote 4 estava nas duas listas: vale a lista de desejos.
   assert.equal(dom.window.localStorage.getItem(DISCARDED_KEY), "[1]");
   assert.deepEqual(JSON.parse(dom.window.localStorage.getItem(INSPECTIONS_KEY))[3].checks, { pneus: { status: "problema", note: "x" } });
-  assert.equal(document.querySelector("#wishlist-count").textContent, "(2)");
+  assert.equal(document.querySelector("#wishlist-count").textContent, "(3)");
   assert.deepEqual(lots(document), [2, 3, 4, 5]);
   assert.equal(rowOf(document, 3).querySelector(".inspection-text").textContent.replace(/\s/g, " "), "1 problema · compras R$ 100,00");
+});
+
+test("importar mescla vistorias do mesmo lote e não duplica ao importar de novo", async () => {
+  const storage = {
+    [WISHLIST_KEY]: "[1]", [DISCARDED_KEY]: "[2]",
+    [INSPECTIONS_KEY]: JSON.stringify({
+      3: { checks: { pneus: { status: "ok", note: "dianteiro gasto" }, chave: { status: "", note: "reserva?" } },
+        purchases: [{ item: "Pneu", cost: 100 }], notes: "Visto no pátio" },
+      4: { checks: { freios: { status: "problema", note: "" } }, purchases: [], notes: "" },
+    }),
+  };
+  const { dom, document } = await openPage(DATA, { storage });
+  dom.window.confirm = () => true;
+  const file = JSON.stringify({
+    app: "leilao-veiculos", versao: 1, listaDesejos: [2], descartados: [1, 5],
+    vistorias: {
+      3: { checks: { pneus: { status: "problema", note: "traseiro careca" }, chave: { status: "ok", note: "" }, bateria: { status: "ok", note: "" } },
+        purchases: [{ item: " pneu ", cost: 100 }, { item: "Bateria", cost: 400 }], notes: "Visto no pátio" },
+      5: { checks: {}, purchases: [], notes: "Só no arquivo" },
+    },
+  });
+  await importFile(dom, document, file);
+  await importFile(dom, document, file);
+
+  // Lote 1 desejado aqui e descartado lá; lote 2 o contrário: vale a lista de desejos.
+  assert.deepEqual(JSON.parse(dom.window.localStorage.getItem(WISHLIST_KEY)), [1, 2]);
+  assert.deepEqual(JSON.parse(dom.window.localStorage.getItem(DISCARDED_KEY)), [5]);
+  const saved = JSON.parse(dom.window.localStorage.getItem(INSPECTIONS_KEY));
+  assert.deepEqual(saved[3], {
+    checks: {
+      pneus: { status: "ok", note: "dianteiro gasto / traseiro careca" },
+      chave: { status: "ok", note: "reserva?" },
+      bateria: { status: "ok", note: "" },
+    },
+    purchases: [{ item: "Pneu", cost: 100 }, { item: "Bateria", cost: 400 }],
+    notes: "Visto no pátio",
+  });
+  assert.deepEqual(saved[4].checks, { freios: { status: "problema", note: "" } });
+  assert.equal(saved[5].notes, "Só no arquivo");
 });
 
 test("versão estática lê veiculos.json e esconde Atualizar do site", async () => {
