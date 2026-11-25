@@ -1,4 +1,4 @@
-import { fetchCollectionStatus, fetchVehicles, startCollection } from "./data/api.js";
+import { fetchCollectionStatus, fetchVehicles, isStaticSite, startCollection } from "./data/api.js";
 import { buildBackup, parseBackup } from "./data/backup.js";
 import {
   DISCARDED_KEY, loadIds, loadInspections, saveIds, saveInspections, WISHLIST_KEY,
@@ -193,7 +193,9 @@ results.onNext(() => {
 });
 results.onListView(() => setView("list"));
 results.onGridView(() => setView("grid"));
-statusBar.onRefresh(refreshFromSite);
+// Na versão estática a coleta é feita antes de publicar (npm run coletar).
+if (isStaticSite()) $("#refresh").hidden = true;
+else statusBar.onRefresh(refreshFromSite);
 statusBar.onRetry(loadVehicles);
 $("#clear-filters").addEventListener("click", () => {
   form.reset();

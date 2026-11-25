@@ -48,8 +48,9 @@ const DATA = {
   ],
 };
 
-async function openPage(data = DATA, { storage = {} } = {}) {
-  const html = await readFile(path.join(WEB_ROOT, "index.html"), "utf8");
+async function openPage(data = DATA, { storage = {}, staticSite = false } = {}) {
+  let html = await readFile(path.join(WEB_ROOT, "index.html"), "utf8");
+  if (staticSite) html = html.replace("</head>", '<meta name="app-mode" content="static"></head>');
   const script = await bundleApp();
   const dom = new JSDOM(html, { url: "http://localhost:8001", runScripts: "outside-only" });
   const calls = [];
@@ -474,4 +475,11 @@ test("importar substitui os dados após confirmação e rejeita arquivos inváli
   assert.equal(document.querySelector("#wishlist-count").textContent, "(2)");
   assert.deepEqual(lots(document), [2, 3, 4, 5]);
   assert.equal(rowOf(document, 3).querySelector(".inspection-text").textContent.replace(/\s/g, " "), "1 problema · compras R$ 100,00");
+});
+
+test("versão estática lê veiculos.json e esconde Atualizar do site", async () => {
+  const { document, calls } = await openPage(DATA, { staticSite: true });
+  assert.deepEqual(calls, [["GET", "/veiculos.json"]]);
+  assert.equal(document.querySelector("#refresh").hidden, true);
+  assert.deepEqual(lots(document), [1, 2, 3, 4, 5]);
 });

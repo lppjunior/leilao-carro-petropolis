@@ -11,7 +11,8 @@
     "serve": "node src/server/index.js",
     "coletar": "node src/cli/collect.js",
     "fipe": "node src/cli/fipe.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build": "node src/cli/build.js"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

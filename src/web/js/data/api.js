@@ -3,8 +3,12 @@ async function json(response, message) {
   return response.json();
 }
 
+// Na versão estática (npm run build) não há servidor: os dados vêm de um arquivo publicado junto com a página.
+export const isStaticSite = () => document.querySelector('meta[name="app-mode"]')?.content === "static";
+
 export async function fetchVehicles() {
-  return json(await fetch("/api/veiculos", { cache: "no-store" }), "Falha ao carregar a lista");
+  const url = isStaticSite() ? "/veiculos.json" : "/api/veiculos";
+  return json(await fetch(url, { cache: "no-store" }), "Falha ao carregar a lista");
 }
 
 export async function startCollection() {

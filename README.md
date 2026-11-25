@@ -154,6 +154,39 @@ outro navegador ou aparelho (por exemplo, do celular usado no pátio para o
 computador). A importação pede confirmação e **substitui** o que estiver
 guardado no navegador de destino.
 
+## Publicar na Vercel
+
+A versão publicada é estática (HTML + JavaScript em `dist/`), com os dados de
+`data/veiculos.json` embutidos. Por isso ela não tem o botão **Atualizar do
+site**: para atualizar os dados publicados, colete localmente e envie ao GitHub.
+
+```powershell
+npm run coletar      # atualiza data/veiculos.json
+npm test
+git add data/veiculos.json data/fipe-cache.json
+git commit -m "dados: nova coleta"
+git push             # a Vercel publica sozinha a cada push na branch principal
+```
+
+Para gerar e conferir a versão estática localmente: `npm run build` (saída em
+`dist/`).
+
+### Configuração inicial (uma vez)
+
+1. Na Vercel, **Add New → Project** e importe o repositório do GitHub. O
+   `vercel.json` já define instalação (`npm ci`), build (`npm run build`) e a
+   pasta publicada (`dist`); não é preciso mudar nada nessa tela.
+2. Em **Settings → Environment Variables**, crie `AUTH_USER` e `AUTH_PASSWORD`
+   (para Production e Preview) e faça um novo deploy.
+
+O `middleware.js` exige esse usuário e senha (login do próprio navegador) antes
+de entregar qualquer arquivo, inclusive `veiculos.json`. Sem as duas variáveis,
+o site responde "bloqueado" em vez de ficar aberto.
+
+A lista de desejos, os descartados e as vistorias continuam guardados no
+navegador de cada aparelho; use **Exportar**/**Importar** para levá-los de um
+aparelho para outro.
+
 ## Avisos
 
 Os dados são uma cópia do site no momento da coleta, e os lances mudam a todo
