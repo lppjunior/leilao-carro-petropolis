@@ -204,6 +204,9 @@ test("popup mostra fotos, dados, lances e só aceita links oficiais", async () =
   assert.match(document.querySelector("#vehicle-fields").textContent, /Sem placa no físico/);
   assert.deepEqual([...document.querySelectorAll("#bids-table tbody td")].map(td => td.textContent.replace(/\s/g, " ")),
     ["JOKA", "Petrópolis/RJ", "23/11/2026 20:31", "R$ 5.000,00"]);
+  // O histórico de lances vem antes da vistoria.
+  const sections = [...dialog.querySelectorAll("section")].map(section => section.className);
+  assert.deepEqual(sections, ["bids", "inspection"]);
   assert.equal(document.querySelector("#vehicle-dialog-actions a").href, DATA.veiculos[2].url);
 
   const unsafe = document.querySelectorAll("#vehicles tbody tr")[4].querySelector('.action-links [aria-label*="site da leiloeira"]');
