@@ -18,8 +18,14 @@
         <h1>Leilão de Veículos</h1>
         <p id="auction-info"></p>
         <p id="status" role="status" aria-live="polite">Carregando a lista de veículos...</p>
+        <p id="backup-message" role="status" aria-live="polite"></p>
       </div>
-      <button id="refresh" class="button button-accent" type="button" title="Coletar novamente todos os lotes no site da leiloeira">↻ Atualizar do site</button>
+      <div class="header-actions">
+        <button id="export-data" class="button button-header" type="button" title="Baixar um arquivo com a lista de desejos, os descartados e as vistorias">⤓ Exportar</button>
+        <button id="import-data" class="button button-header" type="button" title="Carregar um arquivo exportado (substitui o que está guardado neste navegador)">⤒ Importar</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+        <button id="refresh" class="button button-accent" type="button" title="Coletar novamente todos os lotes no site da leiloeira">↻ Atualizar do site</button>
+      </div>
     </div>
   </header>
   <main class="container">

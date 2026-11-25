@@ -406,3 +406,72 @@ test("vistoria guardada aparece no cartão ao abrir a página", async () => {
   const card = [...document.querySelectorAll("#result-cards .vehicle-card")].find(el => el.querySelector(".lot-badge").textContent === "Lote 2");
   assert.equal(card.querySelector(".card-inspection").textContent.replace(/\s/g, " "), "Vistoria: 1 problema · compras R$ 200,00");
 });
+
+function readBlob(dom, blob) {
+  return new Promise(resolve => {
+    const reader = new dom.window.FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.readAsText(blob);
+  });
+}
+
+async function importFile(dom, document, text) {
+  const input = document.querySelector("#import-file");
+  Object.defineProperty(input, "files", { configurable: true, value: [{ text: async () => text }] });
+  input.dispatchEvent(new dom.window.Event("change"));
+  await new Promise(resolve => setTimeout(resolve, 0));
+}
+
+test("exportar gera um arquivo com desejos, descartados e vistorias", async () => {
+  const storage = {
+    [WISHLIST_KEY]: "[1]", [DISCARDED_KEY]: "[2]",
+    [INSPECTIONS_KEY]: JSON.stringify({ 3: { checks: { chave: { status: "ok", note: "" } }, purchases: [], notes: "" } }),
+  };
+  const { dom, document } = await openPage(DATA, { storage });
+  let blob;
+  let downloaded;
+  dom.window.URL.createObjectURL = value => { blob = value; return "blob:teste"; };
+  dom.window.URL.revokeObjectURL = () => {};
+  dom.window.HTMLAnchorElement.prototype.click = function () { downloaded = this.download; };
+  document.querySelector("#export-data").click();
+  assert.match(downloaded, /^leilao-veiculos-\d{4}-\d{2}-\d{2}\.json$/);
+  const data = JSON.parse(await readBlob(dom, blob));
+  assert.equal(data.app, "leilao-veiculos");
+  assert.deepEqual(data.listaDesejos, [1]);
+  assert.deepEqual(data.descartados, [2]);
+  assert.deepEqual(data.vistorias["3"].checks, { chave: { status: "ok", note: "" } });
+  assert.equal(data.lotes["3"].lote, 3);
+});
+
+test("importar substitui os dados após confirmação e rejeita arquivos inválidos", async () => {
+  const { dom, document } = await openPage(DATA, { storage: { [WISHLIST_KEY]: "[5]" } });
+  const message = document.querySelector("#backup-message");
+  let asked;
+  dom.window.confirm = text => { asked = text; return true; };
+
+  await importFile(dom, document, "{quebrado");
+  assert.match(message.textContent, /não é um JSON válido/);
+  await importFile(dom, document, JSON.stringify({ app: "outro" }));
+  assert.match(message.textContent, /não é um backup deste sistema/);
+  assert.equal(asked, undefined);
+
+  const file = JSON.stringify({
+    app: "leilao-veiculos", versao: 1, listaDesejos: [2, 4], descartados: [4, 1],
+    vistorias: { 3: { checks: { pneus: { status: "problema", note: "x" }, inventado: { status: "ok" } }, purchases: [{ item: "Pneu", cost: 100 }], notes: "" } },
+  });
+  dom.window.confirm = () => false;
+  await importFile(dom, document, file);
+  assert.equal(dom.window.localStorage.getItem(WISHLIST_KEY), "[5]");
+
+  dom.window.confirm = text => { asked = text; return true; };
+  await importFile(dom, document, file);
+  assert.match(asked, /Importar 2 desejos, 1 descartado e 1 vistoria\?/);
+  assert.equal(message.textContent, "Importados 2 desejos, 1 descartado e 1 vistoria.");
+  assert.equal(dom.window.localStorage.getItem(WISHLIST_KEY), "[2,4]");
+  // O lote 4 estava nas duas listas: vale a lista de desejos.
+  assert.equal(dom.window.localStorage.getItem(DISCARDED_KEY), "[1]");
+  assert.deepEqual(JSON.parse(dom.window.localStorage.getItem(INSPECTIONS_KEY))[3].checks, { pneus: { status: "problema", note: "x" } });
+  assert.equal(document.querySelector("#wishlist-count").textContent, "(2)");
+  assert.deepEqual(lots(document), [2, 3, 4, 5]);
+  assert.equal(rowOf(document, 3).querySelector(".inspection-text").textContent.replace(/\s/g, " "), "1 problema · compras R$ 100,00");
+});

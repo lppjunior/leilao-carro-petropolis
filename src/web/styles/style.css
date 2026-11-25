@@ -72,6 +72,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent-strong)
 .button-primary { background: var(--primary); color: white; border-color: var(--primary); }
 .button-accent { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 .button-muted { background: #f6f7f8; }
+.button-header { background: transparent; border-color: #5b6874; color: white; }
+.button-header:hover { background: #33404c; }
 .retry { margin-top: 1rem; }
 
 .ranking { margin: 1.4rem 0; }
@@ -169,7 +171,7 @@ dialog form { display: flex; justify-content: flex-end; margin: 0; }
 }
 @media (max-width: 520px) {
   .header-content { flex-wrap: wrap; }
-  .header-content .button { margin-left: auto; }
+  .header-actions { margin-left: auto; }
   .panel-heading { align-items: flex-start; flex-direction: column; }
   .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-grid { grid-template-columns: 1fr; }
@@ -192,6 +194,11 @@ dialog form { display: flex; justify-content: flex-end; margin: 0; }
 /* Descartados */
 .discard-button[aria-pressed="true"] { color: white; border-color: var(--ink-soft); background: var(--ink-soft); }
 .vehicle-card.is-discarded, #vehicles tbody tr.is-discarded td { opacity: .6; }
+
+/* Exportar / importar */
+.header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem; }
+#backup-message:empty { display: none; }
+#backup-message.is-error { color: #ffb4b4; }
 
 /* Vistoria e lista de compras (popup) */
 .inspection { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }

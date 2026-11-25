@@ -1,4 +1,5 @@
 import { fetchCollectionStatus, fetchVehicles, startCollection } from "./data/api.js";
+import { buildBackup, parseBackup } from "./data/backup.js";
 import {
   DISCARDED_KEY, loadIds, loadInspections, saveIds, saveInspections, WISHLIST_KEY,
 } from "./data/local-storage.js";
@@ -6,6 +7,7 @@ import { filterVehicles } from "./domain/filtering.js";
 import { isEmptyInspection, normalizeInspection, summarizeInspection } from "./domain/inspection.js";
 import { createVehicle } from "./domain/vehicle.js";
 import { createStore } from "./store.js";
+import { createBackupControls } from "./ui/backup-controls.js";
 import { $ } from "./ui/dom.js";
 import { createFilterForm } from "./ui/filter-form.js";
 import { createRanking } from "./ui/ranking.js";
@@ -68,6 +70,13 @@ const handlers = { openDetails: vehicle => dialog.open(vehicle), wishlist, disca
 const ranking = createRanking(handlers);
 const results = createResults(handlers);
 const statusBar = createStatusBar();
+const backup = createBackupControls({
+  onExport: () => ({
+    data: buildBackup({ wishlist: wishedIds, discarded: discardedIds, inspections: inspectionMap, vehicles: store.get().vehicles }),
+    fileName: `leilao-veiculos-${new Date().toISOString().slice(0, 10)}.json`,
+  }),
+  onImport: importBackup,
+});
 const form = createFilterForm({ onChange: () => applyFilters(), getLists: () => ({ wishlist: wishedIds, discarded: discardedIds }) });
 
 function applyFilters(vehicles = store.get().vehicles, { keepPage = false } = {}) {
@@ -85,6 +94,37 @@ function updateListCounts() {
     wishlist: vehicles.filter(vehicle => wishedIds.has(vehicle.id)).length,
     discarded: vehicles.filter(vehicle => discardedIds.has(vehicle.id)).length,
   });
+}
+
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+
+function replaceSet(target, source) {
+  target.clear();
+  source.forEach(value => target.add(value));
+}
+
+// Substitui desejos, descartados e vistorias deste navegador pelo conteúdo do arquivo.
+function importBackup(text) {
+  let imported;
+  try {
+    imported = parseBackup(text);
+  } catch (error) {
+    backup.showMessage(`Não foi possível importar: ${error.message}`, true);
+    return;
+  }
+  const description = `${plural(imported.wishlist.size, "desejo", "desejos")}, ` +
+    `${plural(imported.discarded.size, "descartado", "descartados")} e ${plural(imported.inspections.size, "vistoria", "vistorias")}`;
+  if (!window.confirm(`Importar ${description}? Isso substitui o que está guardado neste navegador.`)) return;
+  replaceSet(wishedIds, imported.wishlist);
+  replaceSet(discardedIds, imported.discarded);
+  inspectionMap.clear();
+  imported.inspections.forEach((inspection, id) => inspectionMap.set(id, inspection));
+  const saved = [saveIds(WISHLIST_KEY, wishedIds), saveIds(DISCARDED_KEY, discardedIds), saveInspections(inspectionMap)].every(Boolean);
+  updateListCounts();
+  applyFilters(undefined, { keepPage: true });
+  backup.showMessage(saved
+    ? `Importados ${description}.`
+    : "Importado, mas o navegador bloqueou o armazenamento: os dados valem só até recarregar a página.", !saved);
 }
 
 function showData(data) {

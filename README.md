@@ -129,7 +129,7 @@ Os descartados somem do resultado e do Top 20. A opção **Exibir** escolhe entr
 **Todos** (sem os descartados), **Somente desejos** e **Descartados**; as duas
 últimas combinam com os demais filtros e escondem o Top 20.
 
-As listas ficam guardadas neste navegador, pelo identificador do lote, e
+As listas ficam guardadas neste navegador (e podem ser levadas para outro com **Exportar**/**Importar**), pelo identificador do lote, e
 continuam valendo depois de **Atualizar do site**. Elas não são compartilhadas
 com outros navegadores e se perdem se os dados do site forem apagados no
 navegador.
@@ -145,6 +145,14 @@ compras no **Total estimado**. A tabela (coluna Vistoria) e os cartões mostram
 o número de problemas e o valor das compras.
 
 Tudo é guardado na hora, neste navegador, como a lista de desejos.
+
+## Exportar e importar
+
+**Exportar**, no topo da página, baixa um arquivo `.json` com a lista de
+desejos, os descartados e as vistorias. **Importar** carrega esse arquivo em
+outro navegador ou aparelho (por exemplo, do celular usado no pátio para o
+computador). A importação pede confirmação e **substitui** o que estiver
+guardado no navegador de destino.
 
 ## Avisos
 
