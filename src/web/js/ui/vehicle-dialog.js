@@ -1,5 +1,5 @@
 import { formatDateTime, formatFipeDifference, formatMoney, formatYears } from "../domain/format.js";
-import { fipeBaseLabel, fipeDescription, photoUrls, realCost, realFipeDifference, vehicleName } from "../domain/vehicle.js";
+import { fipeBaseLabel, fipeDescription, isBelowMinDiscount, photoUrls, realCost, realFipeDifference, vehicleName } from "../domain/vehicle.js";
 import { $, addText, closeOnOutsideClick } from "./dom.js";
 import { purchasesTotal } from "../domain/inspection.js";
 import { createInspectionPanel } from "./inspection-panel.js";
@@ -26,13 +26,14 @@ const FIELDS = [
   ["Próximo lance mínimo", v => formatMoney(v.proximoLance)],
   ["Custo estimado", v => `${formatMoney(v.custoEstimado)} (valor + comissão de ${v.comissaoPercentual}% + taxas de ${formatMoney(v.taxasFixas)})`],
   ["Lista de compras", (v, { purchases, items }) => (items ? `${formatMoney(purchases)} (${items === 1 ? "1 item" : `${items} itens`})` : "Nenhum item")],
+  // [porcentagem, complemento]: a porcentagem fica em destaque quando o desconto é menor que o mínimo configurado.
   ["Diferença real para a FIPE", (v, { purchases }) => (v.fipe
-    ? `${formatFipeDifference(realFipeDifference(v, purchases))} (custo estimado + lista de compras = ${formatMoney(realCost(v, purchases))})`
+    ? [realFipeDifference(v, purchases), ` (custo estimado + lista de compras = ${formatMoney(realCost(v, purchases))})`]
     : "FIPE não encontrada"), "fipe-text"],
   ["Observação", v => v.observacao],
 ];
 
-export function createVehicleDialog({ wishlist, discarded, inspections } = {}) {
+export function createVehicleDialog({ wishlist, discarded, inspections, minDiscount = () => null } = {}) {
   const dialog = $("#vehicle-dialog");
   const title = $("#vehicle-title");
   const actions = $("#vehicle-dialog-actions");
@@ -94,7 +95,17 @@ export function createVehicleDialog({ wishlist, discarded, inspections } = {}) {
     const extra = purchasesOf(vehicle);
     for (const [label, read, className] of FIELDS) {
       addText(fields, "dt", label);
-      addText(fields, "dd", read(vehicle, extra) || "Não informado", className);
+      const value = read(vehicle, extra);
+      if (!Array.isArray(value)) {
+        addText(fields, "dd", value || "Não informado", className);
+        continue;
+      }
+      const [difference, rest] = value;
+      const dd = addText(fields, "dd", "", className);
+      const below = isBelowMinDiscount(difference, minDiscount());
+      const percent = addText(dd, "span", formatFipeDifference(difference), below ? "fipe-percent is-below-min" : "fipe-percent");
+      if (below) percent.title = "Desconto abaixo do mínimo configurado";
+      dd.append(rest);
     }
     if (vehicle.ressalvas.length) {
       addText(fields, "dt", "Ressalvas");

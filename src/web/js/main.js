@@ -17,6 +17,7 @@ import { createVehicleDialog } from "./ui/vehicle-dialog.js";
 
 const POLL_INTERVAL_MS = 1500;
 const VIEW_KEY = "leilao-veiculos-visualizacao";
+const MIN_DISCOUNT_KEY = "leilao-veiculos-desconto-minimo";
 
 function readView() {
   try {
@@ -26,7 +27,21 @@ function readView() {
   }
 }
 
-const store = createStore({ vehicles: [], filtered: [], page: 0, view: readView(), rankingExpanded: false, list: "all" });
+// Desconto mínimo (%) configurado pelo usuário; null = sem destaque.
+const parseMinDiscount = value =>
+  (value === null || value === "" || !Number.isFinite(Number(value)) ? null : Math.min(100, Math.max(0, Number(value))));
+
+function readMinDiscount() {
+  try {
+    return parseMinDiscount(localStorage.getItem(MIN_DISCOUNT_KEY));
+  } catch {
+    return null;
+  }
+}
+
+const store = createStore({
+  vehicles: [], filtered: [], page: 0, view: readView(), rankingExpanded: false, list: "all", minDiscount: readMinDiscount(),
+});
 
 const wishedIds = loadIds(WISHLIST_KEY);
 const discardedIds = loadIds(DISCARDED_KEY);
@@ -65,8 +80,9 @@ const inspections = {
   },
 };
 
-const dialog = createVehicleDialog({ wishlist, discarded, inspections });
-const handlers = { openDetails, wishlist, discarded, inspections };
+const minDiscount = () => store.get().minDiscount;
+const dialog = createVehicleDialog({ wishlist, discarded, inspections, minDiscount });
+const handlers = { openDetails, wishlist, discarded, inspections, minDiscount };
 const ranking = createRanking(handlers);
 const results = createResults(handlers);
 const statusBar = createStatusBar();
@@ -236,6 +252,18 @@ results.onPrevious(() => {
 results.onNext(() => {
   store.set({ page: store.get().page + 1 });
   $("#results-title").scrollIntoView({ block: "start" });
+});
+const minDiscountInput = $("#min-discount");
+minDiscountInput.value = store.get().minDiscount ?? "";
+minDiscountInput.addEventListener("input", () => {
+  const value = parseMinDiscount(minDiscountInput.value);
+  store.set({ minDiscount: value });
+  try {
+    if (value === null) localStorage.removeItem(MIN_DISCOUNT_KEY);
+    else localStorage.setItem(MIN_DISCOUNT_KEY, String(value));
+  } catch {
+    // Preferência apenas de conveniência; ignorar se o armazenamento estiver bloqueado.
+  }
 });
 results.onListView(() => setView("list"));
 results.onGridView(() => setView("grid"));

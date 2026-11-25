@@ -97,8 +97,9 @@ test("carrega o JSON, mostra status do leilão, tabela e Top 20 por menor valor"
   assert.match(document.querySelector("#status").textContent, /5 veículos/);
   assert.match(document.querySelector("#auction-info").textContent, /Leilão Teste.*07\/12\/2026 09:30/);
   assert.deepEqual(lots(document), [1, 2, 3, 4, 5]);
-  const ranking = [...document.querySelectorAll("#ranking-cards .card-price")].map(el => el.textContent.replace(/\s/g, " "));
-  assert.deepEqual(ranking, ["R$ 300,00", "R$ 600,00", "R$ 1.000,00", "R$ 5.000,00"]);
+  // Top 20 pelo menor lance: lotes 5 (R$ 300), 2 (R$ 600), 1 (R$ 1.000) e 3 (R$ 5.000).
+  const ranking = [...document.querySelectorAll("#ranking-cards .lot-badge")].map(el => el.textContent);
+  assert.deepEqual(ranking, ["Lote 5", "Lote 2", "Lote 1", "Lote 3"]);
   assert.equal(document.querySelector("#ranking-toggle").hidden, false);
   assert.doesNotMatch(document.body.textContent, /Caixa|CAIXA/);
 });
@@ -151,6 +152,40 @@ test("diferença real para a FIPE soma a lista de compras no cartão e no popup;
   document.querySelector("#vehicle-dialog").close();
   document.querySelector("#grid-view").click();
   assert.equal(document.querySelector("#result-cards .vehicle-card .fipe-diff").textContent, "-72%");
+});
+
+test("cartão destaca o custo total; desconto mínimo configurável deixa a % em laranja e fica guardado", async () => {
+  const storage = { [INSPECTIONS_KEY]: JSON.stringify({ 1: { checks: {}, purchases: [{ item: "Pneu", cost: 500 }], notes: "" } }) };
+  const { dom, document } = await openPage(DATA, { storage });
+  document.querySelector("#grid-view").click();
+  const card = () => [...document.querySelectorAll("#result-cards .vehicle-card")]
+    .find(item => item.querySelector(".lot-badge").textContent === "Lote 1");
+  // Custo estimado R$ 1.745 + compras R$ 500; o lance vai para a linha de baixo.
+  assert.equal(card().querySelector(".card-price").textContent.replace(/\s/g, " "), "R$ 2.245,00");
+  assert.equal(card().querySelector(".card-hint").textContent.replace(/\s/g, " "), "Lance inicial R$ 1.000,00 · avaliação R$ 1.000,00");
+  const percent = () => card().querySelector(".fipe-diff");
+  assert.equal(percent().textContent, "-83%");
+  assert.equal(percent().classList.contains("is-below-min"), false);
+
+  const input = document.querySelector("#min-discount");
+  setValue(dom, input, "85");
+  assert.equal(percent().classList.contains("is-below-min"), true);
+  assert.equal(dom.window.localStorage.getItem("leilao-veiculos-desconto-minimo"), "85");
+  card().click();
+  const real = [...document.querySelectorAll("#vehicle-fields dt")].find(dt => dt.textContent === "Diferença real para a FIPE").nextElementSibling;
+  assert.equal(real.querySelector(".fipe-percent").textContent, "-83%");
+  assert.equal(real.querySelector(".fipe-percent").classList.contains("is-below-min"), true);
+  document.querySelector("#vehicle-dialog").close();
+
+  setValue(dom, input, "80");
+  assert.equal(percent().classList.contains("is-below-min"), false);
+  setValue(dom, input, "");
+  assert.equal(dom.window.localStorage.getItem("leilao-veiculos-desconto-minimo"), null);
+
+  const reopened = await openPage(DATA, { storage: { "leilao-veiculos-desconto-minimo": "90" } });
+  assert.equal(reopened.document.querySelector("#min-discount").value, "90");
+  reopened.document.querySelector("#grid-view").click();
+  assert.equal(reopened.document.querySelector("#result-cards .fipe-diff").classList.contains("is-below-min"), true);
 });
 
 test("tipo → marca → modelo em cascata, com contagens", async () => {
@@ -350,14 +385,14 @@ const discardButton = element => element.querySelector(".discard-button");
 test("descartados: somem do resultado e do Top 20, aparecem no filtro e podem ser restaurados", async () => {
   const { dom, document } = await openPage(DATA, { storage: { [WISHLIST_KEY]: "[5]" } });
   const row = lote => [...document.querySelectorAll("#vehicles tbody tr")].find(tr => tr.firstChild.textContent === String(lote));
-  const rankingPrices = () => [...document.querySelectorAll("#ranking-cards .card-price")].map(el => el.textContent.replace(/\s/g, " "));
+  const rankingLots = () => [...document.querySelectorAll("#ranking-cards .lot-badge")].map(el => el.textContent);
   assert.equal(document.querySelector("#discarded-count").textContent, "(0)");
   assert.match(discardButton(row(2)).getAttribute("aria-label"), /Descartar lote 2/);
 
   discardButton(row(2)).click();
   assert.equal(document.querySelector("#vehicle-dialog").open, false);
   assert.deepEqual(lots(document), [1, 3, 4, 5]);
-  assert.deepEqual(rankingPrices(), ["R$ 300,00", "R$ 1.000,00", "R$ 5.000,00", "R$ 12.000,00"]);
+  assert.deepEqual(rankingLots(), ["Lote 5", "Lote 1", "Lote 3", "Lote 4"]);
   assert.equal(document.querySelector("#discarded-count").textContent, "(1)");
   assert.equal(dom.window.localStorage.getItem(DISCARDED_KEY), "[2]");
 

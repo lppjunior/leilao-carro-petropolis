@@ -1,6 +1,6 @@
 import { formatBids, formatFipeDifference, formatMoney, formatYears } from "../domain/format.js";
 import { describeInspection } from "../domain/inspection.js";
-import { fipeDescription, realFipeDifference, vehicleName } from "../domain/vehicle.js";
+import { fipeDescription, isBelowMinDiscount, realCost, realFipeDifference, vehicleName } from "../domain/vehicle.js";
 import { addText, makeClickable } from "./dom.js";
 import { createVehicleActions } from "./vehicle-actions.js";
 import { createVehiclePhoto } from "./vehicle-photo.js";
@@ -37,17 +37,21 @@ export function createVehicleCard(vehicle, handlers, rank) {
   }
   const priceRow = document.createElement("div");
   priceRow.className = "card-price-row";
-  addText(priceRow, "strong", formatMoney(vehicle.valor), "card-price");
   const inspectionSummary = handlers.inspections?.summary(vehicle);
-  const realDifference = realFipeDifference(vehicle, inspectionSummary?.purchases ?? 0);
+  const purchases = inspectionSummary?.purchases ?? 0;
+  // Valor em destaque: custo total (lance + comissão + taxas + lista de compras).
+  addText(priceRow, "strong", formatMoney(realCost(vehicle, purchases)), "card-price").title =
+    "Custo total: lance + comissão + taxas + lista de compras";
+  const realDifference = realFipeDifference(vehicle, purchases);
   if (realDifference !== null) {
-    const difference = addText(priceRow, "span", formatFipeDifference(realDifference), "fipe-diff");
-    difference.title = "Diferença real para a FIPE: custo estimado + lista de compras";
+    const below = isBelowMinDiscount(realDifference, handlers.minDiscount?.() ?? null);
+    const difference = addText(priceRow, "span", formatFipeDifference(realDifference), below ? "fipe-diff is-below-min" : "fipe-diff");
+    difference.title = `Diferença real para a FIPE: custo estimado + lista de compras${below ? " (desconto abaixo do mínimo)" : ""}`;
   }
   body.append(priceRow);
   addText(body, "span", vehicle.lanceAtual === null
-    ? `Lance inicial · avaliação ${formatMoney(vehicle.avaliacao)}`
-    : `Lance atual · ${formatBids(vehicle.totalLances)}`, vehicle.lanceAtual === null ? "card-hint" : "card-hint has-bids");
+    ? `Lance inicial ${formatMoney(vehicle.valor)} · avaliação ${formatMoney(vehicle.avaliacao)}`
+    : `Lance atual ${formatMoney(vehicle.valor)} · ${formatBids(vehicle.totalLances)}`, vehicle.lanceAtual === null ? "card-hint" : "card-hint has-bids");
 
   addText(body, "p", [vehicle.cor, vehicle.combustivel, vehicle.placa || "sem placa"].join(" · "), "card-specs");
   if (vehicle.ressalvas.length) addText(body, "p", vehicle.ressalvas.join(" · "), "card-notes");

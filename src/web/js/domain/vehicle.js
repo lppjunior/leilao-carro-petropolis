@@ -51,6 +51,10 @@ export const realCost = (vehicle, purchases = 0) =>
 
 export const realFipeDifference = (vehicle, purchases = 0) => percentOfFipe(realCost(vehicle, purchases), vehicle);
 
+// Desconto mínimo desejado (em %): a diferença real fica em destaque quando o desconto é menor que ele.
+export const isBelowMinDiscount = (difference, minDiscount) =>
+  minDiscount !== null && difference !== null && -difference < minDiscount;
+
 // A % da FIPE é sobre o lance atual; sem lances, sobre o lance inicial (o valor do primeiro lance).
 export const fipeBaseLabel = vehicle => (vehicle.lanceAtual === null ? "lance inicial (sem lances)" : "lance atual");
 

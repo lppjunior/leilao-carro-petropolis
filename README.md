@@ -64,6 +64,15 @@ A tela mostra duas porcentagens:
   vermelho): custo estimado (lance + comissão + taxas) somado à lista de
   compras da vistoria, em relação à FIPE. Muda na hora ao editar a lista.
 
+No cartão, o valor grande é o **custo total** (lance + comissão + taxas + lista
+de compras); o lance atual (ou inicial) aparece logo abaixo.
+
+**Desconto mín. (%)**, ao lado de "Ordenar por", define o desconto real mínimo
+que um veículo deve ter. Quando o desconto real é menor que esse valor (ou o
+custo passa da FIPE), a porcentagem fica com fundo laranja e texto branco nos
+cartões e nos detalhes. O valor fica guardado no navegador; deixe vazio para
+desligar o destaque.
+
 - O casamento é automático e pode apontar para outra versão do mesmo modelo,
   principalmente quando o leilão traz pouca informação (ex.: "Fiesta Flex").
   Confira o modelo FIPE no popup de detalhes.
