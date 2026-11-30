@@ -116,10 +116,10 @@ function categoryFromUrl(url) {
   return CATEGORY_LABELS[slug] ?? (slug ? titleCase(slug.replace(/s$/, "")) : "Outros");
 }
 
-function feeRules(taxes = []) {
+function feeRules(taxes) {
   let commission = 0;
   let fixed = 0;
-  for (const tax of taxes) {
+  for (const tax of Array.isArray(taxes) ? taxes : []) {
     const value = Number(tax.imposto?.valor);
     if (!Number.isFinite(value)) continue;
     if (tax.imposto.tipo === 1) commission += value;
