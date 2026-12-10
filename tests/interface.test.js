@@ -355,6 +355,11 @@ test("popup mostra fotos, dados, lances e só aceita links oficiais", async () =
   assert.equal(document.querySelectorAll("#gallery-thumbs button").length, 2);
   document.querySelectorAll("#gallery-thumbs button")[1].click();
   assert.match(document.querySelector("#gallery-main img").src, /b\.jpg$/);
+  // A foto principal é um link para o arquivo original, em nova aba.
+  const photoLink = document.querySelector("#gallery-main a");
+  assert.match(photoLink.href, /b\.jpg$/);
+  assert.equal(photoLink.target, "_blank");
+  assert.equal(photoLink.rel, "noopener noreferrer");
   assert.match(document.querySelector("#vehicle-fields").textContent, /Sem placa no físico/);
   assert.deepEqual([...document.querySelectorAll("#bids-table tbody td")].map(td => td.textContent.replace(/\s/g, " ")),
     ["JOKA", "Petrópolis/RJ", "23/11/2026 20:31", "R$ 5.000,00"]);
