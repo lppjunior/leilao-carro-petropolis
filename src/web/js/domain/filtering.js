@@ -13,6 +13,7 @@ export const FACETS = [
 
 export const SORTS = {
   lote: (a, b) => a.lote - b.lote,
+  loteDesc: (a, b) => b.lote - a.lote,
   menorValor: (a, b) => a.valor - b.valor || a.lote - b.lote,
   maiorValor: (a, b) => b.valor - a.valor || a.lote - b.lote,
   // Sem FIPE vão para o fim.

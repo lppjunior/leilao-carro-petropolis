@@ -332,6 +332,8 @@ test("ano, faixa de valor, chips rápidos, sem lances, ressalvas e ordenação",
   assert.deepEqual(lots(document), [3]);
   document.querySelector("#notes-filter .multi-clear").click();
 
+  setValue(dom, field("sort"), "loteDesc");
+  assert.deepEqual(lots(document), [5, 4, 3, 2, 1]);
   setValue(dom, field("sort"), "maiorValor");
   assert.deepEqual(lots(document), [4, 3, 1, 2, 5]);
   setValue(dom, field("sort"), "maisNovo");

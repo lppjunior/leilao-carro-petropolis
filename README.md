@@ -132,7 +132,7 @@ como o site exibe publicamente; o nome completo dos licitantes não é gravado.
 - **Ano mín./máx.** (ano do modelo) e **Valor mín./máx.**, com faixas rápidas
   de valor.
 - **Somente sem lances** e **Somente sem ressalvas**.
-- **Ordenar por**: nº do lote, valor, ano, disputa (nº de lances) ou maior
+- **Ordenar por**: nº do lote (crescente ou decrescente), valor, ano, disputa (nº de lances) ou maior
   alta sobre a avaliação.
 
 Seleções do mesmo filtro são combinadas com "ou"; filtros diferentes, com "e".
