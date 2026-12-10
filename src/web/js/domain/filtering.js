@@ -33,6 +33,21 @@ const inSet = (selected, value) => !selected?.size || selected.has(value);
 const atLeast = (limit, value) => limit === null || (value !== null && value >= limit);
 const atMost = (limit, value) => limit === null || (value !== null && value <= limit);
 
+// "Lote 78" (também "lote nº 78" ou a faixa "lote 20-25") busca o número exato do lote; o restante do
+// texto continua como busca livre. A palavra "lote" sozinha é ignorada para não esvaziar o resultado ao digitar.
+const LOT_PATTERN = /\bLOTE\b(?:\s*N[O°.]*(?!\w))?(?:\s*(\d+)(?:\s*-\s*(\d+))?)?/g;
+
+export function parseSearch(text) {
+  const lots = [];
+  const rest = normalize(text).replace(LOT_PATTERN, (_, start, end = start) => {
+    if (start !== undefined) lots.push([Math.min(start, end), Math.max(start, end)]);
+    return " ";
+  });
+  return { lots, terms: rest.split(/\s+/).filter(Boolean) };
+}
+
+const inLots = (ranges, lote) => !ranges.length || ranges.some(([start, end]) => lote >= start && lote <= end);
+
 export function hasValidRanges({ minYear, maxYear, minPrice, maxPrice }) {
   return !(minYear !== null && maxYear !== null && minYear > maxYear) &&
     !(minPrice !== null && maxPrice !== null && minPrice > maxPrice);
@@ -52,8 +67,9 @@ function matchesList(vehicle, { list = "all", wishlist, discarded }) {
 
 // Critérios fora das seleções múltiplas (busca, faixas e caixas de seleção).
 function matchesScalars(vehicle, criteria) {
-  const terms = normalize(criteria.search).split(/\s+/).filter(Boolean);
+  const { lots, terms } = parseSearch(criteria.search);
   return terms.every(term => vehicle.search.includes(term)) &&
+    inLots(lots, vehicle.lote) &&
     atLeast(criteria.minYear, vehicle.anoModelo) &&
     atMost(criteria.maxYear, vehicle.anoModelo) &&
     atLeast(criteria.minPrice, vehicle.valor) &&

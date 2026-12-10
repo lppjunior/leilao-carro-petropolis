@@ -281,6 +281,24 @@ test("tipo → marca → modelo em cascata, com contagens", async () => {
   assert.deepEqual(lots(document), [5]);
 });
 
+test("busca livre com \"Lote N\" traz o lote exato; faixas e demais palavras também valem", async () => {
+  const { dom, document } = await openPage({
+    ...DATA,
+    veiculos: [...DATA.veiculos, vehicle(12, { placa: "XYZ0001", chassi: "CHX1" }), vehicle(78, { placa: "XYZ0002", chassi: "CHX2" })],
+  });
+  const search = document.querySelector("[name=search]");
+  // Só o número casa por trecho ("1" aparece no lote 12); com "Lote" o número é exato.
+  setValue(dom, search, "Lote 78");
+  assert.deepEqual(lots(document), [78]);
+  setValue(dom, search, "lote nº 1");
+  assert.deepEqual(lots(document), [1]);
+  setValue(dom, search, "lote 2-5 biz");
+  assert.deepEqual(lots(document), [5]);
+  // "Lote" sozinho, enquanto se digita, não esvazia o resultado.
+  setValue(dom, search, "Lote");
+  assert.equal(lots(document).length, 7);
+});
+
 test("ano, faixa de valor, chips rápidos, sem lances, ressalvas e ordenação", async () => {
   const { dom, document } = await openPage();
   const field = name => document.querySelector(`[name=${name}]`);
