@@ -43,12 +43,13 @@ function createCollector({ scrape = scrapeWithFipe, save = saveVehicles } = {}) 
   let running = null;
   let progress = { executando: false, etapa: null, feitas: 0, total: 0, erro: null, concluidaEm: null };
 
-  function start() {
+  // `fromLot` limita a coleta aos lotes a partir desse número; uma coleta em andamento é reaproveitada como está.
+  function start({ fromLot = null } = {}) {
     if (running) return running;
     progress = { executando: true, etapa: "paginas", feitas: 0, total: 0, erro: null, concluidaEm: null };
     running = (async () => {
       try {
-        const data = await scrape({ onProgress: step => Object.assign(progress, step) });
+        const data = await scrape({ fromLot, onProgress: step => Object.assign(progress, step) });
         await save(data);
         progress.concluidaEm = data.coletadoEm;
         return data;

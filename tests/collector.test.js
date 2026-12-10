@@ -18,6 +18,16 @@ test("listagem: total de páginas e links únicos dos lotes", async () => {
   for (const lotPath of lotPaths) assert.match(lotPath, /^\/oferta\/leilao\/veiculos\/[a-z]+\/\d+\/id-\d+\/lote$/);
 });
 
+test("listagem: número de cada lote lido do próprio bloco do lote", async () => {
+  const { lotNumbers } = parseListing(await fixture("listagem.html"));
+  assert.equal(lotNumbers["/oferta/leilao/veiculos/motos/2662/id-4237/lote"], 605);
+  assert.equal(lotNumbers["/oferta/leilao/veiculos/carros/2672/id-4243/lote"], 627);
+  // Bloco sem número não herda o número do lote seguinte.
+  const html = '<div id="lote1"><a href="/oferta/leilao/veiculos/motos/1/id-1/lote"></a></div>' +
+    '<div id="lote2"><a href="/oferta/leilao/veiculos/motos/2/id-2/lote"></a><div class="lote-numero">7</div></div>';
+  assert.deepEqual(parseListing(html).lotNumbers, { "/oferta/leilao/veiculos/motos/2/id-2/lote": 7 });
+});
+
 test("página do lote: JSON embutido, fotos e normalização do veículo", async () => {
   const { lot, auction, photos } = parseLotPage(await fixture("lote.html"));
   assert.equal(auction.id, 172);
@@ -99,6 +109,25 @@ test("coleta percorre todas as páginas e relata lotes com falha sem abortar", a
   assert.deepEqual(steps.at(-1), { etapa: "lotes", feitas: 3, total: 3 });
 });
 
+test("coleta a partir de um lote não abre nem grava os lotes anteriores", async () => {
+  const lotHtml = await fixture("lote.html"); // lote nº 14
+  const block = (id, number) => `<div id="lote${id}"><a href="/oferta/leilao/veiculos/motos/${id}/id-${id}/lote">x</a>` +
+    (number ? `<div class="lote-numero">${number}</div>` : "") + "</div>";
+  const pages = {
+    "/leiloes/9?page=1": `Página 1 de 1 ${block(1, 5)}${block(2, 14)}${block(3)}${block(4, 13)}`,
+    "/oferta/leilao/veiculos/motos/2/id-2/lote": lotHtml,
+    "/oferta/leilao/veiculos/motos/3/id-3/lote": lotHtml.replace(/"numero"\s*:\s*"?14"?/, '"numero":"12"'),
+  };
+  const requested = [];
+  const data = await scrapeAuction({ auctionId: "9", fromLot: 14, fetchHtml: async url => { requested.push(url); return pages[url]; } });
+  // Lotes 5 e 13 nem são abertos; o lote sem número na listagem é aberto e descartado por ser o 12.
+  assert.deepEqual(requested.filter(url => url.endsWith("/lote")).sort(),
+    ["/oferta/leilao/veiculos/motos/2/id-2/lote", "/oferta/leilao/veiculos/motos/3/id-3/lote"]);
+  assert.deepEqual(data.veiculos.map(vehicle => vehicle.lote), [14]);
+  assert.equal(data.aPartirDoLote, 14);
+  await assert.rejects(scrapeAuction({ auctionId: "9", fromLot: 99, fetchHtml: async url => pages[url] }), /a partir do lote 99/);
+});
+
 test("gravação substitui o JSON de forma atômica e coletas simultâneas são compartilhadas", async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), "veiculos-"));
   try {
@@ -111,14 +140,16 @@ test("gravação substitui o JSON de forma atômica e coletas simultâneas são 
     await assert.rejects(saveVehicles({ outro: true }, file), /inválido/);
 
     let runs = 0;
+    let receivedFromLot;
     const collector = createCollector({
-      scrape: async ({ onProgress }) => { runs++; onProgress({ etapa: "lotes", feitas: 1, total: 1 }); return { coletadoEm: "agora", veiculos: [] }; },
+      scrape: async ({ onProgress, fromLot }) => { runs++; receivedFromLot = fromLot; onProgress({ etapa: "lotes", feitas: 1, total: 1 }); return { coletadoEm: "agora", veiculos: [] }; },
       save: async () => {},
     });
-    const [first, second] = [collector.start(), collector.start()];
+    const [first, second] = [collector.start({ fromLot: 100 }), collector.start()];
     assert.equal(first, second);
     await first;
     assert.equal(runs, 1);
+    assert.equal(receivedFromLot, 100);
     assert.deepEqual(collector.status(), { executando: false, etapa: "lotes", feitas: 1, total: 1, erro: null, concluidaEm: "agora" });
   } finally {
     await rm(dir, { recursive: true, force: true });

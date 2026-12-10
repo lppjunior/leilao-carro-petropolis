@@ -118,6 +118,25 @@ como o site exibe publicamente; o nome completo dos licitantes não é gravado.
 - **Custo estimado**: valor + comissão (%) + taxas fixas informadas no lote.
   Não inclui débitos, transferência, regularização ou remoção.
 
+## A partir do lote
+
+Com o leilão em andamento, o campo **A partir do lote**, no topo da página (ao
+lado de Desconto mín.), ignora por completo os lotes de número menor. Com `100`:
+
+- resultado, Top 20, opções e contagens dos filtros, listas de desejos e
+  descartados, setas do popup e links de veículo consideram só os lotes 100 em
+  diante;
+- **Atualizar do site** (e a primeira coleta, quando ainda não há
+  `data/veiculos.json`) não abre os lotes anteriores: o número de cada lote é
+  lido na listagem, e o arquivo gravado só traz os lotes a partir do 100. Para
+  voltar a ver os anteriores, esvazie o campo e atualize do site de novo.
+
+O valor fica guardado só na sessão do navegador (`sessionStorage`): vale
+enquanto a aba estiver aberta. Na API, a coleta recebe o parâmetro
+`aPartirDoLote` (`POST /api/coleta?aPartirDoLote=100`); valor que não seja
+inteiro positivo responde 400. `npm run coletar` continua coletando todos os
+lotes.
+
 ## Filtros
 
 - **Busca livre**: modelo, placa, chassi, renavam, nº do lote, cor; várias
