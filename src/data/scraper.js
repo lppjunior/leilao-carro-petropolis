@@ -24,18 +24,27 @@ async function collectLotPaths(auctionId, fetchHtml, onProgress) {
   const first = parseListing(await fetchHtml(listingPath(1)));
   const totalPages = Math.min(first.totalPages, SCRAPE_MAX_PAGES);
   const paths = new Set(first.lotPaths);
+  const numbers = { ...first.lotNumbers };
   onProgress({ etapa: "paginas", feitas: 1, total: totalPages });
   for (let page = 2; page <= totalPages; page++) {
     await sleep(SCRAPE_DELAY_MS);
-    parseListing(await fetchHtml(listingPath(page))).lotPaths.forEach(path => paths.add(path));
+    const listing = parseListing(await fetchHtml(listingPath(page)));
+    listing.lotPaths.forEach(path => paths.add(path));
+    Object.assign(numbers, listing.lotNumbers);
     onProgress({ etapa: "paginas", feitas: page, total: totalPages });
   }
-  return { totalPages, paths: [...paths] };
+  return { totalPages, paths: [...paths], numbers };
 }
 
+const fromLotOrAll = (fromLot, number) => !fromLot || number === undefined || number >= fromLot;
+
 // Percorre todas as páginas do leilão e visita cada lote. Lotes com falha são relatados, não abortam a coleta.
-async function scrapeAuction({ auctionId = AUCTION_ID, fetchHtml = defaultFetchHtml, onProgress = () => {} } = {}) {
-  const { totalPages, paths } = await collectLotPaths(auctionId, fetchHtml, onProgress);
+// Com `fromLot`, lotes de número menor são ignorados por completo: não são abertos nem gravados.
+async function scrapeAuction({ auctionId = AUCTION_ID, fetchHtml = defaultFetchHtml, onProgress = () => {}, fromLot = null } = {}) {
+  const listing = await collectLotPaths(auctionId, fetchHtml, onProgress);
+  const { totalPages } = listing;
+  // Lote sem número na listagem é aberto e filtrado depois, pelo número da página do lote.
+  const paths = listing.paths.filter(path => fromLotOrAll(fromLot, listing.numbers[path]));
   const failures = [];
   let done = 0;
   let auction = null;
@@ -52,12 +61,13 @@ async function scrapeAuction({ auctionId = AUCTION_ID, fetchHtml = defaultFetchH
       onProgress({ etapa: "lotes", feitas: ++done, total: paths.length });
     }
   });
-  const list = vehicles.filter(Boolean).sort((a, b) => a.lote - b.lote);
-  if (!list.length) throw new Error("Nenhum lote foi coletado");
+  const list = vehicles.filter(vehicle => vehicle && fromLotOrAll(fromLot, vehicle.lote)).sort((a, b) => a.lote - b.lote);
+  if (!list.length) throw new Error(fromLot ? `Nenhum lote foi coletado a partir do lote ${fromLot}` : "Nenhum lote foi coletado");
   return {
     leilao: summarizeAuction(auction, auctionId),
     coletadoEm: new Date().toISOString(),
     paginas: totalPages,
+    aPartirDoLote: fromLot || null,
     falhas: failures,
     veiculos: list,
   };
