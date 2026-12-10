@@ -21,6 +21,9 @@
         <p id="backup-message" role="status" aria-live="polite"></p>
       </div>
       <div class="header-actions">
+        <label class="min-discount-field" title="Ignora por completo os lotes de número menor: some da página e da atualização do site. Vale só nesta aba">A partir do lote
+          <input id="from-lot" type="number" min="1" step="1" inputmode="numeric" placeholder="—">
+        </label>
         <label class="min-discount-field" title="Desconto real mínimo sobre a FIPE; abaixo dele o veículo fica em destaque laranja">Desconto mín. (%)
           <input id="min-discount" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—">
         </label>
@@ -39,7 +42,7 @@
       </div>
       <form id="filters" novalidate>
         <div class="filter-grid">
-          <label class="search-field">Busca livre<input name="search" type="search" placeholder="Modelo, placa, chassi, nº do lote..."></label>
+          <label class="search-field">Busca livre<input name="search" type="search" placeholder="Modelo, placa, chassi, Lote 78..."></label>
           <div class="multi-field"><span id="tipo-label">Tipo</span>
             <details class="multi-select" id="tipo-filter">
               <summary aria-labelledby="tipo-label tipo-summary"><span id="tipo-summary">Todos</span></summary>
@@ -142,7 +145,8 @@
         <div class="results-tools">
           <label class="sort-field">Ordenar por
             <select name="sort" form="filters">
-              <option value="lote">Nº do lote</option>
+              <option value="lote">Nº do lote (crescente)</option>
+              <option value="loteDesc">Nº do lote (decrescente)</option>
               <option value="menorValor">Menor valor</option>
               <option value="maiorValor">Maior valor</option>
               <option value="maiorDescontoFipe">Maior desconto sobre a FIPE</option>

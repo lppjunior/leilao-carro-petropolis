@@ -1,11 +1,22 @@
 // Extrai dados das páginas HTML do site da leiloeira.
 
-// Listagem: "Página 1 de 26" e os links dos lotes ("/oferta/leilao/veiculos/motos/2418/id-3990/lote").
+// Listagem: "Página 1 de 26", os links dos lotes ("/oferta/leilao/veiculos/motos/2418/id-3990/lote") e o
+// número de cada lote (`<div id="lote2418">` ... `<div class="lote-numero">605</div>`), sem abrir a página do lote.
 function parseListing(html) {
   const pages = /Página\s+\d+\s+de\s+(\d+)/i.exec(html);
   const lotPaths = new Set();
   for (const match of html.matchAll(/href="(\/oferta\/leilao\/[^"#?]+\/lote)"/g)) lotPaths.add(match[1]);
-  return { totalPages: pages ? Number(pages[1]) : 1, lotPaths: [...lotPaths] };
+  // O número só vale se estiver dentro do mesmo bloco do lote (antes do próximo `id="lote..."`).
+  const numbersById = new Map();
+  for (const match of html.matchAll(/id="lote(\d+)"(?:(?!id="lote\d)[\s\S])*?class="lote-numero">\s*(\d+)\s*</g)) {
+    numbersById.set(match[1], Number(match[2]));
+  }
+  const lotNumbers = {};
+  for (const path of lotPaths) {
+    const number = numbersById.get(/\/(\d+)\/id-\d+\/lote$/.exec(path)?.[1]);
+    if (number !== undefined) lotNumbers[path] = number;
+  }
+  return { totalPages: pages ? Number(pages[1]) : 1, lotPaths: [...lotPaths], lotNumbers };
 }
 
 // Lê o objeto literal atribuído a `var <name> = {...};` respeitando strings JSON.

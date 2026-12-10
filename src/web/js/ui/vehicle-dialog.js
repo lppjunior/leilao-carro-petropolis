@@ -93,7 +93,16 @@ export function createVehicleDialog({ wishlist, discarded, inspections, minDisco
     image.src = url;
     image.alt = `Foto ${index + 1} de ${total} — ${name}`;
     image.referrerPolicy = "no-referrer";
-    mainPhoto.append(image);
+    // Clicar na foto abre o arquivo original numa nova aba.
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "gallery-open";
+    link.title = "Abrir foto em nova aba";
+    link.setAttribute("aria-label", `${image.alt} (abre em nova aba)`);
+    link.append(image);
+    mainPhoto.append(link);
     for (const [i, thumb] of [...thumbs.children].entries()) thumb.setAttribute("aria-pressed", String(i === index));
   }
 

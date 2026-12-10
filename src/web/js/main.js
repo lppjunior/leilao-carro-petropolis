@@ -18,6 +18,8 @@ import { createVehicleDialog } from "./ui/vehicle-dialog.js";
 const POLL_INTERVAL_MS = 1500;
 const VIEW_KEY = "leilao-veiculos-visualizacao";
 const MIN_DISCOUNT_KEY = "leilao-veiculos-desconto-minimo";
+// Guardado só na sessão (aba): o leilão anda e o ponto de corte muda de um dia para o outro.
+const FROM_LOT_KEY = "leilao-veiculos-a-partir-do-lote";
 
 function readView() {
   try {
@@ -38,6 +40,23 @@ function readMinDiscount() {
     return null;
   }
 }
+
+// Primeiro lote considerado (inteiro positivo); null = todos.
+const parseFromLot = value => (/^\d+$/.test(String(value ?? "").trim()) && Number(value) > 0 ? Number(value) : null);
+
+function readFromLot() {
+  try {
+    return parseFromLot(sessionStorage.getItem(FROM_LOT_KEY));
+  } catch {
+    return null;
+  }
+}
+
+let fromLot = readFromLot();
+// Última coleta carregada e todos os seus veículos; `store.vehicles` guarda só os a partir de `fromLot`.
+let loadedData = null;
+let allVehicles = [];
+const fromLotVehicles = () => allVehicles.filter(vehicle => !fromLot || vehicle.lote >= fromLot);
 
 const store = createStore({
   vehicles: [], filtered: [], page: 0, view: readView(), rankingExpanded: false, list: "all", minDiscount: readMinDiscount(),
@@ -113,7 +132,7 @@ const backup = createBackupControls({
 });
 const form = createFilterForm({ onChange: () => applyFilters(), getLists: () => ({ wishlist: wishedIds, discarded: discardedIds }) });
 
-function applyFilters(vehicles = store.get().vehicles, { keepPage = false } = {}) {
+function applyFilters(vehicles = fromLotVehicles(), { keepPage = false } = {}) {
   const criteria = form.criteria();
   if (!criteria) return;
   const filtered = filterVehicles(vehicles, criteria);
@@ -207,8 +226,16 @@ window.addEventListener("popstate", syncDetailsWithUrl);
 window.addEventListener("hashchange", syncDetailsWithUrl);
 
 function showData(data) {
-  const vehicles = data.veiculos.map(createVehicle);
-  statusBar.showLoaded(data, vehicles.length);
+  loadedData = data;
+  allVehicles = data.veiculos.map(createVehicle);
+  renderFromLot();
+}
+
+// Lotes anteriores a `fromLot` saem de tudo: resultado, Top 20, opções dos filtros, contagens, navegação e links.
+function renderFromLot() {
+  if (!loadedData) return;
+  const vehicles = fromLotVehicles();
+  statusBar.showLoaded(loadedData, vehicles.length, fromLot);
   form.setVehicles(vehicles);
   applyFilters(vehicles);
   updateListCounts();
@@ -218,7 +245,7 @@ function showData(data) {
 async function loadVehicles() {
   statusBar.showLoading();
   try {
-    showData(await fetchVehicles());
+    showData(await fetchVehicles(fromLot));
   } catch (error) {
     console.error("Erro ao carregar os veículos:", error);
     statusBar.showFailure();
@@ -233,14 +260,14 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function refreshFromSite() {
   statusBar.showLoading("Iniciando a atualização a partir do site...");
   try {
-    let progress = await startCollection();
+    let progress = await startCollection(fromLot);
     while (progress.executando) {
       statusBar.showProgress(progress);
       await wait(POLL_INTERVAL_MS);
       progress = await fetchCollectionStatus();
     }
     if (progress.erro) throw new Error(progress.erro);
-    showData(await fetchVehicles());
+    showData(await fetchVehicles(fromLot));
   } catch (error) {
     console.error("Erro ao atualizar a partir do site:", error);
     statusBar.showFailure("Não foi possível atualizar a partir do site. Os dados anteriores foram mantidos.");
@@ -280,6 +307,18 @@ minDiscountInput.addEventListener("input", () => {
   try {
     if (value === null) localStorage.removeItem(MIN_DISCOUNT_KEY);
     else localStorage.setItem(MIN_DISCOUNT_KEY, String(value));
+  } catch {
+    // Preferência apenas de conveniência; ignorar se o armazenamento estiver bloqueado.
+  }
+});
+const fromLotInput = $("#from-lot");
+fromLotInput.value = fromLot ?? "";
+fromLotInput.addEventListener("input", () => {
+  fromLot = parseFromLot(fromLotInput.value);
+  renderFromLot();
+  try {
+    if (fromLot === null) sessionStorage.removeItem(FROM_LOT_KEY);
+    else sessionStorage.setItem(FROM_LOT_KEY, String(fromLot));
   } catch {
     // Preferência apenas de conveniência; ignorar se o armazenamento estiver bloqueado.
   }

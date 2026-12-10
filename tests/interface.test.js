@@ -48,7 +48,7 @@ const DATA = {
   ],
 };
 
-async function openPage(data = DATA, { storage = {}, staticSite = false, url = "http://localhost:8001/" } = {}) {
+async function openPage(data = DATA, { storage = {}, session = {}, staticSite = false, url = "http://localhost:8001/" } = {}) {
   let html = await readFile(path.join(WEB_ROOT, "index.html"), "utf8");
   if (staticSite) html = html.replace("</head>", '<meta name="app-mode" content="static"></head>');
   const script = await bundleApp();
@@ -59,6 +59,7 @@ async function openPage(data = DATA, { storage = {}, staticSite = false, url = "
     return { ok: true, status: 200, json: async () => data };
   };
   for (const [key, value] of Object.entries(storage)) dom.window.localStorage.setItem(key, value);
+  for (const [key, value] of Object.entries(session)) dom.window.sessionStorage.setItem(key, value);
   dom.window.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
   dom.window.HTMLDialogElement.prototype.close = function () {
     if (!this.open) return;
@@ -281,6 +282,24 @@ test("tipo → marca → modelo em cascata, com contagens", async () => {
   assert.deepEqual(lots(document), [5]);
 });
 
+test("busca livre com \"Lote N\" traz o lote exato; faixas e demais palavras também valem", async () => {
+  const { dom, document } = await openPage({
+    ...DATA,
+    veiculos: [...DATA.veiculos, vehicle(12, { placa: "XYZ0001", chassi: "CHX1" }), vehicle(78, { placa: "XYZ0002", chassi: "CHX2" })],
+  });
+  const search = document.querySelector("[name=search]");
+  // Só o número casa por trecho ("1" aparece no lote 12); com "Lote" o número é exato.
+  setValue(dom, search, "Lote 78");
+  assert.deepEqual(lots(document), [78]);
+  setValue(dom, search, "lote nº 1");
+  assert.deepEqual(lots(document), [1]);
+  setValue(dom, search, "lote 2-5 biz");
+  assert.deepEqual(lots(document), [5]);
+  // "Lote" sozinho, enquanto se digita, não esvazia o resultado.
+  setValue(dom, search, "Lote");
+  assert.equal(lots(document).length, 7);
+});
+
 test("ano, faixa de valor, chips rápidos, sem lances, ressalvas e ordenação", async () => {
   const { dom, document } = await openPage();
   const field = name => document.querySelector(`[name=${name}]`);
@@ -314,6 +333,8 @@ test("ano, faixa de valor, chips rápidos, sem lances, ressalvas e ordenação",
   assert.deepEqual(lots(document), [3]);
   document.querySelector("#notes-filter .multi-clear").click();
 
+  setValue(dom, field("sort"), "loteDesc");
+  assert.deepEqual(lots(document), [5, 4, 3, 2, 1]);
   setValue(dom, field("sort"), "maiorValor");
   assert.deepEqual(lots(document), [4, 3, 1, 2, 5]);
   setValue(dom, field("sort"), "maisNovo");
@@ -334,6 +355,11 @@ test("popup mostra fotos, dados, lances e só aceita links oficiais", async () =
   assert.equal(document.querySelectorAll("#gallery-thumbs button").length, 2);
   document.querySelectorAll("#gallery-thumbs button")[1].click();
   assert.match(document.querySelector("#gallery-main img").src, /b\.jpg$/);
+  // A foto principal é um link para o arquivo original, em nova aba.
+  const photoLink = document.querySelector("#gallery-main a");
+  assert.match(photoLink.href, /b\.jpg$/);
+  assert.equal(photoLink.target, "_blank");
+  assert.equal(photoLink.rel, "noopener noreferrer");
   assert.match(document.querySelector("#vehicle-fields").textContent, /Sem placa no físico/);
   assert.deepEqual([...document.querySelectorAll("#bids-table tbody td")].map(td => td.textContent.replace(/\s/g, " ")),
     ["JOKA", "Petrópolis/RJ", "23/11/2026 20:31", "R$ 5.000,00"]);
@@ -502,6 +528,37 @@ test("lista de desejos inválida no navegador é ignorada", async () => {
   const { document } = await openPage(DATA, { storage: { [WISHLIST_KEY]: "{quebrado" } });
   assert.equal(document.querySelector("#wishlist-count").textContent, "(0)");
   assert.deepEqual(lots(document), [1, 2, 3, 4, 5]);
+});
+
+test("A partir do lote: ignora os anteriores em tudo, fica na sessão e vale para a atualização do site", async () => {
+  const FROM_LOT_KEY = "leilao-veiculos-a-partir-do-lote";
+  const { dom, document, calls } = await openPage(DATA, { session: { [FROM_LOT_KEY]: "3" } });
+  const input = document.querySelector("#from-lot");
+  assert.equal(input.value, "3");
+  assert.deepEqual(calls[0], ["GET", "/api/veiculos?aPartirDoLote=3"]);
+  assert.deepEqual(lots(document), [3, 4, 5]);
+  assert.deepEqual(optionLabels(document, "tipo"), ["Carro:2", "Moto:1"]);
+  assert.equal(document.querySelectorAll("#ranking-cards .vehicle-card").length, 3);
+  assert.match(document.querySelector("#status").textContent, /3 veículos a partir do lote 3/);
+
+  setValue(dom, input, "");
+  assert.deepEqual(lots(document), [1, 2, 3, 4, 5]);
+  assert.equal(dom.window.sessionStorage.getItem(FROM_LOT_KEY), null);
+  setValue(dom, input, "5");
+  assert.deepEqual(lots(document), [5]);
+  assert.equal(dom.window.sessionStorage.getItem(FROM_LOT_KEY), "5");
+  // Não fica no armazenamento permanente.
+  assert.equal(dom.window.localStorage.getItem(FROM_LOT_KEY), null);
+
+  dom.window.fetch = async (url, options = {}) => {
+    calls.push([options.method ?? "GET", url]);
+    if (url.startsWith("/api/coleta")) return { ok: true, status: 202, json: async () => ({ executando: false, erro: null }) };
+    return { ok: true, status: 200, json: async () => ({ ...DATA, veiculos: DATA.veiculos.slice(4) }) };
+  };
+  document.querySelector("#refresh").click();
+  await new Promise(resolve => setTimeout(resolve, 10));
+  assert.deepEqual(calls.slice(-2), [["POST", "/api/coleta?aPartirDoLote=5"], ["GET", "/api/veiculos?aPartirDoLote=5"]]);
+  assert.deepEqual(lots(document), [5]);
 });
 
 test("Atualizar do site inicia a coleta e recarrega os dados ao terminar", async () => {

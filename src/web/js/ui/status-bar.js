@@ -22,9 +22,10 @@ export function createStatusBar() {
         ? `Atualizando do site: ${STEP_LABELS[etapa] ?? etapa} ${feitas}/${total}...`
         : "Atualizando do site...";
     },
-    showLoaded(data, total) {
+    showLoaded(data, total, fromLot = null) {
       const { leilao } = data;
       status.textContent = `Coletado em ${formatDateTime(data.coletadoEm)} · ${total.toLocaleString("pt-BR")} veículos` +
+        (fromLot ? ` a partir do lote ${fromLot}` : "") +
         (data.falhas?.length ? ` · ${data.falhas.length} lote(s) não lidos` : "") +
         (data.fipe ? ` · FIPE (${data.fipe.referencia ?? "referência não informada"}): ${data.fipe.encontrados} de ${data.fipe.total}` : " · sem FIPE") +
         (data.fipe?.erro ? " (consulta incompleta)" : "");

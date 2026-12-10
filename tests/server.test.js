@@ -14,10 +14,10 @@ async function withServer(deps, run) {
 }
 
 const stubCollector = (result = { veiculos: [{ lote: 9 }] }) => {
-  const calls = { start: 0 };
+  const calls = { start: 0, options: [] };
   return {
     calls,
-    start: async () => { calls.start++; return result; },
+    start: async (options = {}) => { calls.start++; calls.options.push(options); return result; },
     status: () => ({ executando: false }),
   };
 };
@@ -61,5 +61,20 @@ test("falha de leitura responde 502", async () => {
     } finally {
       console.error = original;
     }
+  });
+});
+
+test("aPartirDoLote é repassado à coleta e valor inválido retorna 400 sem coletar", async () => {
+  const collector = stubCollector();
+  await withServer({ readVehicles: async () => null, collector }, async base => {
+    assert.equal((await fetch(`${base}/api/coleta?aPartirDoLote=100`, { method: "POST" })).status, 202);
+    assert.equal((await fetch(`${base}/api/veiculos?aPartirDoLote=7`)).status, 200);
+    assert.deepEqual(collector.calls.options, [{ fromLot: 100 }, { fromLot: 7 }]);
+    for (const value of ["0", "-3", "abc", "1.5"]) {
+      const response = await fetch(`${base}/api/coleta?aPartirDoLote=${value}`, { method: "POST" });
+      assert.equal(response.status, 400);
+      assert.match((await response.json()).erro, /aPartirDoLote/);
+    }
+    assert.equal(collector.calls.start, 2);
   });
 });
