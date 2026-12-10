@@ -121,7 +121,10 @@ como o site exibe publicamente; o nome completo dos licitantes não é gravado.
 ## Filtros
 
 - **Busca livre**: modelo, placa, chassi, renavam, nº do lote, cor; várias
-  palavras são combinadas com "e".
+  palavras são combinadas com "e". Para ir direto a um lote, digite
+  `Lote 78` (ou `lote nº 78`): o número casa exatamente, sem trazer os lotes
+  178 ou 780. Também vale uma faixa (`lote 20-25`) e mais de um lote
+  (`lote 5 lote 9`, combinados com "ou").
 - **Tipo → Marca → Modelo**: seleção múltipla em cascata. Cada opção mostra
   quantos veículos restariam. Ao mudar o tipo, marcas e modelos que deixaram de
   existir são desmarcados.
